@@ -1,0 +1,57 @@
+{
+ "title": "Fémur, pied accroché",
+ "format": "3.146",
+ "target": 3,
+ "maxDeflection_mm": 1,
+ "body": "g2.femur_r",
+ "inputs": [
+  "2 * (battery.grams + (742 g as mass))",
+  "g2.femur_r.l2"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d11j5pqa2166136261;axis=z;parts=0cklz,18,2 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,3 2los4,8,0 2u5sw,2,0 39vaw,18,2 454db,1,0 4h9r5,12,2 4v9yc,1,0 752c8,1,0 7juqv,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,1 b14xs,1,0 blbdd,6,1 ct4iq,1,0 eqo5k,6,0 i7kml,5,0 i9vpu,1,0 ijevk,1,0 k2ivo,32,1 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,2 qixn0,4,0 qyo79,2,0 rakep,6,1 s7qly,18,2 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,1 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;0cklz:contact=-7.4,42.4,-7.4,26.2,8.6,42.4 -17.5,20,20,20,20,20 -7.4,11.6,-7.4,-7.4,8.6,8.7;1jej9:contact=-7.4,42.4,-7.4,-1.3,34.9,-7.4,10.7,42.4 -17.5,20,-5.8,-4.4,-4.4,-3,-3,5.8 -7.4,11.6,1,2.1,4.4,7.9,11.6,11.6;39vaw:contact=-7.4,42.4,-4.5,17,18.1,38.5 -17.5,20,-17.5,-17.5,-16.6,-14.1 -7.4,11.6,-7.4,-3.5,3.5,4.5;4h9r5:contact=-7.4,42.4,-7.4,16.1,-1.1,42.4 -17.5,20,-16,-6.1,6.1,13 -7.4,11.6,-7.4,-7.4,11.6,11.6;afa9j:contact=-7.4,42.4,-7.4,13.3 -17.5,20,-7.8,16.2 -7.4,11.6,-7.4,11.6;blbdd:contact=-7.4,42.4,-7.4,42.4 -17.5,20,-5.7,16.2 -7.4,11.6,-7.4,11.6;k2ivo:contact=-7.4,42.4,14.7,20.3 -17.5,20,-17.5,-8 -7.4,11.6,4.2,9.8;pxyz5:contact=-7.4,42.4,-7.4,27.2,7.6,42.4 -17.5,20,13.2,13.2,20,20 -7.4,11.6,-7.4,-7.4,7.6,7.8;rakep:contact=-7.4,42.4,-7.4,11 -17.5,20,-17.5,13 -7.4,11.6,-7.4,11.6;s7qly:contact=-7.4,42.4,-4.2,30.8,4.2,39.2 -17.5,20,13.3,13.3,20,20 -7.4,11.6,-4.2,-4.1,4.1,4.2;wxtzc:contact=-7.4,42.4,-7.4,42.4 -17.5,20,-17.5,-16.5 -7.4,11.6,-7.4,11.6;k2ivo:material=1018 steel;wxtzc:material=PETG;2 * (battery.grams + (742 g as mass))=1660;g2.femur_r.l2=35;#=3tebey",
+  "touches": "0=1;0:k2ivo=0.64;0:wxtzc=0.93;1=1;1:pxyz5=1;2=1;2:pxyz5=1",
+  "strength": "formed=",
+  "answer": "source=d11j5pqa2166136261;axis=z;solid=4191813650;strength=2135440109;up=[0.556,0,0.831];asked=2769067819;seconds=26",
+  "edges": "rf0fub=y -17.5~-14.5 -17.5~-5.5 near min0:-16.5 min1:-15|post flat [0,-1,0] from [10.85,-16.5,3] to [24.6,-16.5,11.4] 0t7z-lpm3-33-@jwu0|guard flat [0,-1,0] from [12.3,-15,-5.16] to [17.95,-15,3] 0t7z-lpm3-34-@51r9"
+ },
+ "partBox": [
+  [-7.4,-17.5,-7.4],
+  [42.4,20,11.6]
+ ],
+ "partUp": [0.556,0,0.831],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Épaulement et vis",
+   "faces": [
+    "post flat [0,-1,0] from [10.85,-16.5,3] to [24.6,-16.5,11.4] 0t7z-lpm3-33-@jwu0",
+    "tenon flat [0,-1,0] from [12.54,-17.5,3.75] to [23.4,-17.5,10.3] 0t7z-lpm3-79-@6z9q",
+    "pilot hole [0,1,0] from [16.2,-17.5,5.7] to [18.8,-5.5,8.3] 0t7z-lpm3-314-@wqvo"
+   ],
+   "between": {
+    "y": [-17.5,-14.5]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Genou",
+   "faces": [
+    "bores hole [0,1,0] from [30.15,16.5,-4.85] to [39.85,20,4.85] 0t7z-s0yb-113-j0bz-@sutw"
+   ],
+   "newtons": [0,2.2,10.8],
+   "supports": false
+  },
+  {
+   "name": "Axe du fémur",
+   "faces": [
+    "bores hole [0,1,0] from [-4.85,16.5,-4.85] to [4.85,20,4.85] 0t7z-m3x4-113-itg2-@do8p"
+   ],
+   "newtons": [0,0,-10.8],
+   "supports": false
+  }
+ ]
+}

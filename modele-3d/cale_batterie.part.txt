@@ -1,0 +1,16 @@
+partdown 2
+part "Cale de batterie" {
+  // Quatre pièces identiques : elles tiennent la batterie de côté, la sangle velcro passe par-dessus.
+  // Origine sur la plaque basse, au pied de la batterie ; X vers l'extérieur
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 3, infill: 15)
+  param l: length = 20 "Longueur"
+  sketch profile_plan on xz(-l / 2) { outline = polygon([[0, 0], [5.5, 0], [5.5, 1.6], [3.4, 1.6], [1.6, 3.4], [1.6, 10], [0, 10]]) }
+  body = extrude(profile_plan, l)
+  // Languette du dessous, en pente à 45° pour s'imprimer debout sans support
+  sketch tab_plan on yz(1.4) { outline = polygon([[-6, 0.4], [6, 0.4], [6, 0], [4.2, -1.8], [-4.2, -1.8], [-6, 0]]) }
+  tab = extrude(tab_plan, 3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [2, l / 2, 2], z: [0, 1, 0], x: [1, 0, 0])
+}

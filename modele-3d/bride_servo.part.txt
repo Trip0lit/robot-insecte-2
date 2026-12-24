@@ -1,0 +1,20 @@
+partdown 2
+part "Bride de servo" {
+  // Outil : tient un servo devant le bord de la table pour l'essai de couple. Poser 2 kg de livres sur le socle ; le trait est le bord de la table
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 3, infill: 15)
+  sketch base_plan on xy {
+    outline = round(rect(56, 60, center: [0, 30]) + rect(110, 70, center: [0, 85]), 4) - rect(70, 30, center: [0, 90], corner: 4)
+  }
+  base = extrude(base_plan, 3)
+  sketch wall_plan on xz(-5) { outline = rect(44, 27, center: [0, 13.5], corner: 1) - rect(23.4, 12.6, center: [0, 15]) - circle(d: 1.65, center: [-14, 15]) - circle(d: 1.65, center: [14, 15]) }
+  wall = extrude(wall_plan, 5)
+  // Goussets, de part et d'autre du servo
+  sketch rib_plan on yz(18) { outline = polygon([[4.6, 2.6], [58, 2.6], [58, 6], [4.6, 24]]) }
+  rib_l = extrude(rib_plan, 3)
+  rib_r = mirror(rib_l, across: yz)
+  sketch line_plan on xy(3) { outline = rect(56, 0.8, center: [0, 40]) }
+  line = cut(line_plan, depth: 0.6)
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

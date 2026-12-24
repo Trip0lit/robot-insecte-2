@@ -1,0 +1,15 @@
+partdown 2
+part "LED ambre 5 mm" {
+  // z=0 à la collerette, dôme vers +Z
+  material "polycarbonate"
+  color "#ffb000"
+  bought
+  designation "LED ambre 5 mm, avec résistance 220 Ω"
+  mass 0.4 g
+  sketch rim_plan on xy { outline = circle(d: 5.7) }
+  rim = extrude(rim_plan, 1)
+  sketch barrel_plan on xy(1) { outline = circle(d: 5) }
+  barrel = extrude(barrel_plan, 5.6)
+  dome = fillet(edges(barrel.top), 2.3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

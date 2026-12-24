@@ -1,0 +1,13 @@
+partdown 2
+part "Centrale MPU6050" {
+  material "FR4"
+  color "#2b5d8a"
+  bought
+  designation "MPU6050, module GY-521"
+  mass 2 g
+  sketch pcb_plan on xy { outline = rect(21, 16, corner: 0.8) - circle(d: 3, center: [7.6, -5.5]) - circle(d: 3, center: [-7.6, -5.5]) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch chip_plan on xy(1.6) { outline = rect(4, 4) }
+  chip = extrude(chip_plan, 0.9)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

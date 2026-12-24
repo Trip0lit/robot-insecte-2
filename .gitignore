@@ -1,0 +1,7 @@
+firmware/tests/test_pc
+firmware/tests/test_etats
+firmware/tests/extrait_page
+firmware/tests/page.html
+firmware/tests/page.png
+__pycache__/
+.DS_Store

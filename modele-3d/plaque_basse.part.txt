@@ -1,0 +1,69 @@
+partdown 2
+part "Plaque basse" {
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 2, infill: 15)
+  param hx: length = 38 "Hanches : demi-écart"
+  param hy: length = 48 "Hanches : pas"
+  param z1: length = -20.5 "Face interne"
+  param t: length = 2 "Épaisseur"
+  param pad_z: length = -30 "Appui des patins ventraux"
+  param bearing_d: length = 9.7 "Alésage : tourne sur le moyeu Ø9,4"
+  sketch plan on xy(z1 - t) {
+    side = polygon([[0, -60], [21, -60], [26, -57], [39, -57], [46.5, -50], [46.5, -43], [37, -33], [37, -14], [46, -6], [46, 6], [37, 14], [37, 33], [46.5, 43], [46.5, 50], [40, 57], [33, 58], [29.6, 61.4], [24.9, 61.4], [22.6, 58], [0, 58]])
+    outline = round(side + mirror(side, across: y), 3)
+  }
+  plate = extrude(plan, t)
+  sketch boss_plan on xy(z1 - 3.4) {
+    one = circle(d: 14.4, center: [hx, 0])
+    row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy])
+    outline = row + mirror(row, across: y)
+  }
+  bosses = extrude(boss_plan, 1.8)
+  // Surépaisseur avant, dehors : relie chaque hanche avant aux deux colonnes voisines
+  sketch front_plan on xy(z1 - t - 1) {
+    side = round(polygon([[13, -59.5], [21, -59.5], [26.5, -56.5], [38.7, -56.5], [45.8, -49.8], [45.8, -43.3], [36.6, -33.5], [36, -26], [34, -19.8], [28, -19.8], [28, -49], [22.5, -51.4], [13, -51.4]]), 1.5)
+    outline = side + mirror(side, across: y)
+  }
+  front_pads = extrude(front_plan, 1.4)
+  // Patins : le ventre se pose dessus, jamais sur les écrous de pivot
+  sketch pad_plan on xy(pad_z) {
+    side = circle(d: 9, center: [15, -42]) + rect(9, 7, center: [9, 54.4], corner: 1)
+    outline = side + mirror(side, across: y)
+  }
+  pads = extrude(pad_plan, z1 - t - pad_z + 0.4)
+  sketch hole_plan on xy(z1 + 5) {
+    one = circle(d: bearing_d, center: [hx, 0])
+    row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy])
+    // passage du tournevis pour les vis du pygidium
+    driver = circle(d: 6, center: [20, 53])
+    // fentes des sangles velcro
+    straps = rect(3.2, 21, center: [25, -40], corner: 1.2) + rect(3.2, 21, center: [25, 32], corner: 1.2) + rect(7.5, 12, center: [30.8, 11.2], corner: 2.5) + rect(7.5, 12, center: [30.8, -11.2], corner: 2.5)
+    outline = row + driver + straps + mirror(row + driver + straps, across: y)
+  }
+  holes = cut(hole_plan, depth: 20)
+  // Huit colonnes : quatre devant, quatre derrière
+  front_holes = hole(plate.top, at: [[32, -25.3], [17, -56], [-32, -25.3], [-17, -56]], d: 3.3)
+  column_holes = hole(plate.top, at: [[32, 24], [26.5, 57.4], [-32, 24], [-26.5, 57.4]], d: 3.3)
+  // Mortaises des quatre cales de batterie
+  sketch wedge_plan on xy(z1) {
+    side = rect(3.3, 12.4, center: [20.6, -40], corner: 0.4) + rect(3.3, 12.4, center: [20.6, 32], corner: 0.4)
+    outline = side + mirror(side, across: y)
+  }
+  wedges = cut(wedge_plan, depth: t)
+  // Avant-trous de la porte arrière
+  sketch door_plan on xz(-50) { outline = circle(d: 2.6, center: [9, -26.6]) + circle(d: 2.6, center: [-9, -26.6]) }
+  door_holes = cut(door_plan, depth: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame column_screws = axis(column_holes, at: plate.bottom)
+  frame front_screws = axis(front_holes, at: front_pads.bottom)
+  frame columns = axis(front_holes + column_holes, at: plate.top)
+  frame battery = place(origin: [0, -5.5, z1], z: [0, 0, 1], x: [1, 0, 0])
+  frame wedge_l1 = place(origin: [17.7, -40, z1], z: [0, 0, 1], x: [1, 0, 0])
+  frame wedge_l2 = place(origin: [17.7, 32, z1], z: [0, 0, 1], x: [1, 0, 0])
+  frame wedge_r1 = place(origin: [-17.7, -40, z1], z: [0, 0, 1], x: [-1, 0, 0])
+  frame wedge_r2 = place(origin: [-17.7, 32, z1], z: [0, 0, 1], x: [-1, 0, 0])
+  frame door_screw_l = place(origin: [9, 60.6, -26.6], z: [0, -1, 0], x: [1, 0, 0])
+  frame door_screw_r = place(origin: [-9, 60.6, -26.6], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

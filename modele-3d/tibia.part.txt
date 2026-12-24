@@ -1,0 +1,76 @@
+partdown 2
+part "Tibia" {
+  // Repère : axe du genou à l'origine, X vers le pied, Y le long de l'axe, +Z côté extérieur
+  use servo = part("servo.part")
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 3, infill: 15)
+  param side: ratio = 1 in -1..1 "1 : patte gauche ; -1 : patte droite"
+  param l3: length = 60 "Genou → centre du pied"
+  param pocket_l: length = 23.2 "Poche : longueur"
+  param pocket_w: length = 12.5 "Poche : largeur"
+  param wall: length = 1.6 "Paroi latérale"
+  param floor_t: length = 3.2 "Fond porte-pivot"
+  param seat_h: length = 16 "Hauteur des plots d'oreilles"
+  param base_y: length = 13 "Dessous du servo"
+  param spikes: count = 0 in 0..1 "Bossages de la patte avant"
+  param plug_w: length = 8.8 "Largeur du trou de fiche"
+  param plug_h: length = 8 "Hauteur du trou de fiche, depuis le dessous du servo"
+  param hub_d: length = 9.7 "Trou du moyeu"
+  param key: length = 11.3 "Logement de la collerette"
+  let mid = servo.case_l / 2 - servo.axis_in
+  let half_w = pocket_w / 2 + wall
+  let mouth = base_y - seat_h
+  // Berceau du servo de genou, ouvert vers -Y
+  sketch cage_plan on xz(-base_y - floor_t) {
+    outline = round(polygon([[-12.2, 5.6], [-8.8, half_w], [23.8, half_w], [23.8, -5.4], [19.6, -half_w], [-8.8, -half_w], [-12.2, -5.6]]), 0.8)
+  }
+  cage = extrude(cage_plan, seat_h + floor_t)
+  // Lame du tibia et tarse perlé ; la face extérieure est à plat sur le plateau
+  sketch blade_plan on xy(-5) {
+    blade = path([20, mouth], line([24, mouth]), spline([[31, -5.2], [38, -5.6], [43, -4.2]]), spline([[46.5, -5.4], [50, -3.8]]), line([51, -3.4]), line([51, 3.4]), line([50, 3.8]), spline([[46.5, 5.4], [43, 4.2]]), spline([[38, 5.4], [31, 7.2], [24, 12]]), line([20, 12]), line([20, mouth]))
+    outline = blade
+  }
+  blade = extrude(blade_plan, 5 + half_w)
+  // Évidement de la lame
+  sketch core_plan on xy(20) { outline = slot(from: [28.8, 1.5], to: [37.2, 0.1], width: 8, end_width: 5.6) }
+  core = cut(core_plan, depth: 40)
+  // Affinage de la lame vue de côté
+  sketch side_plan on xz(30) {
+    under = polygon([[23.9, -12], [23.9, -3.6], [42, -3.4], [51.5, -3.4], [70, -3.4], [70, -12]])
+    over = polygon([[43, 12], [43, half_w], [48, 3.4], [70, 3.4], [70, 12]])
+    outline = under + over
+  }
+  taper = cut(side_plan, depth: 60)
+  // Tenon du patin, avec un bourrelet qui retient le patin en plus de la colle
+  sketch peg_plan on xy { half = polygon([[50, 0], [50, 2.8], [51, 2.8], [51.7, 2.2], [54.1, 2.2], [54.9, 2.6], [55.7, 2.6], [57, 1.5], [57, 0]]) }
+  peg = revolve(peg_plan, axis: x)
+  // Poche du servo
+  sketch pocket_plan on cage.front { outline = rect(pocket_l, pocket_w, center: [mid, 0], corner: 0.4) }
+  pocket = cut(pocket_plan, depth: seat_h)
+  sketch relief_plan on xy(20) { outline = polygon([[-9, 17], [-9, 8.4], [-12.6, 4.8], [-12.6, 17]]) }
+  relief = cut(relief_plan, depth: 40)
+  sketch window_plan on xy(20) { outline = rect(19, 12, center: [5.5, 6.3], corner: 2) }
+  windows = cut(window_plan, depth: 40)
+  sketch back_window_plan on pocket.floor { outline = rect(7, 8, center: [13, 0], corner: 2) }
+  back_window = cut(back_window_plan, depth: 5)
+  screws = hole(cage.front, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 6)
+  // Moyeu du pivot : glissé de l'intérieur avant le servo, sa collerette carrée ne peut pas tourner
+  pivot = hole(pocket.floor, at: [0, 0], d: hub_d)
+  sketch key_plan on pocket.floor { outline = rect(key, key, corner: 0.4) }
+  key_seat = cut(key_plan, depth: 1)
+  sketch cable_plan on yz(-14) { outline = rect(plug_h, plug_w, center: [base_y - plug_h / 2, 0], corner: 2) }
+  cable = cut(cable_plan, depth: 9, from: -9)
+  // G sur les pattes gauches, D sur les droites (imprimées en miroir) ; l'autre lettre tombe hors de la pièce
+  let right = (1 - side) / 2
+  sketch side_letter_plan on yz(-12.2) { outline = move(mirror(text("G", height: 4.4, stroke: 0.7, at: [0, -2.2], align: center), across: y), by: [0.7 + 500 * right, 0]) + move(text("D", height: 4.4, stroke: 0.7, at: [0, -2.2], align: center), by: [500.7 - 500 * right, 0]) }
+  side_letter = cut(side_letter_plan, depth: 0.4, from: -0.4)
+  frame knee_axis = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, base_y, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame bolt = place(origin: [0, base_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame cap = place(origin: [0, base_y + 7.2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame shim_a = place(origin: [mid - 14, mouth, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame shim_b = place(origin: [mid + 14, mouth, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame foot = place(origin: [l3, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [10, 5, half_w], z: [0, 0, 1], x: [1, 0, 0])
+}

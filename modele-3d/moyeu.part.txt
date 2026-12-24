@@ -1,0 +1,29 @@
+partdown 2
+part "Moyeu de pivot" {
+  // Axe sur lequel tourne la pièce menée. L'écrou frein est prisonnier dedans, la collerette carrée l'empêche de tourner.
+  // z=0 contre le servo, z vers l'extérieur ; se glisse par l'intérieur du berceau, avant le servo
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 4, infill: 100)
+  param od: length = 9.4 in 9..9.6 "Diamètre de l'axe"
+  param h: length = 7.2 "Bout de l'axe, depuis le servo"
+  param key: length = 11 "Côté de la collerette"
+  param nut_af: length = 5.7 "Empreinte de l'écrou, sur plats"
+  sketch flange_plan on xy(0.2) { outline = rect(key, key, corner: 0.6) }
+  flange = extrude(flange_plan, 0.8)
+  sketch body_plan on xy(0.2) { outline = circle(d: od) }
+  body = extrude(body_plan, h - 0.2)
+  tip = chamfer(edges(body.top), 0.4)
+  // Empreinte de l'écrou frein M3, 4 mm de haut
+  sketch nut_plan on xy(0.2) { outline = ngon(6, d: nut_af / cos(30 deg)) }
+  nut = cut(nut_plan, depth: 4.2, from: -4.2)
+  // Passage de la vis ; deux couches en pont (fente, puis carré) l'impriment sans support au-dessus de l'écrou
+  sketch slot_plan on xy(4.6) { outline = rect(nut_af, 3.3) }
+  slot = cut(slot_plan, depth: 0.4)
+  sketch square_plan on xy(4.8) { outline = rect(3.3, 3.3) }
+  square = cut(square_plan, depth: 0.6)
+  sketch hole_plan on xy(h) { outline = circle(d: 3.3) }
+  bore = cut(hole_plan, depth: h - 4.7)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(flange.bottom, at: [0, 0])
+}

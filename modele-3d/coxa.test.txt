@@ -1,0 +1,54 @@
+{
+ "title": "Coxa, réception",
+ "format": "3.146",
+ "target": 3,
+ "maxDeflection_mm": 1,
+ "body": "g2.coxa",
+ "inputs": [
+  "2 * (battery.grams + (742 g as mass))",
+  "coxa.l1"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d11j5pqa2166136261;axis=z;parts=0cklz,18,1 17n0w,1,0 1fdib,1,1 1gqna,4,0 1jej9,36,4 2los4,8,0 2u5sw,2,0 39vaw,18,1 454db,1,0 4h9r5,12,1 4v9yc,1,0 752c8,1,0 7juqv,1,0 7u457,1,0 991gl,1,0 a0tme,1,1 afa9j,5,0 b14xs,1,0 blbdd,6,0 ct4iq,1,0 eqo5k,6,0 i7kml,6,1 i9vpu,1,0 ijevk,1,0 k2ivo,32,1 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,2 qixn0,4,0 qyo79,2,0 rakep,6,1 s7qly,18,2 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;0cklz:contact=-12.2,38.8,-6.2,6.2 -7.8,16.2,-6.2,6.2 -23.3,12.2,-23.3,-23.3;1fdib:contact=-12.2,38.8,-12.2,8.5 -7.8,16.2,-7.8,16.2 -23.3,12.2,-23.3,-20.5;1jej9:contact=-12.2,38.8,-10.6,17.4,25.2,25.2,-6.4,21.6,36.8,36.8 -7.8,16.2,-5.8,-5.8,-4.4,-4.4,-3,-3,5.8,5.8 -23.3,12.2,-21.6,-1,-1,6.4,-17.4,0.4,0.4,10.6;39vaw:contact=-12.2,38.8,-12.2,3.5 -7.8,16.2,-3.5,3.5 -23.3,12.2,10.1,12.2;4h9r5:contact=-12.2,38.8,-10.7,21.7 -7.8,16.2,-6.1,6.1 -23.3,12.2,-17,12;a0tme:contact=-12.2,38.8,-12.2,9.5 -7.8,16.2,-7.8,16.2 -23.3,12.2,12.2,12.2;i7kml:contact=-12.2,38.8,18.4,38.8 -7.8,16.2,-7.8,16.2 -23.3,12.2,-10.2,12.2;k2ivo:contact=-12.2,38.8,37.8,38.8 -7.8,16.2,-7.8,-7.8 -23.3,12.2,11.7,12.2;pxyz5:contact=-12.2,38.8,-5.5,25.5,5.5,36.5 -7.8,16.2,-5.5,13.2,5.5,16.2 -23.3,12.2,-23.3,-5.5,-17.2,5.5;rakep:contact=-12.2,38.8,24.9,37.1 -7.8,16.2,-7.8,13 -23.3,12.2,-21.7,10.7;s7qly:contact=-12.2,38.8,-3.2,27.8,3.2,34.2 -7.8,16.2,-2.8,13.3,2.8,16.2 -23.3,12.2,-23.3,-2.8,-17.3,2.8;4h9r5:material=ABS;1fdib:material=PETG;pxyz5:material=PETG;2 * (battery.grams + (742 g as mass))=1660;coxa.l1=31;#=1dsm1j0",
+  "touches": "0=1;0:4h9r5=1;1=1;1:1fdib=0.33;1:pxyz5=1;2=1;2:pxyz5=0.52;2:rakep=0.48;2:i7kml=0.76",
+  "strength": "formed=",
+  "answer": "source=d11j5pqa2166136261;axis=z;solid=2911834536;strength=1804972570;up=[0,0,1];asked=943411327;seconds=43",
+  "edges": "1ph6ipj=x 53.5~53.5 26.15~35.85 near max:35.85 max:35.85,y 0~0 -3~16.2 middle min:-3 min0:3,z -45~-45 -20.32~9.32 near min:-20.32 min:-20.32|femur_screws flat [0,-1,0] from [30.18,3,-20.32] to [31.82,3,-18.68] 0t7z-m3x4-78-9ztl-@5y0m"
+ },
+ "partBox": [
+  [-12.2,-7.85,-23.3],
+  [38.85,16.2,12.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Vis du servo de hanche",
+   "faces": [
+    "hip_screws hole [0,0,-1] from [-9.32,-0.82,-7] to [-7.67,0.82,-1] 0t7z-m3x4-314-19r5-@i4t6",
+    "hip_screws hole [0,0,-1] from [18.68,-0.82,-7] to [20.32,0.82,-1] 0t7z-s0yb-314-3rdg-@0o8h"
+   ]
+  },
+  {
+   "name": "Pivot de hanche",
+   "faces": [
+    "hip_pivot hole [0,0,-1] from [-4.85,-4.85,-20.2] to [4.85,4.85,-18] 0t7z-lpm3-71-@77y9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Deux fois le poids du robot",
+   "faces": [
+    "femur_screws hole [0,1,0] from [30.18,-3,7.67] to [31.82,3,9.32] 0t7z-bt4j-314-v132-@rt23",
+    "femur_screws hole [0,1,0] from [30.18,-3,-20.32] to [31.82,3,-18.68] 0t7z-m3x4-314-4kqj-@1o6s",
+    "femur_pivot hole [0,1,0] from [26.15,14,-4.85] to [35.85,16.2,4.85] 0t7z-lpm3-71-@9d2r"
+   ],
+   "through": [53.5,0,-45],
+   "newtons": [0,2.5,16.2],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+partdown 2
+part "Palonnier simple" {
+  // Même repère que le servo ; à mesurer sur le lot reçu
+  // rough: contour relevé sur la spécification, les bras varient d'un lot à l'autre
+  material "PA12"
+  color "#eef0f2"
+  bought
+  designation ""
+  param face: length = 29.5 "Face interne de la pièce menée"
+  param arm_l: length = 18 "Longueur du bras"
+  param arm_t: length = 1.8 "Épaisseur du bras"
+  sketch hub_plan on xy(face - 2.4) { outline = circle(d: 7) - circle(d: 4.8) }
+  hub = extrude(hub_plan, 2.5)
+  sketch arm_plan on xy(face) { outline = slot(from: [0, 0], to: [arm_l - 2.1, 0], width: 5.6, end_width: 4.2) + circle(d: 7) }
+  arm = extrude(arm_plan, arm_t - 0.1)
+  join_plan_hub = hole(arm.top, at: [0, 0], d: 2.2)
+  pins = hole(arm.top, at: [[9, 0], [14, 0]], d: 1.4)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

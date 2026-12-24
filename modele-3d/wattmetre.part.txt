@@ -1,0 +1,12 @@
+partdown 2
+part "Wattmètre" {
+  // rough: enveloppe du module et de son bornier
+  material "ABS"
+  color "#3a3f8f"
+  bought
+  designation "DFRobot SEN0291, wattmètre I2C, 22 × 30 × 12"
+  mass 6 g
+  sketch plan on xy { outline = rect(22, 30, corner: 1) }
+  body = extrude(plan, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

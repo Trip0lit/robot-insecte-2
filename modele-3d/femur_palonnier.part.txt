@@ -1,0 +1,55 @@
+partdown 2
+part "Flasque palonnier" {
+  // Repère : axe du fémur à l'origine, X vers le genou, Z en haut ; face interne en y = -face
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 2, infill: 15)
+  param side: ratio = 1 in -1..1 "1 : patte gauche ; -1 : patte droite"
+  param l2: length = 35 "Fémur → genou"
+  param t: length = 3.5 "Épaisseur"
+  param extra: length = 0 in 0..3 "Surhauteur du servo de fémur"
+  param face: length = 16.5 "Face interne depuis le plan de la patte"
+  param arm_deg: angle = -20 "Inclinaison du palonnier de fémur"
+  let strong = extra / 2.5
+  let tip = [15.9 * cos(arm_deg), 15.9 * sin(arm_deg)]
+  sketch plan on xz(face) {
+    outline = round(polygon([[-8.3, -8], [-8.3, 6.8], [-3, 8.2], [11, 12], [24, 12], [38, 7.6], [l2 + 7.6, 5.5], [l2 + 7.6, -7.6], [30, -7.6], [18.5, -10.2], [13, -10.2]]), 3.2) + circle(d: 12 + 10.2 * strong)
+  }
+  body = extrude(plan, t)
+  // Surépaisseur côté fémur pour le servo MG92B, plus haut
+  sketch raise_plan on xz(face + 1) { outline = round(polygon([[-8.3, -8], [-8.3, 6.8], [-3, 8.2], [11, 7.1], [18.5, 1], [20.5, -6.4], [18.2, -9.6], [13.2, -9.6]]), 2.8) }
+  raised = extrude(raise_plan, t - 1 + extra)
+  // Empreinte du palonnier de fémur, et passage du bossage du servo
+  sketch femur_arm_plan on xz(face + 1.8 + extra) { outline = slot(from: [0, 0], to: tip, width: 5.9, end_width: 4.6) + circle(d: 7.4) }
+  femur_arm = cut(femur_arm_plan, depth: 2.8 + extra)
+  // Dégagement du réducteur du MG92B : Ø19,6 × 0,8 sur la patte du milieu seulement
+  let relief = 0.2 + 0.6 * strong
+  sketch gear_plan on xz(face + relief) { outline = circle(d: 12.6 + 7 * strong) }
+  gear = cut(gear_plan, depth: relief + 1)
+  sketch femur_boss_plan on xz(face + extra + 0.2) { outline = circle(d: 13) }
+  femur_boss = cut(femur_boss_plan, depth: extra + 1.2)
+  sketch knee_arm_plan on xz(face + 1.8) { outline = slot(from: [l2, 0], to: [l2 - 15.9, 0], width: 5.9, end_width: 4.6) + circle(d: 7.4, center: [l2, 0]) }
+  knee_arm = cut(knee_arm_plan, depth: 2.8)
+  // Accès aux vis d'axe Ø5, vis M2×5 des palonniers
+  sketch access_plan on xz(face + 9) { outline = circle(d: 5) + circle(d: 5, center: [l2, 0]) + circle(d: 2.2, center: [9 * cos(arm_deg), 9 * sin(arm_deg)]) + circle(d: 2.2, center: [14 * cos(arm_deg), 14 * sin(arm_deg)]) + circle(d: 2.2, center: [l2 - 9, 0]) + circle(d: 2.2, center: [l2 - 14, 0]) }
+  access = cut(access_plan, depth: 10)
+  // Emboîtement de l'entretoise et sa vis M3
+  sketch key_plan on xz(face + 1.2) { outline = round(polygon([[14.98, 3.6], [21.4, 3.6], [23.55, 6.82], [23.55, 10.45], [11.98, 10.45], [13.13, 6.88]]), 0.9) }
+  key = cut(key_plan, depth: 2.2)
+  sketch bolt_plan on xz(face + 9) { outline = circle(d: 3.3, center: [17.5, 7]) }
+  bolt = cut(bolt_plan, depth: 10)
+  // Allègement
+  sketch window_plan on xz(face + 9) { outline = circle(d: 4.5, center: [9.2, 6.9]) + circle(d: 4, center: [27.2, 6.7]) }
+  window = cut(window_plan, depth: 10)
+  // G sur les pattes gauches, D sur les droites (imprimées en miroir) ; l'autre lettre tombe hors de la pièce
+  let right = (1 - side) / 2
+  sketch side_letter_plan on xz(face + t) { outline = move(text("G", height: 3.4, stroke: 0.65, at: [0, -6.9], align: center), by: [31 + 500 * right, 0]) + move(mirror(text("D", height: 3.4, stroke: 0.65, at: [0, -6.9], align: center), across: y), by: [531 - 500 * right, 0]) }
+  side_letter = cut(side_letter_plan, depth: 0.4)
+  frame femur_axis = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame knee_axis = place(origin: [l2, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame femur_horn = place(origin: [0, -face - extra + 29.5, 0], z: [0, -1, 0], x: [cos(arm_deg), 0, sin(arm_deg)])
+  frame knee_horn = place(origin: [l2, -face + 29.5, 0], z: [0, -1, 0], x: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [17.5, -face - t, 7], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [17, -face, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

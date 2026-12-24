@@ -1,0 +1,12 @@
+partdown 2
+part "Batterie LiFePO4 2S" {
+  // rough: enveloppe du constructeur
+  material "ABS"
+  color "#2f6fb0"
+  bought
+  designation "Batterie LiFe 2S 6,6 V 1100 mAh, MaxPro, 90,5 × 34,3 × 15,8 mm"
+  mass 88 g
+  sketch plan on xy { outline = rect(34.3, 90.5, corner: 3) }
+  body = extrude(plan, 15.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

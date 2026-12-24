@@ -1,0 +1,17 @@
+partdown 2
+part "Carte ESP32" {
+  // Montée retournée : composants dessous, broches et fiches vers le haut. Origine sous le circuit ; X le long, USB vers +X
+  material "FR4"
+  color "#23272e"
+  bought
+  designation "ESP32 DevKit WROOM-32, 30 broches, 4 trous à 47 × 23,4"
+  mass 10 g
+  sketch pcb_plan on xy { outline = rect(51.5, 28.3, corner: 1.5) - circle(d: 3, center: [23.5, 11.7]) - circle(d: 3, center: [-23.5, 11.7]) - circle(d: 3, center: [23.5, -11.7]) - circle(d: 3, center: [-23.5, -11.7]) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch module_plan on xy(-3.2) { outline = rect(18, 16, center: [-14, 0]) + rect(7.5, 8, center: [22.6, 0]) }
+  module = extrude(module_plan, 3.2)
+  // rough: broches, et fiches Dupont avec le coude des fils
+  sketch pins_plan on xy(1.6) { outline = rect(38.1, 2.5, center: [0, 12.2]) + rect(38.1, 2.5, center: [0, -12.2]) }
+  pins = extrude(pins_plan, 23)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

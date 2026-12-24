@@ -1,0 +1,12 @@
+partdown 2
+part "Patin" {
+  // Origine au centre de la sphère de contact, z vers le genou
+  material "TPU 95A"
+  color "#3f3a3f"
+  made by print(walls: 3, infill: 60)
+  param r: length = 5 "Rayon de contact"
+  sketch profile on xz { half = path([0, -r], arc([r, 0], through: [r * 0.70711, -r * 0.70711]), line([4.2, 8.9]), line([2.85, 8.9]), line([2.22, 8.15]), line([2.22, 5.95]), line([2.65, 5.2]), line([2.65, 4.2]), line([1.6, 2.8]), line([0, 2.8]), line([0, -r])) }
+  body = revolve(profile, axis: y)
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 8.9], z: [0, 0, 1], x: [1, 0, 0])
+}

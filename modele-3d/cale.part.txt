@@ -1,0 +1,13 @@
+partdown 2
+part "Cale de servo" {
+  // Rattrape la hauteur des oreilles, qui varie de 16 à 19 mm selon les lots
+  use servo = part("servo.part")
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 2, infill: 100, layer: 0.1)
+  param t: length = 1.4 in 0.3..3 "Épaisseur"
+  sketch plan on xy { outline = rect(4.2, 11.6, corner: 0.6) - circle(d: 2.4) }
+  body = extrude(plan, t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "Condensateur 470 µF" {
+  // Couché : axe selon +Z, z=0 au fond
+  material "ABS"
+  color "#1f2a44"
+  bought
+  designation "Condensateur 470 µF 16 V, Ø10 × 13, broche OFF du module de coupure"
+  mass 1.5 g
+  sketch plan on xy { outline = circle(d: 10) }
+  body = extrude(plan, 13)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,31 @@
+partdown 2
+part "Servo MG90S" {
+  // Repère : axe de sortie en x=0 y=0, dessous du boîtier en z=0, long côté vers +X
+  material "ABS"
+  color "#7d8590"
+  bought
+  designation "Servo micro MG90S, pignons métal, 180°"
+  mass 13.4 g
+  param case_l: length = 22.8 "Longueur du boîtier"
+  param case_w: length = 12.2 "Largeur du boîtier"
+  param case_h: length = 22.7 "Hauteur du boîtier"
+  param axis_in: length = 5.9 "Axe depuis le bout proche"
+  param tab_z: length = 17.5 in 16..19 "Dessous des oreilles"
+  param tab_t: length = 2.5 "Épaisseur des oreilles"
+  param tab_l: length = 32.4 "Longueur aux oreilles"
+  param hole_l: length = 28 "Entraxe des trous"
+  param boss_top: length = 27 "Haut du bossage"
+  param spline_top: length = 29 "Haut des cannelures"
+  let mid = case_l / 2 - axis_in
+  sketch case_plan on xy { outline = rect(case_l, case_w, center: [mid, 0], corner: 0.8) }
+  case = extrude(case_plan, case_h)
+  sketch tab_plan on xy(tab_z) { outline = rect(tab_l, case_w, center: [mid, 0], corner: 0.8) }
+  tabs = extrude(tab_plan, tab_t)
+  // bossage double du réducteur
+  sketch boss_plan on xy(case_h) { outline = circle(d: 11.8) + circle(d: 5.6, center: [6.4, 0]) }
+  boss = extrude(boss_plan, boss_top - case_h)
+  sketch spline_plan on xy(boss_top) { outline = circle(d: 4.8) }
+  shaft = extrude(spline_plan, spline_top - boss_top)
+  tab_holes = hole(tabs.top, at: [[mid - hole_l / 2, 0], [mid + hole_l / 2, 0]], d: 2)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

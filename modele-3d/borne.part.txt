@@ -1,0 +1,14 @@
+partdown 2
+part "Borne à levier" {
+  // Dessous à z=0 ; les fils entrent par la face +X
+  material "polycarbonate"
+  color "#e08a3c"
+  bought
+  designation "Borne Wago 221-415, 5 fils, 30 × 18,6 × 8,4"
+  mass 4 g
+  sketch plan on xy { outline = rect(18.6, 30, corner: 0.8) }
+  body = extrude(plan, 8.4)
+  sketch entry_plan on yz(9.3) { outline = circle(d: 3.4, center: [-11.2, 4.2]) + circle(d: 3.4, center: [-5.6, 4.2]) + circle(d: 3.4, center: [0, 4.2]) + circle(d: 3.4, center: [5.6, 4.2]) + circle(d: 3.4, center: [11.2, 4.2]) }
+  entries = cut(entry_plan, depth: 11)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

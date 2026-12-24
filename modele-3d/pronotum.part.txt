@@ -1,0 +1,52 @@
+partdown 2
+part "Pronotum" {
+  material "PLA"
+  color "#c3d95b"
+  made by print(walls: 3, infill: 15)
+  param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
+  param base: length = 17 "Bas de la coque"
+  param ridge: length = 43 "Hauteur de l'arête"
+  param wall: length = 1.2 "Paroi"
+  use wings = part("volume_elytres.part", k: k, base: base)
+  sketch plan on xy(base) {
+    side = path([0, -76.9 * k], spline([[-16.2 * k, -70.2 * k], [-26.2 * k, -64.4 * k], [-34.5 * k, -56 * k], [-41.2 * k, -44.4 * k], [-43.3 * k, -33.5 * k], [-39.5 * k, -21 * k], [-27.8 * k, -11 * k], [-16.2 * k, -4.6 * k], [0, -1.4 * k]]), line([0, -76.9 * k]))
+    outline = side + mirror(side, across: y)
+  }
+  body = extrude(plan, ridge + 30)
+  let u0 = 62 * k
+  let crown = plot(v, from: -1, to: 1, count: 9, at: plot(u, from: -1, to: 1, count: 9, at: [u0 * u, (-40 + 52 * v) * k, base + ridge - 0.1 * (u0 * u) - 0.0058 * u0 * u * u0 * u - 14 * v * v * (1 - v)]))
+  right_dome = cut(surface: crown, toward: [0, 0, 1])
+  left_dome = mirror(right_dome, across: yz)
+  rim = fillet(edges(right_dome + left_dome, body.sides), 2)
+  hollow = shell(open: body.bottom, wall: wall)
+  // Le bord arrière recouvre les élytres
+  over_wings = cut(import: wings)
+  // Bandes sombres de l'image : des fentes d'aération
+  sketch slits_plan on xy(base + ridge + 5) {
+    slit = path([-15.6 * k, -66 * k], spline([[-20 * k, -54 * k], [-20.6 * k, -42 * k], [-17 * k, -29 * k], [-11.5 * k, -20 * k]]), spline([[-14 * k, -30 * k], [-16.4 * k, -42 * k], [-15.6 * k, -54 * k], [-12 * k, -67 * k]]), line([-15.6 * k, -66 * k]))
+    outline = round(slit, 0.8) + mirror(round(slit, 0.8), across: y)
+  }
+  slits = cut(slits_plan, depth: ridge - 4)
+  // Plots des deux vis latérales M3×8
+  sketch pad_plan on xy(base) {
+    side = polygon([[30, -44], [33.2, -44], [35.6, -39], [36.8, -33.6], [30, -33.6]])
+    outline = side + mirror(side, across: y)
+  }
+  pads = extrude(pad_plan, 10)
+  sketch head_plan on yz(60) { outline = circle(d: 7, center: [-39, 22]) }
+  spot_l = cut(head_plan, depth: 60 - 33)
+  sketch head_plan_r on yz(-33) { outline = circle(d: 7, center: [-39, 22]) }
+  spot_r = cut(head_plan_r, depth: 27)
+  sketch screw_plan on yz(60) { outline = circle(d: 3.4, center: [-39, 22]) }
+  screws = cut(screw_plan, depth: 120)
+  // Encoches au-dessus des têtes de vis M2×5 des hanches avant
+  sketch notch_plan on xy(base + 1.8) { outline = rect(6.5, 6, center: [29.6, -48]) + rect(6.5, 6, center: [-29.6, -48]) }
+  notches = cut(notch_plan, depth: 10)
+  // Passage de la tête et de ses pattes de fixation
+  sketch neck_plan on xz(90) { outline = rect(30.2, 25, center: [0, 18.3], corner: 0.5) + rect(45, 8, center: [0, 14.8], corner: 0.5) }
+  neck = cut(neck_plan, depth: 42)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_l = place(origin: [33, -39, 22], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_r = place(origin: [-33, -39, 22], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [0, -36, base], z: [0, 0, -1], x: [1, 0, 0])
+}

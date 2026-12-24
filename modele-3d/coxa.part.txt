@@ -1,0 +1,91 @@
+partdown 2
+part "Coxa" {
+  // Repère : axe de hanche vertical en x=0 y=0, X vers l'extérieur, z=0 sur l'axe du fémur
+  use servo = part("servo.part")
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 3, infill: 15)
+  param side: ratio = 1 in -1..1 "1 : patte gauche ; -1 : patte droite"
+  param l1: length = 31 "Hanche → fémur"
+  param pocket_l: length = 23.2 "Poche : longueur"
+  param pocket_w: length = 12.5 "Poche : largeur"
+  param wall: length = 1.6 "Paroi latérale"
+  param floor_t: length = 3.2 "Fond porte-pivot"
+  param seat_h: length = 16 "Hauteur des plots d'oreilles"
+  param hip_z: length = -17 "Dessous du servo de hanche"
+  param femur_y: length = 13 "Dessous du servo de fémur"
+  param plug_w: length = 8.8 "Largeur du trou de fiche"
+  param plug_h: length = 8 "Hauteur du trou de fiche, depuis le dessous du servo"
+  param hub_d: length = 9.7 "Trou du moyeu"
+  param key: length = 11.3 "Logement de la collerette"
+  let mid = servo.case_l / 2 - servo.axis_in
+  let half_w = pocket_w / 2 + wall
+  let mouth = femur_y - seat_h
+  let inner = l1 - half_w
+  // Berceau du servo de hanche
+  sketch hip_plan on xy(hip_z - floor_t) {
+    outline = round(polygon([[-12.2, -3.6], [-7.2, -half_w], [inner + wall, -half_w], [inner + wall, half_w], [-7.2, half_w], [-12.2, 3.6]]), 0.4)
+  }
+  hip_box = extrude(hip_plan, seat_h + floor_t)
+  // Berceau du servo de fémur, ouvert vers -Y
+  sketch femur_plan on xz(-femur_y - floor_t) {
+    outline = round(polygon([[l1 - 4, 12.2], [l1 - half_w, 7.4], [l1 - half_w, -19.2], [l1 - 5, -23.3], [l1 + 5, -23.3], [l1 + half_w, -19.2], [l1 + half_w, 7.4], [l1 + 4, 12.2]]), 0.8)
+  }
+  femur_box = extrude(femur_plan, seat_h + floor_t)
+  // Équerres : raidissent la jonction des deux berceaux
+  sketch gusset_plan on xz(-half_w) { outline = polygon([[inner - 5.5, hip_z - floor_t + 0.5], [inner + 3, hip_z - floor_t + 0.5], [inner + 3, hip_z - floor_t - 2.8], [inner - 1.6, hip_z - floor_t - 2.8]]) }
+  gusset = extrude(gusset_plan, half_w - mouth)
+  sketch web_plan on xy(hip_z - floor_t) { outline = polygon([[inner - 5, half_w - 0.5], [inner + 0.5, half_w - 0.5], [inner + 0.5, half_w + 5]]) }
+  web = extrude(web_plan, seat_h + floor_t)
+  // Poches des servos
+  sketch hip_pocket_plan on hip_box.top { outline = rect(pocket_l, pocket_w, center: [mid, 0], corner: 0.4) }
+  hip_pocket = cut(hip_pocket_plan, depth: seat_h)
+  sketch femur_pocket_plan on femur_box.front { outline = rect(pocket_w, pocket_l, center: [l1, -mid], corner: 0.4) }
+  femur_pocket = cut(femur_pocket_plan, depth: seat_h)
+  // Allègements derrière les blocs de vis, à 45° pour rester imprimables ; ils servent aussi aux câbles
+  sketch hip_relief_plan on xz(20) { outline = polygon([[-7.9, -25], [-7.9, -13], [-13.5, -7.4], [-13.5, -25]]) }
+  hip_relief = cut(hip_relief_plan, depth: 40)
+  sketch femur_relief_plan on yz(l1 + 20) { outline = polygon([[17, 7.9], [9.5, 7.9], [4.9, 12.5], [17, 12.5]]) + polygon([[17, -18.9], [11, -18.9], [6, -23.9], [17, -23.9]]) }
+  femur_relief = cut(femur_relief_plan, depth: 40)
+  // Fenêtres dans les parois
+  sketch hip_window_plan on xz(20) { outline = rect(18, 10.5, center: [6, -9], corner: 2) }
+  hip_windows = cut(hip_window_plan, depth: 40)
+  sketch femur_window_plan on yz(l1 + 13) { outline = rect(12, 19, center: [6.3, -5.5], corner: 2) }
+  femur_window = cut(femur_window_plan, depth: 10)
+  sketch floor_window_plan on hip_pocket.floor { outline = rect(7, 8, center: [13, 0], corner: 2) }
+  floor_window = cut(floor_window_plan, depth: 5)
+  sketch back_window_plan on femur_pocket.floor { outline = rect(8, 7, center: [l1, -13], corner: 2) }
+  back_window = cut(back_window_plan, depth: 5)
+  // Avant-trous des vis M2×8 autoformeuses
+  hip_screws = hole(hip_box.top, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 6)
+  femur_screws = hole(femur_box.front, at: [[l1, -mid - 14], [l1, -mid + 14]], d: 1.65, depth: 6)
+  // Moyeux des pivots : glissés de l'intérieur avant le servo, leur collerette carrée ne peut pas tourner
+  hip_pivot = hole(hip_pocket.floor, at: [0, 0], d: hub_d)
+  femur_pivot = hole(femur_pocket.floor, at: [l1, 0], d: hub_d)
+  sketch hip_key_plan on hip_pocket.floor { outline = rect(key, key, corner: 0.4) }
+  hip_key = cut(hip_key_plan, depth: 1)
+  sketch femur_key_plan on femur_pocket.floor { outline = rect(key, key, center: [l1, 0], corner: 0.4) }
+  femur_key = cut(femur_key_plan, depth: 1)
+  // Sorties des câbles, côté proche de l'axe ; la fiche de 8 × 2,6 y passe
+  sketch hip_cable_plan on yz(-14) { outline = rect(plug_w, plug_h, center: [0, hip_z + plug_h / 2], corner: 0.8) }
+  hip_cable = cut(hip_cable_plan, depth: 9, from: -9)
+  sketch femur_cable_plan on xy(14) { outline = rect(plug_w, plug_h, center: [l1, femur_y - plug_h / 2], corner: 0.8) }
+  femur_cable = cut(femur_cable_plan, depth: 9)
+  // G sur les pattes gauches, D sur les droites (imprimées en miroir) ; l'autre lettre tombe hors de la pièce
+  let right = (1 - side) / 2
+  sketch side_letter_plan on xy(12.2) { outline = move(text("G", height: 4.4, stroke: 0.7, at: [0, -1.6], align: center), by: [31 + 500 * right, 0]) + move(mirror(text("D", height: 4.4, stroke: 0.7, at: [0, -1.6], align: center), across: y), by: [531 - 500 * right, 0]) }
+  side_letter = cut(side_letter_plan, depth: 0.4)
+  frame hip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_servo = place(origin: [0, 0, hip_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_bolt = place(origin: [0, 0, hip_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_cap = place(origin: [0, 0, hip_z - 7.2], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_shim_a = place(origin: [mid - 14, 0, hip_z + seat_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_shim_b = place(origin: [mid + 14, 0, hip_z + seat_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame femur_servo = place(origin: [l1, femur_y, 0], z: [0, -1, 0], x: [0, 0, -1])
+  frame femur_bolt = place(origin: [l1, femur_y, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame femur_cap = place(origin: [l1, femur_y + 7.2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame femur_shim_a = place(origin: [l1, mouth, -mid + 14], z: [0, -1, 0], x: [0, 0, -1])
+  frame femur_shim_b = place(origin: [l1, mouth, -mid - 14], z: [0, -1, 0], x: [0, 0, -1])
+  frame femur_axis = place(origin: [l1, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [l1 + half_w, 6, -5], z: [1, 0, 0], x: [0, 1, 0])
+}

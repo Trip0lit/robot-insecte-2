@@ -1,0 +1,59 @@
+partdown 2
+part "Étage puissance" {
+  // Se pose sur le support, deux vis M2×5 : borne de masse W4 à gauche, module de coupure à droite, à l'air libre
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 3, infill: 15)
+  param t: length = 1.4 "Fond"
+  param half_gap: length = 7.5 "Demi-couloir des diodes"
+  param wago_w: length = 18.6 "Borne : profondeur"
+  param wago_l: length = 30 "Borne : longueur"
+  param wago_h: length = 8.4 "Borne : hauteur"
+  param air: length = 4 "Air sous le module"
+  param dy4: length = -0.9 "Décalage de W4 vers l'avant, pour passer sous la coque"
+  let end = wago_l / 2 + 0.3
+  let out = half_gap + wago_w + 0.2
+  let mx = -16.9
+  sketch plan on xy {
+    frame_o = polygon([[-24.2, -end - 1.5], [24.2, -end - 1.5], [26.3, 1.5 - end], [26.3, end + 1.5], [-26.3, end + 1.5], [-26.3, 1.5 - end]]) + rect(6, 4, center: [13.75, -end]) - rect(12, 23.6, corner: 1.5)
+    notch = rect(5.6, 3.4, center: [19.75, end + 0.9]) + rect(5.6, 3.4, center: [19.75, -end - 0.9])
+    outline = frame_o + rect(1.6, 22, center: [out + 0.4, 3]) + circle(d: 5.4, center: [0, 14.6]) + circle(d: 5.4, center: [0, -14.6]) - notch - mirror(notch, across: y) - circle(d: 2.3, center: [0, 14.6]) - circle(d: 2.3, center: [0, -14.6]) - rect(11, 17, center: [16.8, 0], corner: 1.5) - rect(9, 11, center: [mx, 0], corner: 1.5)
+  }
+  base = extrude(plan, t)
+  sketch lip_plan on xy(t - 0.4) {
+    outline = rect(1.2, 22, center: [out + 0.6, 3]) + rect(1.1, 1.7, center: [6.75, end - 0.85 + dy4]) + rect(1.1, 1.7, center: [6.75, 0.85 - end + dy4])
+  }
+  lips = extrude(lip_plan, 3.4)
+  // Doigts souples de la borne
+  sketch finger_plan on yz(11.5) {
+    one = polygon([[end, t - 0.4], [end + 1.1, t - 0.4], [end + 1.1, t + wago_h + 1], [end + 0.25, t + wago_h + 1], [end - 0.5, t + wago_h + 0.3], [end - 0.5, t + wago_h + 0.25], [end, t + wago_h - 0.1]])
+    outline = move(one + mirror(one, across: y), by: [dy4, 0])
+  }
+  fingers = extrude(finger_plan, 4.5)
+  // Module de coupure : quatre appuis d'angle, deux doigts souples aux bouts
+  sketch rest_plan on xy(t - 0.4) {
+    one = rect(3, 2.4, center: [7.5, 7.7])
+    row = one + mirror(one, across: x)
+    outline = move(row + mirror(row, across: y), by: [mx, 0])
+  }
+  rests = extrude(rest_plan, air + 0.4)
+  sketch stop_plan on xy(t + air - 0.4) {
+    one = rect(1.2, 2.4, center: [8.4, 7.7])
+    row = one + mirror(one, across: x)
+    outline = move(row + mirror(row, across: y), by: [mx, 0])
+  }
+  stops = extrude(stop_plan, 1.8)
+  let e = 9.1
+  let z = t + air + 1.6
+  sketch clip_plan on yz(mx - 3) {
+    one = polygon([[e, t - 0.4], [e + 1, t - 0.4], [e + 1, z + 1.3], [e + 0.2, z + 1.3], [e - 0.4, z + 0.3], [e - 0.4, z + 0.25], [e, z]])
+    outline = one + mirror(one, across: y)
+  }
+  clips = extrude(clip_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame w4 = place(origin: [half_gap + wago_w / 2, dy4, t], z: [0, 0, 1], x: [-1, 0, 0])
+  frame cutoff = place(origin: [mx, 0, t + air], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [0, 14.6, t], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_b = place(origin: [0, -14.6, t], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(base.bottom, at: [0, 0])
+}

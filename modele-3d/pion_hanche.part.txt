@@ -1,0 +1,13 @@
+partdown 2
+part "Pion de hanche" {
+  // Outil : centre le gabarit de hanche dans le trou Ø5 de la plaque haute
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 4, infill: 100)
+  sketch head_plan on xy { outline = circle(d: 11) }
+  head = extrude(head_plan, 3)
+  sketch pin_plan on xy(3) { outline = circle(d: 4.8) }
+  pin = extrude(pin_plan, 4.2)
+  tip = chamfer(edges(pin.top), 0.5)
+  frame print_bed = place(head.bottom, at: [0, 0])
+}

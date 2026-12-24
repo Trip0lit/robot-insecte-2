@@ -1,0 +1,16 @@
+partdown 2
+part "Collier" {
+  // Collier nylon serré autour d'une pièce et de la plaque haute ; z=0 contre la plaque, vers le bas
+  material "nylon 6/6"
+  color "#2a2a2a"
+  bought
+  mass 0.5 g
+  designation "Collier nylon 2,5 × 100, serré sur {w} × {h}"
+  param w: length = 26 "Largeur serrée"
+  param h: length = 8 "Hauteur serrée"
+  param plate: length = 2.4 "Épaisseur de la plaque"
+  param t: length = 1.1 "Épaisseur"
+  sketch plan on xz(-1.25) { outline = rect(w + 2 * t + 0.2, h + plate + 2 * t + 0.2, center: [0, (h - plate) / 2], corner: 0.6) - rect(w + 0.2, h + plate + 0.2, center: [0, (h - plate) / 2], corner: 0.4) }
+  body = extrude(plan, 2.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

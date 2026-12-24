@@ -1,0 +1,36 @@
+partdown 2
+part "Élytres" {
+  // Capot amovible : donne accès aux cartes. L'avant se glisse sous le pronotum, deux vis M3 le tiennent.
+  material "PLA"
+  color "#98bb3b"
+  made by print(walls: 3, infill: 15)
+  param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
+  param base: length = 17 "Bas de la coque"
+  param ridge: length = 39 "Hauteur de l'arête"
+  param wall: length = 1.2 "Paroi"
+  let grow = 0
+  let wf = 43.6
+  sketch plan on xy(base) {
+    side = path([0, -22], line([wf * k, -22]), line([46.2 * k, -16 * k]), line([46.2 * k, 20 * k]), spline([[45 * k, 47 * k], [42 * k, 57.3 * k], [37.4 * k, 63.6 * k], [27.8 * k, 70.8 * k], [14.5 * k, 76.8 * k], [0, 79.3 * k]]), line([0, -22]))
+    whole = side + mirror(side, across: y)
+    outline = whole
+  }
+  body = extrude(plan, ridge + 30)
+  let u0 = 62 * k
+  let crown = plot(v, from: 0, to: 1, count: 13, at: plot(u, from: -1, to: 1, count: 9, at: [u0 * u, (-52 + 146 * v) * k, base + grow + ridge - 0.1 * (u0 * u) - 0.0052 * u0 * u * u0 * u - 0.44 * ridge * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65)]))
+  right_dome = cut(surface: crown, toward: [0, 0, 1])
+  left_dome = mirror(right_dome, across: yz)
+  sketch tail_plan on xy(100) { outline = rect(120, 40, center: [0, 69.6]) }
+  tail = cut(tail_plan, depth: 100)
+  hollow = shell(open: body.bottom + tail.walls, wall: wall)
+  // Le devant reste ouvert sous le pronotum
+  sketch front_plan on xz(30) { outline = round(polygon([[-31, base - 3], [31, base - 3], [31, base + 19], [29, base + 24.5], [18.5, base + 24.5], [18.5, base + 32.5], [-18.5, base + 32.5], [-18.5, base + 24.5], [-29, base + 24.5], [-31, base + 19]]), 1.5) }
+  front = cut(front_plan, depth: 14)
+  // Ouïes d'aération
+  sketch vent_plan on yz(60) { outline = slot(from: [-11, base + 12], to: [-2, base + 16], width: 2.6) + slot(from: [3, base + 12], to: [12, base + 16], width: 2.6) + slot(from: [17, base + 12], to: [26, base + 16], width: 2.6) }
+  vents = cut(vent_plan, depth: 120)
+  sketch screw_plan on yz(60) { outline = circle(d: 3.4, center: [35.8, 22]) }
+  screws = cut(screw_plan, depth: 120)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -22, base + 25], z: [0, -1, 0], x: [1, 0, 0])
+}

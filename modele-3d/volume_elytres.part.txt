@@ -1,0 +1,21 @@
+partdown 2
+part "Volume des élytres" {
+  // Outil de coupe : le volume plein des élytres, avec un jeu. N'est pas imprimé.
+  material "PLA"
+  param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
+  param base: length = 17 "Bas de la coque"
+  param ridge: length = 39 "Hauteur de l'arête"
+  param grow: length = 0.4 "Jeu"
+  let wf = 43.6 + grow / k
+  let wide = 46.2 * k + grow
+  sketch plan on xy(base - 5) {
+    side = polygon([[0, -22 - grow], [wf * k, -22 - grow], [wide, -16 * k - grow], [wide, 90 * k], [0, 90 * k]])
+    outline = side + mirror(side, across: y)
+  }
+  body = extrude(plan, ridge + 40)
+  let u0 = 62 * k
+  let crown = plot(v, from: 0, to: 1, count: 13, at: plot(u, from: -1, to: 1, count: 9, at: [u0 * u, (-52 + 146 * v) * k, base + grow + ridge - 0.1 * (u0 * u) - 0.0052 * u0 * u * u0 * u - 0.44 * ridge * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65)]))
+  right_dome = cut(surface: crown, toward: [0, 0, 1])
+  left_dome = mirror(right_dome, across: yz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

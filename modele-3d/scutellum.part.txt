@@ -1,0 +1,23 @@
+partdown 2
+part "Scutellum" {
+  // Triangle sombre collé sur les élytres, il en épouse la courbure
+  material "PETG"
+  color "#6a6a35"
+  made by print(walls: 3, infill: 100, layer: 0.12)
+  param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
+  param base: length = 17 "Bas de la coque"
+  param ridge: length = 39 "Hauteur de l'arête"
+  param t: length = 1.4 "Épaisseur"
+  use wings = part("volume_elytres.part", k: k, base: base, ridge: ridge, grow: 0.05)
+  let grow = t
+  sketch plan on xy(base + 20) { outline = round(polygon([[-12.6, -2.4], [0, 0], [12.6, -2.4], [0, 21.4]]), 1.2) }
+  body = extrude(plan, 60)
+  let u0 = 62 * k
+  let crown = plot(v, from: 0, to: 1, count: 13, at: plot(u, from: -1, to: 1, count: 9, at: [u0 * u, (-52 + 146 * v) * k, base + grow + ridge - 0.1 * (u0 * u) - 0.0052 * u0 * u * u0 * u - 0.44 * ridge * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65)]))
+  right_dome = cut(surface: crown, toward: [0, 0, 1])
+  left_dome = mirror(right_dome, across: yz)
+  under = cut(import: wings)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Dessous concave sur supports : il est caché une fois collé, la face visible reste nette
+  frame print_bed = place(origin: [0, 8, 54.15], z: [0, 0, -1], x: [1, 0, 0])
+}

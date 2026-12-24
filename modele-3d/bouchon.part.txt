@@ -1,0 +1,15 @@
+partdown 2
+part "Bouchon de prise" {
+  // Coiffe une prise sous tension de la batterie. Cotes de prise courantes, à essayer sur le pack reçu
+  material "PETG"
+  color "#e08a3c"
+  made by print(walls: 3, infill: 100)
+  param w: length = 8.3 "Largeur intérieure"
+  param d: length = 2.9 "Épaisseur intérieure"
+  param depth: length = 9 "Profondeur"
+  sketch plan on xy { outline = rect(w + 2.4, d + 2.4, corner: 1) }
+  body = extrude(plan, depth + 1.2)
+  sketch bore_plan on xy(depth + 1.2) { outline = rect(w, d) }
+  bore = cut(bore_plan, depth: depth)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

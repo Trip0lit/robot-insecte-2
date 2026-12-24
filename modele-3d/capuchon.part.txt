@@ -1,0 +1,14 @@
+partdown 2
+part "Capuchon de pivot" {
+  // Rondelle large : la vis la serre contre le bout du moyeu, la pièce menée tourne derrière avec du jeu
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 4, infill: 100)
+  param d: length = 12.4 "Diamètre"
+  param t: length = 1.2 "Épaisseur"
+  sketch plan on xy { outline = circle(d: d) - circle(d: 3.3) }
+  body = extrude(plan, t)
+  soft = chamfer(edges(body.top), 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

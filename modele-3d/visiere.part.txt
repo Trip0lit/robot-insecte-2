@@ -1,0 +1,14 @@
+partdown 2
+part "Visière" {
+  // Masque sombre : l'écrou du bouton Départ, posé devant, le serre contre la tête, deux ergots l'empêchent de tourner
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 3, infill: 40)
+  sketch plan on xz(80) { outline = rect(25.6, 11.4, center: [0, 16.6], corner: 3) - circle(d: 7.4, center: [0, 17.6]) }
+  body = extrude(plan, 1.6)
+  soft = chamfer(edges(body.end), 0.3)
+  sketch peg_plan on xz(78.6) { outline = circle(d: 2, center: [10, 17.6]) + circle(d: 2, center: [-10, 17.6]) }
+  pegs = extrude(peg_plan, 1.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}

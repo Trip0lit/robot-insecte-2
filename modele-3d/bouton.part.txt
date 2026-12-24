@@ -1,0 +1,23 @@
+partdown 2
+part "Bouton Départ" {
+  // rough: z=0 sur la visière, tête vers +Z ; corps à mesurer, seul le perçage de 7,3 est annoncé
+  material "ABS"
+  color "#2f9e44"
+  bought
+  designation "Bouton-poussoir vert R1829G, OFF-(ON), perçage 7,3 mm, avec son écrou"
+  mass 4 g
+  // Construction retenue : canon fileté, corps derrière la façade, écrou devant la visière.
+  // La façade (trou de 7,4 dans 3,2 mm) accepte aussi l'autre construction : collerette devant, écrou derrière
+  param panel: length = 3.2 "Façade et visière réunies"
+  sketch bush_plan on xy(-panel) { outline = circle(d: 7) }
+  bush = extrude(bush_plan, panel + 3)
+  sketch nut_plan on xy { outline = ngon(6, across: 9) }
+  nut = extrude(nut_plan, 2)
+  sketch cap_plan on xy(3) { outline = circle(d: 5.5) }
+  cap = extrude(cap_plan, 2.5)
+  sketch body_plan on xy(-panel - 13) { outline = circle(d: 10) }
+  body = extrude(body_plan, 13)
+  sketch lugs_plan on xy(-panel - 18) { outline = rect(0.6, 2.4, center: [-2.5, 0]) + rect(0.6, 2.4, center: [2.5, 0]) }
+  lugs = extrude(lugs_plan, 5.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

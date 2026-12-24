@@ -1,0 +1,23 @@
+partdown 2
+part "Gabarit de hanche" {
+  // Outil. Se pose sur la plaque haute, percé au droit de l'axe de hanche ; la fourche tombe sur les deux flasques du fémur.
+  // La fente se cale sur la tête de la première vis du palonnier. X vers la patte, origine sur l'axe
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 3, infill: 15)
+  param slot_deg: angle = 180 in 135..180 "180 : pattes du milieu ; 135 : pattes de coin, à retourner selon le côté"
+  param half: length = 20.5 "Demi-ouverture de la fourche"
+  param t: length = 1.8 "Épaisseur"
+  sketch plan on xy {
+    neck = rect(34, 9, center: [15, 0])
+    bridge = rect(5, 2 * half + 8, center: [32, 0])
+    tines = rect(26, 4, center: [42.5, half + 2]) + rect(26, 4, center: [42.5, -half - 2])
+    // bras court aux coins coupés : il s'arrête avant les plots et les cartes
+    arm = turn(polygon([[0, -3.8], [8.6, -3.8], [9.8, -2.6], [9.8, 2.6], [8.6, 3.8], [0, 3.8]]), slot_deg)
+    head = turn(slot(from: [9, 0], to: [16, 0], width: 4.3), slot_deg)
+    outline = round(circle(d: 12) + neck + bridge + tines + arm, 1) - circle(d: 5.1) - head
+  }
+  body = extrude(plan, t)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

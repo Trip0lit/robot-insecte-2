@@ -1,0 +1,705 @@
+# Notice de montage
+
+Copie lisible de l'onglet Build it, sans les vues 3D ni les schémas de câblage. **Suivre les étapes dans l'ordre.**
+
+> Prototype : rien n'a encore été construit ni essayé en vrai. Faire vérifier la conception, le câblage et la batterie par une personne qualifiée avant la première mise sous tension.
+
+## Outils
+
+- Station de soudage Velleman VTSS7, avec support et éponge (27,90 €)
+- Multimètre UT131A (19,90 €)
+- Pince à dénuder 0,2 à 3 mm (7,90 €)
+- Pince coupante HT109 (7,40 €)
+- Tournevis JT02 : PH0, PH1, plats (6,90 €)
+- Lunettes de protection EN166 (2,90 €)
+- Cutter (2,50 €)
+- Clé hexagonale 2 mm, grande branche de 45 mm au moins, livrée avec l'imprimante Bambu Lab
+- Outils imprimés des plateaux 0 et 1
+- Ordinateur et téléphone
+- À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 31 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive
+
+Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
+
+## Préparation et essais sur table
+
+### 1. Lire ceci avant de commencer
+
+- Ce n'est pas un jouet. Petites pièces : hors de portée des enfants de moins de 3 ans et des animaux. Jamais sans la présence d'un adulte.
+- Prototype : rien n'a encore été construit ni essayé en vrai.
+- Seul arrêt d'urgence : la bascule rouge du dos. Le bouton vert allume ; un second appui peut éteindre.
+- Les autres coupures sont censées agir. Seuls les essais plus loin le montreront.
+- Batterie débranchée pour souder, visser ou déplacer un fil. Jamais sans surveillance.
+- Avant la première mise sous tension : relecture du câblage par une personne qualifiée.
+
+### 2. Commander l'étape 1 : 374 €
+
+- Liste, quantités et liens : achats/liste-achats.md. Vérifiez chaque prix dans le panier.
+- Arrondis : servos forts 79 €, FlashRC 66 €, Gotronic 110 €, Amazon 110 €, magasin 8 €. L'étape 2 ajoute 7 € : 381 € en tout.
+- Batterie : « LiFe » et 6,6 V. Jamais LiPo 7,4 V.
+- Servos : 180°, jamais 360°.
+- Coffret M2 : au moins 50 vis M2×5 et 50 vis M2×8 visibles sur la photo. Écrous frein : 3 sachets de 10. Rallonges de servo : 8, longueur 15 cm à vérifier sur la fiche.
+- Clé hexagonale 2 mm de l'imprimante : mesurez sa grande branche. 45 mm ou plus : bon. Plus courte : specs/sans_outils_v4.md, §9.
+
+### 3. Imprimer le plateau 0
+
+- Fichier impression/0-a-imprimer-en-premier.3mf, PETG, sans supports.
+- Gabarit des modules, Réglette, un Moyeu, un Capuchon, Bride de servo.
+- Gardez les réglages du fichier.
+- Ébavurez au cutter, lame vers l'extérieur, lunettes sur le nez.
+
+### 4. Essayer le Moyeu dans la Réglette
+
+- Trois trous, marqués 1, 2 et 3 points.
+- Bon : dans le trou à 2 points, le Moyeu tourne sans forcer ni ballotter.
+- Il force : réglage « XY hole compensation » à +0,1. Il ballotte : −0,1. Réimprimez la Réglette seule, recommencez.
+- Notez la valeur. Aux plateaux 2 et 3, elle ne va que sur la Plaque basse et les 6 Flasques roulement, objet par objet.
+- Partout ailleurs : 0. Sinon les trous des vis M2 s'agrandissent aussi, et les vis risquent de ne plus tenir.
+
+### 5. Essayer 2 vis M2 dans la Réglette
+
+- Avant toute pièce du robot. Bloc marqué M2, lunettes.
+- 1 vis M2×8 dans le trou du dessus, 1 dans le trou du côté : tournevis PH0 ou PH1.
+- Bon : elles mordent, entrent jusqu'à la tête, à la main, et le bloc ne se fend pas. Arrêtez dès que la tête touche. Reprenez les 2 vis.
+- Une vis tourne dans le vide ou le bloc se fend : n'imprimez aucune pièce du robot, signalez-le.
+
+### 6. Présenter chaque pièce au gabarit
+
+- ESP32 (composants vers le bas), PCA9685, MPU6050, SEN0291, 2808 : à plat sur leurs picots.
+- Batterie, borne Wago, servos, porte-fusible avec fusible posé et capot refermé : dans leur fente. Batterie plus courte que le trait 92.
+- Bascule et bouton : dans leur trou.
+- Une pièce n'entre pas : n'imprimez pas la pièce du robot concernée, signalez l'écart.
+
+### 7. Choisir l'épaisseur des Cales
+
+- Posez un MG90S debout contre l'escalier du gabarit, une oreille au-dessus des marches.
+- La plus haute marche qui passe donne l'épaisseur gravée devant. Refaites avec un MG92B.
+- 1.4 : les Cales des plateaux 2 et 3 vont bien. 0 : pas de Cale.
+- Autre valeur : impression/cales/cales-<valeur>.3mf. N'employez que celles-là.
+- Les deux modèles diffèrent : rangez les deux épaisseurs à part.
+
+### 8. Contrôler le premier servo reçu
+
+- Un MG90S, puis un MG92B. À faire avant les plateaux 2 et 3.
+- Servo debout sur le gabarit, contre la marche « FIL 8 ». Bon : son câble sort plus bas que le dessus de la marche.
+- Plus haut : n'imprimez pas ces plateaux, signalez-le.
+- Longueur du câble, fiche comprise, à la règle : 235 mm, tout passe. Moins : tableau de specs/electronique.md, §3.
+- Palonnier simple dans l'empreinte « PALONNIER » : ses trous à 9 et 14 mm de l'axe tombent en face.
+
+### 9. Imprimer les outils et le support des bornes
+
+- impression/1-outils-montage.3mf, PETG, sans supports : Gabarits de patte G et D, 2 Gabarits de hanche et leur Pion, Levier de couple, Tréteau, Étiquette, 2 Bouchons.
+- Puis impression/2-robot-petg-chassis-hanches.3mf dans Bambu Studio, onglet Objets : ne gardez que « Support puissance » et « Étage puissance ».
+- Sélectionnez les autres, touche Suppr. Imprimez en PETG. Fermez sans enregistrer : le fichier complet servira plus tard.
+- Le reste du robot attend l'essai de couple.
+
+### 10. Installer l'IDE Arduino
+
+- Ordinateur : Arduino IDE 2, site arduino.cc.
+- Préférences, « URL de gestionnaire de cartes » : l'adresse est dans firmware/README.md, §1.
+- Outils > Carte > Gestionnaire : « esp32 par Espressif Systems », version 2.0.17. Pas la version 3.
+- Aucune bibliothèque à installer.
+
+### 11. Programmer l'ESP32 seul
+
+- Rien d'autre sur la carte, batterie loin de la table. Câble USB livré avec l'ESP32.
+- Ouvrez firmware/hexapode/hexapode.ino. Carte « ESP32 Dev Module », port apparu au branchement, puis →.
+- « Connecting… » dure : tenez le bouton BOOT.
+- Moniteur série à 115200, bouton EN : « Scarabee, firmware v5 ». « ABSENT » est normal.
+- Notez le mot de passe Wi-Fi sur papier : robot fermé, il ne s'affiche plus.
+- Bon : le téléphone, sur le Wi-Fi « Scarabee », ouvre http://192.168.4.1. Sinon : firmware/README.md, §2.
+
+### 12. Préparer le poste de soudure
+
+- Surface qui ne brûle pas (carreau de carrelage), fenêtre ouverte, lunettes. Enfants et animaux hors de la pièce. Batterie ailleurs.
+- Fer sur son support, éponge humide. Débranchez-le en partant. Lavez-vous les mains après.
+- Brûlure : eau fraîche pendant au moins 10 minutes.
+- Gaine : approchez le fût du fer à 2 mm, sans toucher, en tournant. Ni briquet ni flamme.
+- Pour tenir les fils : torsadez-les, coincez-les sous un livre, ou pince à épiler.
+
+### 13. S'entraîner à souder sur des chutes
+
+- Coupez un fil Dupont en six bouts : pince coupante. Dénudez 8 mm : pince à dénuder, vis réglée pour ne couper aucun brin.
+- Molette sur 350. Mouillez la panne d'étain, essuyez-la sur l'éponge.
+- Chauffez les deux fils 1 s, étain sur les fils et non sur la panne, retirez, ne bougez plus 3 s.
+- Bon : brillant, lisse, coulé entre les brins. En boule : +20. L'étain fume fort : −20.
+- Cinq essais, puis tirez fort. Continuez quand 3 de suite tiennent.
+
+### 14. Couper et repérer les fils
+
+- Pince coupante. Écrivez chaque nom sur un bout de ruban.
+- AWG20 rouge : bascule vers IN+ 20 cm, VIN 12, VOUT 8, W3 vers PCA 12, pont PCA 8.
+- AWG20 noir : masse du 2808 12 cm, W4 vers PCA 12, pont PCA 8.
+- Dupont : 5 coupés au milieu (faisceau, signaux des 2 genoux droits), 3 coupés à 15 cm d'une fiche (VIN, GND, GPIO23 de l'ESP32).
+- Dupont sans fiche : A et B 12 cm, OFF 6 cm, 4 bouts de 6 cm.
+- Écrivez W1, W2, W3 et W4 sur les bornes.
+
+### 15. Soudures 1 et 2 : genoux droits
+
+- 350, 3 s chacune. Fil sur fil, gaine 2,4 enfilée d'abord.
+- 2 rallonges JR de 15 cm : gardez le côté où la fiche du servo s'enfonce, coupez l'autre au ras de la fiche.
+- Séparez les 3 fils sur 6 cm. Fil orange (ou blanc) sur un demi-fil Dupont : signaux GPIO25 et GPIO26.
+- Rouge et marron : dénudez 22 mm, repliez en deux, torsadez.
+- Bon : bip d'un bout à l'autre, rien ne bouge en tirant.
+
+### 16. Soudures 3 à 6 : le faisceau
+
+- 350, 3 s chacune. 4 torsades de 4 fils : 3V3, GND, SDA, SCL. Gaine 4,8.
+- Dans chacune : un demi-fil Dupont pour l'ESP32, un pour le PCA9685, un bout de 6 cm pour le MPU6050, un fil du câble du SEN0291.
+- Câble du SEN0291 : gardez le bout au connecteur blanc. Suivez les lettres du module, pas les couleurs.
+- Étiquetez chaque fiche.
+- Bon : bip entre les 4 bouts d'une torsade, aucun bip entre deux torsades.
+
+### 17. Soudures 7 à 10 : le MPU6050
+
+- 350, 2 s chacune. Fil dans trou, sans barrette.
+- 3V3 dans VCC, GND dans GND, puis SCL et SDA. Rien dans XDA, XCL, AD0, INT.
+- Soudez côté opposé aux composants, coupez à ras.
+- Bon : bip de chaque trou à sa torsade, aucun bip entre deux trous voisins.
+
+### 18. Soudures 11 et 12 : le bouton vert
+
+- 350, 2 s chacune. Gaine 2,4 sur les fils A et B.
+- Passez chaque fil dans l'œil d'une cosse, repliez, soudez. Pas de sens.
+- Bon : bip entre A et B bouton appuyé, rien bouton relâché.
+
+### 19. Soudures 13 et 14 : la bascule rouge
+
+- 380, 3 s au plus par cosse : le plastique fond. Une minute entre les deux. Panne posée par le côté.
+- Fusible retiré. Cosse 1 : le fil libre du porte-fusible. Cosse 2 : le fil rouge de 20 cm. Gaine 9,5.
+- Bon : bip entre les cosses sur marche, rien sur arrêt. Marquez l'arrêt d'un O.
+- La cosse 1 sera refaite au montage : son fil doit traverser le Pygidium.
+
+### 20. Soudures 15 et 16 : l'alimentation de l'ESP32
+
+- 350, 3 s chacune. À la suite : diode 1N5819, fusible réarmable, fil Dupont « VIN ».
+- La bande de la diode regarde le fusible réarmable.
+- Gaine partout, sauf les 11 derniers millimètres de l'autre patte de la diode.
+- Bon : bip du fusible réarmable à la fiche Dupont.
+
+### 21. Soudures 17 à 23 : le Pololu 2808
+
+- 380, 3 s chacune. Fil dans trou. Lisez les noms imprimés.
+- AWG20 : rouge 12 cm dans VIN, rouge 8 cm dans VOUT, noir 12 cm dans GND.
+- Fins : A et B du bouton vert dans A et B, fil de 6 cm dans OFF.
+- Condensateur 470 µF : patte côté bande (−) dans le second trou GND, gainée.
+- Bon : aucun bip entre VIN et GND, VOUT et GND, OFF et GND. Un bip bref du condensateur est normal.
+
+### 22. Soudure 24 : l'épissure OFF
+
+- 350, 4 s. Quatre brins torsadés : fil OFF, patte + du 470 µF, une patte de la 22 kΩ, fil « GPIO23 ». Gaine 4,8.
+- Autre patte de la 22 kΩ : repliez-la en deux, gainez jusqu'à 11 mm du bout.
+- Bon : environ 22 kΩ entre cette patte et la fiche GPIO23.
+- La coupure automatique repose sur cette épissure : tirez dessus deux fois.
+
+### 23. Soudures 25 et 26 : le pont du PCA9685
+
+- 380, 3 s chacune. Au bout de la carte opposé au bornier : fil rouge de 8 cm dans V+, noir de 8 cm dans GND.
+- L'autre bout ira dans le bornier.
+- Bon : aucun bip entre V+ et GND, ni entre V+ et VCC.
+
+### 24. Fixer le montage sur sa planche
+
+- Planche en bois sèche, sinon carton rigide. Ni eau ni objet métallique sur la table.
+- Support puissance : 4 vis M2×8 dans le bois, tournevis PH0 ou PH1. Sur du carton : ruban. Ces vis resserviront.
+- Enclenchez W2 à droite, W3 à gauche. Puis Étage puissance : 2 vis M2×5, W4 et le 2808 enclenchés.
+- W1, porte-fusible et cartes : colliers ou ruban isolant. Bascule et bouton vert au bord, faciles à atteindre.
+- Bon : planche penchée, rien ne glisse ni ne se touche.
+
+### 25. Préparer la batterie et le cordon
+
+- Cordon MPX loin de la batterie : coupez les deux fiches bananes, isolez aussitôt les deux bouts au ruban.
+- Bouchon large sur la prise d'équilibrage, étroit sur la prise JR : elles sont sous tension, sans fusible.
+- Secouez : ils doivent tenir. Trop lâches ou trop serrés : ruban isolant.
+- Multimètre, tension continue, pointe rouge sur le + de la prise verte : +6,4 à +6,9 V. Signe « − » : ne branchez rien.
+
+### 26. Bloquer le chargeur sur LiFe
+
+- Curseur du chargeur sur LiFe, tenu par du ruban isolant solide.
+- Collez l'Étiquette « LiFe / JAMAIS LiPo » à côté.
+- Relisez le curseur avant chaque charge : sur LiPo, il dépasserait la tension maximale du pack.
+
+### 27. Charger la batterie hors du robot
+
+- Sur du carrelage, rien d'inflammable autour. Ne vous absentez pas, ne dormez pas.
+- Curseur relu : LiFe. Courant : 1 A. Cordon XT60 vers JR, puis prise d'équilibrage.
+- Pack gonflé, percé, chaud ou sous 4 V : ne le chargez pas.
+- Lampe verte, avant de débrancher : pointes dans la prise verte, 7,1 à 7,3 V. Plus : débranchez aussitôt, n'utilisez plus ce pack, point de collecte.
+- Puis débranchez, Bouchons remis, 10 min de repos : 6,9 V au plus. Entre 6,9 et 7,3 V : attendez encore.
+
+### 28. Câbler la puissance sur la planche
+
+- Batterie débranchée, fusible retiré. Bornes W : dénudez 11 mm, levier levé, un fil par trou, levier baissé, tirez.
+- Cordon MPX : dénudez le rouge à 12 cm, mettez-le dans W1. Seulement ensuite le noir à 22 cm, dans W4. Jamais deux bouts nus à la fois.
+- W1 : aussi le porte-fusible. Bascule : fil de 20 cm sur la vis IN+ du SEN0291.
+- 2808 : VIN sur la vis IN−, GND sur la vis GND, VOUT dans W2.
+- De W2 à W3 : les 2 diodes 1N5822, bande côté W3.
+- Dans W2 aussi : la patte de la 22 kΩ et celle de la 1N5819.
+
+### 29. Câbler les masses et les signaux
+
+- W4 : PCA9685, ESP32, fils marron des 2 genoux droits. W3 : leurs fils rouges. Fils fins repliés en deux.
+- Bornier du PCA9685, petit tournevis plat. V+ : W3, pont rouge, + du 1000 µF. GND : W4, pont noir, bande du 1000 µF.
+- ESP32 : 3V3, GND, 21 vers SDA, 22 vers SCL, 23 vers l'épissure OFF, 27 vers OE, 25 genou avant droit, 26 genou arrière droit, VIN, GND.
+- PCA9685 : 3V3 sur VCC, jamais sur V+.
+- SEN0291 : interrupteurs A0 sur 1, A1 sur 0. Ruban isolant sur les fiches VIN et GND de l'ESP32.
+
+### 30. Contrôler sans batterie
+
+- Multimètre. Batterie débranchée, fusible retiré, aucun servo. Jamais le calibre 10 A.
+- Bornes W : pointe dans la petite fente d'essai.
+- Aucun bip : SDA et SCL, 3V3 et GND, W2 et W4, VCC et V+. Entre W3 et W4 : une seconde au plus.
+- Résistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. Environ 22 kΩ de OFF à W2.
+- À l'œil, car aucune mesure ne le dit : bande des 2 condensateurs vers GND, bande des 1N5822 vers W3.
+- Une valeur anormale : arrêtez-vous et cherchez.
+
+### 31. Faire relire le câblage
+
+- Obligatoire avant la première mise sous tension.
+- Montrez à une personne qualifiée le schéma et le tableau de specs/electronique.md, §1 et §3.
+- À regarder ensemble : polarités, fusible 7,5 A marron, 3 diodes, bandes des condensateurs, brins qui dépassent, fils fins repliés.
+
+### 32. Mesurer la polarité côté robot
+
+- Lunettes, visage écarté, main près de la bascule. Fusible retiré, bascule sur arrêt.
+- Branchez la batterie sur le cordon. Pointe rouge sur W1, noire sur W4 : +6,4 à +6,9 V.
+- Signe « − » : débranchez, inversez rouge et noir du cordon. Le SEN0291 n'y survivrait pas.
+- Bon : débranchez la batterie, puis posez le fusible 7,5 A.
+
+### 33. Premier essai, sans ESP32 ni servo
+
+- Lunettes, visage écarté, main sur la bascule. Fiches de l'ESP32 débranchées. Pointes sur W2 et W4.
+- Branchez la batterie, bascule sur marche : moins de 0,3 V.
+- Bouton vert : tension de la batterie, puis chute seule sous 0,3 V en 1 à 6 s. Immédiate : rebond ou second appui, attendez 15 s et recommencez.
+- Elle ne chute pas : bascule sur arrêt, vérifiez la 22 kΩ et le fil OFF. Ne continuez pas.
+- Odeur, fumée ou chaleur : bascule rouge, puis débranchez la batterie.
+
+### 34. Essai avec l'ESP32, sans servo
+
+- Bascule sur arrêt, batterie et USB débranchés. Rebranchez l'ESP32, relisez chaque nom, ruban isolant sur VIN et GND.
+- Multimètre : bip de 3V3 à VCC du PCA9685 et de GND à W4. Aucun bip continu de VIN à 3V3, de VIN à GND, de 3V3 à GND.
+- Alors seulement : batterie, attendez 15 s, marche, bouton vert.
+- W2–W4 reste à la tension de la batterie. W3–W4 : 0,05 à 0,5 V de moins, jamais plus de 6,9 V.
+- ESP32 : 5,7 à 6,6 V sur VIN, 3,2 à 3,4 V sur 3V3.
+- Page http://192.168.4.1 : tension à 0,1 V près du multimètre, courant de 0,1 à 0,2 A. « Absent » : vérifiez la torsade de ce module.
+
+### 35. Essayer toutes les coupures
+
+- Aucun servo. Pointes sur W2 et W4. Attendez 15 s avant chaque rallumage.
+- 1. Tenez le bouton EN de l'ESP32 : sous 0,3 V en moins de 6 s. Sur la planche seulement.
+- 2. Page, « Essais de coupure », « Couper toute l'alimentation » : moins de 1 s.
+- 3. « Essai carte muette », puis « Essai programme bloqué » : moins de 6 s chacun.
+- 4. Bascule rouge : aussitôt. Puis, bascule sur arrêt et câble USB branché : moins de 0,5 V dans la première minute.
+- Une seule échoue : bascule rouge, n'allez pas plus loin.
+
+### 36. Essayer le fil VIN débranché
+
+- Aucun servo, tous les modules branchés. Bascule sur arrêt, ôtez le ruban de VIN, rallumez, puis retirez la seule fiche VIN.
+- Bon : W2–W4 sous 0,3 V en moins de 10 s.
+- Sinon : bascule rouge. C'est possible avec un câblage juste.
+- Le robot reste utilisable si vous basculez dès que la page ou la lampe de l'ESP32 s'éteint.
+- Bascule sur arrêt, remettez la fiche et son ruban isolant. La bascule rouge reste le seul arrêt d'urgence.
+
+### 37. Installer l'essai de couple
+
+- Bascule sur arrêt. Un MG90S sur la voie 0, fil marron côté GND.
+- Servo dans la Bride : 2 vis M2×8, tournevis PH0 ou PH1. Bride au bord de la table, 2 kg de livres posés dessus. Rien à serrer.
+- Marche, bouton vert. Page, Calibration, « Centrer » (appui de 2 s).
+- Il tourne sans s'arrêter : version 360°, ne le montez pas.
+- ARRÊT, bascule sur arrêt. Palonnier simple dans le Levier : 2 vis M2×5. Posez-le horizontal sur l'axe, puis la vis d'axe du sachet.
+- Mains et visage hors du cercle du levier.
+
+### 38. Lever 156 g, puis 242 g
+
+- Pièces de 50 centimes dans un sachet, au crochet du Levier. Pas d'eau près du montage.
+- MG90S, voie 0 : 20 pièces. MG92B, voie 1 : 31 pièces, avec le palonnier de son propre sachet vissé dans le Levier. Bascule sur arrêt à chaque changement.
+- Page : « Avant droite », puis « Hanche » (voie 0) ou « Fémur » (voie 1). « Centrer », puis +1° (ou −1°) plusieurs fois. Bon : le levier monte et tient 1 à 2 s. Soulagez-le.
+- Levier retenu à la main : lâchez après 5 s. Si rien ne coupe, n'en concluez rien : un servo seul tire peu.
+- N'enregistrez pas ces réglages : l'ARRÊT les efface.
+- Mauvais : renvoyez ce lot. N'imprimez pas les plateaux 2 à 5.
+
+### 39. Régler l'échelle et l'horloge
+
+- Sac ôté, règle debout près du crochet. « Centrer », 0, puis −5° trois fois : notez la hauteur.
+- +5° six fois : notez de nouveau. ARRÊT. Choisissez l'écart, « Enregistrer l'échelle ». Environ 52 mm.
+- Une fois avec le MG90S (voie 0), une fois avec le MG92B (voie 1). Bascule sur arrêt à chaque changement.
+- Horloge : bascule sur arrêt, MG90S sur GPIO25, « Centrer », notez la hauteur. Bascule sur arrêt, voie 0, « Centrer ». Plus de 2 mm d'écart : ARRÊT, « Horloge + » ou « − », recommencez.
+- Tout reste en mémoire. Changer l'échelle ou l'horloge plus tard oblige à refaire neutres et sens.
+
+### 40. Acheter l'étape 2 : 7 €
+
+- Seulement si les deux servos ont réussi.
+- Velcro de 16 mm au plus, 2 bandes de 20 cm. Graisse silicone. Mousse de 2 mm récupérée.
+- Total des deux étapes : 381 €.
+
+## Impression du robot
+
+### 41. Imprimer le plateau 2
+
+- Seulement si tout est bon : Moyeu, vis M2, gabarit, « FIL 8 », Cales, essai de couple.
+- Fichier impression/2-robot-petg-chassis-hanches.3mf, PETG. Supports : Coxas seulement.
+- Support et Étage puissance déjà imprimés : supprimez-les du plateau. Restent 2 Plaques, 6 Coxas, 1 Flasque palonnier, 12 Cales de servo, 1 Cale de batterie.
+- « XY hole compensation » : votre valeur sur la Plaque basse, 0 sur les autres. Gardez parois et remplissage : à 100 %, le robot dépasse 830 g.
+- Ôtez les supports à la pince à épiler. Bon : le Moyeu d'essai tourne dans les 6 trous de la Plaque basse.
+
+### 42. Imprimer le plateau 3
+
+- Fichier impression/3-robot-petg-pattes.3mf, PETG. Supports : Tibias et Scutellum.
+- « XY hole compensation » : votre valeur sur les 6 Flasques roulement, 0 sur les autres.
+- 6 Tibias, 5 Flasques palonnier, 6 Flasques roulement, 18 Moyeux, 18 Capuchons, 8 Colonnes.
+- 24 Cales de servo, 3 Cales de batterie, Visière, 2 Orbites, Scutellum, Berceau.
+- Bon : avec le plateau 2, 36 Cales de servo et 4 Cales de batterie.
+
+### 43. Imprimer le plateau 4
+
+- Fichier impression/4-robot-pla-coque.3mf, PLA. Supports : Pronotum et Pygidium.
+- Mandibules fixes, à bouts ronds : ébavurez-les au cutter.
+- Bon : la Bascule s'enclenche dans le Pygidium, le bouton passe dans la Tête.
+
+### 44. Imprimer le plateau 5
+
+- Fichier impression/5-robot-tpu.3mf, TPU, lentement, sans supports.
+- 6 Patins et 2 Antennes. Sans TPU, le robot glisse.
+
+## Montage
+
+### 45. Trier les pièces gauches et droites
+
+- Une lettre est gravée dans chaque pièce de patte : G, gauche du robot ; D, droite. Elles sont en miroir.
+- Coxa : lettre sur le dessus. Tibia : sur le bout opposé au pied.
+- Flasque palonnier : face extérieure, près du trou du genou. Flasque roulement : face extérieure, au milieu.
+- Bon : 3 tas G et 3 tas D, chacun avec 1 Coxa, 1 Tibia, 1 Flasque palonnier, 1 Flasque roulement.
+
+### 46. Centrer et étiqueter les 18 servos
+
+- 12 MG90S (hanches, genoux), 6 MG92B (fémurs). Sans palonnier, couchés sur la table. Gardez chaque sachet avec son modèle : les palonniers ne sont pas interchangeables.
+- Branchez-les par trois, marron côté GND. Bascule sur arrêt à chaque changement. Voies : specs/electronique.md, §3.
+- « Centrer » : chacun tourne, puis tient sans trembler. Il tourne sans fin : version 360°, renvoyez-le.
+- ARRÊT, bascule sur arrêt, batterie débranchée. Plus aucun servo alimenté jusqu'aux essais, pattes accrochées.
+- Ruban de papier et stylo sur chaque fiche : patte, articulation, voie. Ensuite, les cartes les cacheront.
+
+### 47. Glisser les Moyeux et leurs écrous
+
+- Exemple : patte du milieu gauche. À la main.
+- 2 écrous frein M3, un par Moyeu, anneau de nylon côté servo.
+- 2 Moyeux dans la Coxa, par l'intérieur, collerette carrée dans son logement. Ils sont inaccessibles ensuite.
+- Il force : grattez le trou au cutter jusqu'à ce que la collerette soit à fond. Ici il doit être serré, comme dans le Tibia.
+- Bon : le Moyeu dépasse dehors de 4 mm et ne tourne pas.
+
+### 48. Monter deux servos dans la Coxa
+
+- Hanche : MG90S, axe vers le haut. Fémur : MG92B, couché, axe vers l'avant.
+- Fiche d'abord : passez-la par le trou du fond, puis descendez le servo.
+- 1 Cale sous chaque oreille. 4 vis M2×8, deux par servo : tournevis PH0 ou PH1.
+- Bon : servo immobile, Cales non écrasées, câbles non pincés.
+
+### 49. Équiper le Tibia
+
+- 1 écrou frein M3 dans le Moyeu, Moyeu par l'intérieur, puis la fiche dans son trou, 2 Cales, servo MG90S.
+- 2 vis M2×8 : tournevis PH0 ou PH1.
+- Patin : une goutte de colle cyanoacrylate, enfoncez à la main jusqu'au clic du bourrelet.
+- Bon : après 10 min, le Patin ne vient pas en tirant fort.
+
+### 50. Visser les palonniers sur le Flasque
+
+- Flasque palonnier, face creuse vers vous, cannelures vers vous. Côté lettre gravée au dos (genou) : palonnier simple d'un sachet MG90S. À l'autre bout (fémur) : palonnier simple d'un sachet MG92B.
+- 4 vis M2×5, deux par palonnier, par l'autre face : tournevis PH0 ou PH1.
+- Ni M2×6 ni M2×8 : elles toucheraient le servo.
+- Bon : palonniers à fleur.
+
+### 51. Articuler la patte sur ses pivots
+
+- Une noisette de graisse silicone sur les 2 Moyeux qui dépassent.
+- Fiche du genou : de l'intérieur vers l'extérieur par la fente du Flasque roulement.
+- Enfilez le Flasque roulement sur la Coxa, puis le Tibia dans son autre trou.
+- 2 Capuchons, 2 vis M3×8 : clé hexagonale 2 mm. Serrez jusqu'au contact du Moyeu. Pas de colle : elle bloquerait le pivot.
+- Bon : tout tourne librement, Capuchons impossibles à arracher.
+
+### 52. Caler la patte dans son gabarit
+
+- Servos centrés, batterie débranchée. Gabarit G à gauche, D à droite. Pivots en bas.
+- Palonnier de rechange du même modèle sur chaque axe : tournez à la main, lentement, jusqu'à ce que les cannelures tombent en face. Ôtez-le.
+- Le Flasque porte 2 palonniers : engagez-les ensemble, à plat, d'un coup.
+- 1 vis M3×12 au milieu, clé hexagonale 2 mm. Puis 2 vis d'axe par les trous de 5 mm, PH0 ou PH1.
+- L'axe est à 9° au plus de son centre : la page le rattrapera.
+- Bon : tenon à fond, la patte sort du gabarit et y revient sans forcer.
+
+### 53. Assembler les cinq autres pattes
+
+- Mêmes gestes. Droites : pièces en miroir, gabarit D.
+- Par patte : 6 vis M2×8, 4 M2×5, 2 M3×8, 1 M3×12, 3 écrous frein, 2 vis d'axe.
+- Il reste 6 Capuchons et 6 vis M3×8 pour les hanches.
+- Bon : chaque articulation bouge lentement à la main, sans frottement, câble libre.
+
+### 54. Visser les palonniers de hanche
+
+- Plaque haute à l'envers. 1 palonnier simple des sachets MG90S dans chacune des 6 empreintes, cannelures vers vous.
+- 12 vis M2×5, deux par palonnier, par l'autre face : tournevis PH0 ou PH1.
+- Bon : bras des palonniers à fleur de la plaque.
+
+### 55. Accrocher les deux pattes du milieu
+
+- Batterie débranchée. Tréteau sur un gros livre, Plaque haute dessus, à l'endroit. Pieds dans le vide. Un poids de 300 g au milieu, ou faites-la tenir : la première patte la ferait basculer.
+- La patte entre encore dans son gabarit G ou D ? Sinon, ramenez-la lentement à la main.
+- Gabarit de hanche droit : Pion dans le trou de 5 mm, fente sur la tête de la première vis du palonnier.
+- Même calage : axe tourné à la main, cannelures en face, puis présentez la patte par-dessous.
+- La fourche descend sur les 2 Flasques. Ôtez gabarit et Pion. Vis d'axe du sachet par le trou de 5 mm : tournevis PH0 ou PH1.
+- Bon : le gabarit remis en place retombe sans forcer.
+
+### 56. Accrocher les quatre pattes de coin
+
+- Même méthode, Gabarit de hanche coudé : 45° vers l'avant devant, 45° vers l'arrière derrière. Retournez-le pour l'autre côté.
+- 4 vis d'axe des sachets : tournevis PH0 ou PH1.
+- Gauches marquées G, droites D. Tenez la plaque d'une main.
+- Bon : les 6 pattes tiennent, aucune ne touche sa voisine.
+
+### 57. Essayer les 18 sens, cartes sur la planche
+
+- Rien n'est encore vissé : l'électronique reste sur sa planche, à plat, à côté du Tréteau. Doigts hors des pattes.
+- Une patte branchée à la fois, sur ses voies. Bascule sur arrêt à chaque changement. Câble trop court : ajoutez une rallonge entière.
+- « Centrer », choisissez le servo, +5°. Bon : la hanche va vers l'avant, le fémur monte, le pied s'écarte. Puis −5°.
+- Sens faux : ARRÊT, « Inverser ce servo », recommencez cet essai.
+- Les 18 bons : « Les 18 sens sont bons ». Le robot refuse d'armer avant.
+
+### 58. Régler les 18 neutres au gabarit
+
+- Une patte branchée à la fois. Bascule sur arrêt à chaque changement. Gabarit retiré, puis « Centrer ». La coupure arrive après 1 min : relancez.
+- D'abord le gabarit G ou D contre les pivots : réglez le fémur et le genou. Ensuite seulement le gabarit de hanche avec son Pion : réglez la hanche.
+- Il ne glisse pas : retirez-le, puis +1° ou −1°. Recommencez jusqu'à ce qu'il glisse sans forcer. Jamais de gabarit en place pendant un appui.
+- Le Pion reste 1 à 2 mm plus haut qu'au montage : posé sur la vis d'axe, c'est normal.
+- Plus de 9° : bascule sur arrêt, ôtez vis d'axe et palonnier, reprenez d'une dent.
+- « Enregistrer les décalages » après chaque patte : couper ou ARRÊT efface le reste. À la fin, photographiez « En mémoire ».
+
+### 59. Visser le MPU6050
+
+- Batterie débranchée. Démontez la planche d'essai, sans défaire les soudures. Les 18 fiches sont étiquetées.
+- Enfilez d'abord, sans le serrer, le collier arrière du SEN0291 dans ses fentes : ensuite, le MPU6050 le gênerait.
+- MPU6050 sur ses 2 plots à l'avant, composants dessus, fils vers l'arrière. 2 vis M2×5 : tournevis PH0 ou PH1.
+- Descendez le connecteur blanc du SEN0291 par la fenêtre avant gauche.
+- Bon : la carte est bien à plat. Elle mesure l'inclinaison.
+
+### 60. Visser les 2 Colonnes arrière
+
+- À deux si possible. Plaque à l'envers sur 2 livres de 5 cm, l'arrière dans le vide, pattes en haut.
+- Chaque coin arrière a 2 trous. Prenez le plus près du bord : 1 Colonne dessus. L'autre trou est pour le Pygidium.
+- 2 vis M3×8 par l'autre face : clé hexagonale 2 mm. Elles taillent leur filet : arrêtez dès que ça serre.
+- Maintenant, pas après : le Pygidium cachera ces 2 têtes.
+- Bon : les 2 Colonnes sont droites et ne tournent plus.
+
+### 61. Poser le Pygidium
+
+- Plaque toujours à l'envers. Pygidium par-dessous, ses 2 creux sur les têtes des vis des Colonnes.
+- 2 vis M3×12 par l'intérieur : clé hexagonale 2 mm.
+- Elles taillent leur filet dans le plastique : arrêtez dès que ça serre.
+- Bon : aucun jour entre le Pygidium et la plaque.
+
+### 62. Attacher SEN0291 et porte-fusible
+
+- SEN0291 à l'avant, ses vis vers l'arrière : 2 colliers dans les fentes et la fenêtre avant. Celui de l'arrière est déjà enfilé.
+- Porte-fusible à l'arrière, capot vers l'arrière, fils vers l'avant. Batterie loin : posez le fusible 7,5 A maintenant, refermez.
+- Puis son Berceau par-dessus : 2 colliers. Il sépare le porte-fusible de la batterie : ne l'oubliez pas.
+- Serrez à la main, coupez les queues à ras : pince coupante.
+- Ouvrez et refermez le capot une fois : robot fermé, un fusible se changera par l'arrière, au-dessus de la Porte, batterie sortie. Il ne s'ouvre pas : coupez le collier arrière et remettez-le moins serré.
+
+### 63. Passer la bascule dans le Pygidium
+
+- Coupez d'abord la gaine de la cosse 1 au cutter, lame vers l'extérieur. Chauffez à 380, 3 s au plus, et tirez le fil du porte-fusible.
+- Il longe le Berceau, monte par la fenêtre arrière, puis traverse le trou du Pygidium. Gaine 9,5 dessus.
+- Le fil rouge de la cosse 2 fait le chemin inverse et ressort sous la plaque.
+- Ressoudez la cosse 1 à plus de 5 cm du plastique : 380, 3 s. Gainez, laissez refroidir.
+- Enclenchez la bascule à la main, O vers l'arrière.
+- Bon : bip entre les deux fils sur marche, rien sur arrêt.
+
+### 64. Refaire les liaisons sous la plaque
+
+- W1 d'abord, dans la main : le rouge du cordon MPX et le fil du porte-fusible. Puis W1 au milieu, trous vers l'arrière, 1 collier.
+- Petit tournevis plat. Vis IN+ : fil de la bascule, le long du bord droit.
+- Par la fenêtre avant, les deux fils du 2808 : rouge sur IN−, noir sur GND. Branchez le connecteur blanc.
+- Noir du cordon MPX : bout isolé, le long du bord gauche, puis en haut par la fenêtre avant gauche. Il attend W4.
+- Bon : chaque fil résiste quand on tire, aucun brin ne dépasse. La prise verte reste à l'arrière.
+- Multimètre, bascule sur marche. Bip : + de la prise verte à W1, puis à la vis IN+ ; − au bout noir, réisolé ensuite. Aucun bip entre + et −. Bascule sur arrêt.
+
+### 65. Équiper la Plaque basse
+
+- 6 Colonnes, 6 vis M3×8 par-dessous : clé hexagonale 2 mm. Les 2 trous du bord arrière restent vides.
+- 4 Cales de batterie : languette dans sa mortaise, une goutte de colle.
+- 2 sangles velcro, chacune par 2 longues fentes, boucle ouverte vers le haut.
+- Bon : la batterie, posée à plat, entre entre les Cales sans forcer. Retirez-la.
+
+### 66. Trier les câbles de servo
+
+- Robot toujours à l'envers. Passez chaque fiche de servo de l'autre côté de la Plaque haute.
+- Pattes avant : fente ovale entre la patte avant et celle du milieu, de leur côté. Pattes du milieu : première grande fenêtre rectangulaire. Pattes arrière : la grande fenêtre juste derrière.
+- Bon : 18 fiches du côté des cartes, étiquettes lisibles, aucun câble autour d'une Colonne.
+
+### 67. Fermer avec la Plaque basse
+
+- Graisse silicone sur les 6 Moyeux de hanche.
+- Posez la Plaque basse : 6 Moyeux dans 6 trous, 2 Colonnes arrière sur leurs 2 trous.
+- 6 Capuchons, 6 vis M3×8 : clé hexagonale 2 mm.
+- 2 vis M3×8 dans les 2 Colonnes arrière, même clé.
+- Tournez lentement à la main les deux hanches arrière d'une butée à l'autre : aucun câble près des Colonnes arrière.
+- Bon : chaque hanche tourne sans frotter, aucun câble coincé.
+
+### 68. Remettre le robot sur ses pieds
+
+- Posez-le sur le Tréteau, ses 2 trous ronds vers l'avant : les 4 patins du ventre dans leurs creux, pattes pendantes. Clé hexagonale 2 mm, par-dessus.
+- Juste derrière les pattes du milieu : 2 vis M3×8.
+- Juste devant, où la plaque est plus épaisse : 2 vis M3×12. Une M3×8 y tiendrait trop peu.
+- Les 2 trous de devant attendent la Tête.
+- Bon : les plaques ne bougent plus l'une par rapport à l'autre.
+
+### 69. Poser le Support puissance et ses bornes
+
+- Écartez vers l'arrière les fils qui sortent de la fenêtre avant. Bornes ôtées de leur Support.
+- Support puissance sur ses 4 plots : 4 vis M2×8, tournevis PH0 ou PH1. Avant les bornes : elles couvrent les vis.
+- Diodes 1N5822 dans W2 puis W3, bande côté W3. Enclenchez l'ensemble : W2 à droite, W3 à gauche.
+- Bon : les pattes des diodes ne touchent rien d'autre.
+
+### 70. Câbler W2 et W3, puis les vérifier
+
+- Avant l'Étage : une fois posé, il bloque leurs leviers.
+- Tenez l'Étage au-dessus et passez VOUT du 2808 par sa fenêtre du milieu. Les autres fils passeront dessous, vers l'arrière.
+- Dans W2 : VOUT, 22 kΩ, 1N5819. Dans W3 : rouge du PCA9685 et les rouges des 2 genoux droits, repliés en deux.
+- Leviers baissés. Tirez sur chacun des 10 fils et pattes.
+- Bon : rien ne sort, et chaque fil bipe avec sa borne, pointe dans la petite fente d'essai.
+
+### 71. Poser l'Étage, W4 et le 2808
+
+- Étage puissance : 2 vis M2×5, tournevis PH0 ou PH1. Aucun fil pincé dessous.
+- Enclenchez W4 à gauche, le 2808 à droite, composants dessus.
+- Condensateur 470 µF couché dans son creux, à l'arrière droit : 1 collier, sans l'écraser.
+- Dans W4 : le noir du cordon MPX, celui du PCA9685, celui de l'ESP32, les marrons des 2 genoux droits. Tirez sur chaque fil.
+- Rien de plastique posé sur le 2808 : il chauffe.
+
+### 72. Visser le PCA9685 et son condensateur
+
+- Fiches des servos vers l'extérieur gauche, connecteur à 6 broches vers l'avant. 4 vis M2×5 : tournevis PH0 ou PH1.
+- Les 18 fiches restent dehors, étiquettes visibles. Bornier, petit tournevis plat. V+ : fil de W3, pont rouge, + du 1000 µF. GND : fil de W4, pont noir, bande du 1000 µF.
+- À l'envers, ce condensateur peut éclater : comparez à votre photo de la planche.
+- Bon : aucun câble écrasé dessous, les deux pattes ne se touchent pas.
+
+### 73. Brancher, puis retourner l'ESP32
+
+- Noms cachés une fois la carte retournée : dessin dans specs/electronique.md, §3. Composants vers vous, enfichez : VIN, GND, 3V3, GND, 21, 22, 23, 25, 26, 27.
+- Relisez deux fois : 3V3 et VIN sont voisins des GND. Ruban isolant sur les fiches VIN et GND.
+- Retournez la carte, broches en haut, prise USB vers l'arrière. 4 vis M2×5 : tournevis PH0 ou PH1.
+- Bon : aucune fiche ne s'est soulevée.
+
+### 74. Relier le faisceau et OE
+
+- PCA9685, connecteur avant : GND, SCL, SDA, et 3V3 sur VCC. Rien sur V+.
+- GPIO27 de l'ESP32 vers OE : un fil Dupont entier.
+- Rangez les 4 torsades entre les cartes, sans les coincer sous une vis.
+- Bon : bip de VCC à 3V3, aucun bip de VCC à V+.
+
+### 75. Équiper la Tête
+
+- Visière devant. Bouton vert à canon fileté : corps derrière la Tête, canon vers l'avant, écrou devant, serré à la main.
+- Bouton à collerette, écrou derrière : bon aussi. Dessoudez ses 2 fils, passez-les par la Visière et la Tête, ressoudez à 5 cm du plastique, serrez l'écrou.
+- Mandibules : tenon dans son logement, 2 vis M3×8 par-dessus, clé hexagonale 2 mm.
+- Orbites enclenchées dans les flancs. LED facultatives, non comptées dans les achats. Antennes : poussez la pointe dans son trou.
+- Bon : rien ne tourne ni ne bouge.
+
+### 76. Coller, puis tirer sur chaque petite pièce
+
+- Colle cyanoacrylate, une goutte : chaque Antenne, chaque Orbite. Lunettes, pas de colle sur les doigts.
+- Après 10 min, tirez fort à la main sur les 2 Antennes, les 2 Orbites, les 6 Patins et les 12 Capuchons posés.
+- Une pièce vient : recollez. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.
+- Bon : aucune ne bouge. Un enfant ou un animal pourrait les avaler.
+
+### 77. Visser la Tête
+
+- Rangez les fils A et B derrière la Tête, au-dessus de la plaque.
+- 2 vis M3×12 à travers ses pattes, dans les Colonnes avant : clé hexagonale 2 mm.
+- Bon : la Tête ne bascule pas, le bouton clique.
+
+### 78. Refaire les contrôles sans batterie
+
+- Batterie loin, bascule sur arrêt, aucun servo branché. Le fusible reste en place. Reprenez « Contrôler sans batterie », ligne par ligne.
+- En plus : bip du − de la prise verte à W4, aucun bip entre son + et son −.
+- Puis nouvelle relecture par une personne qualifiée.
+
+### 79. Refaire les essais électriques
+
+- Robot sur le Tréteau, servos débranchés, batterie à côté, bascule sur arrêt. Lunettes, visage écarté.
+- Batterie seule : +6,4 à +6,9 V à sa prise verte, pointe rouge sur le +. Bascule sur arrêt, branchez-la : W2–W4 sous 0,3 V.
+- Bascule sur marche, bouton vert. Page : tension juste, capteurs présents.
+- Page, « Essais de coupure », les trois : tout s'éteint, lampe comprise, en moins de 6 s. Attendez 15 s entre deux. Puis la bascule.
+- Une seule échoue : bascule rouge, ne branchez aucun servo. Notez-le : rallumé, le robot accepterait quand même de marcher.
+- Bascule sur arrêt, batterie débranchée.
+
+### 80. Brancher les pattes gauches
+
+- Batterie débranchée. Fil marron côté GND, au bord de la carte.
+- Avant : hanche 2, fémur 3, genou 4. Un câble tire : une rallonge, voir l'étape suivante.
+- Milieu : hanche 8, fémur 9, genou 10.
+- Arrière : hanche 11, fémur 12, genou 13.
+- Bon : une boucle à chaque articulation, aucun câble tendu d'une butée à l'autre.
+
+### 81. Ranger les jonctions des rallonges
+
+- Batterie débranchée. Une jonction : la fiche du servo dans la rallonge, un tour de ruban isolant.
+- Genou avant droit : rallonge coupée, jonction en travers, à plat sur la plaque, juste devant l'ESP32, sous le condensateur 470 µF.
+- Bord droit, le long de l'ESP32, l'une sur l'autre : genou milieu en bas, fémur avant au milieu, genou arrière (rallonge coupée) en haut. Ruban isolant autour de la pile.
+- Fémur arrière droit trop court : en travers, derrière l'ESP32. Patte gauche : bord gauche, le long du PCA9685.
+- Câble court : jonction plus près de sa fenêtre. Bon : aucune entre les plaques ni dans une articulation.
+
+### 82. Brancher les pattes droites
+
+- Avant : hanche 0, fémur 1. Milieu : hanche 5, fémur 6, genou 7. Arrière : hanche 14, fémur 15. Câbles sous l'ESP32.
+- Rallonges coupées, signal du genou avant : GPIO25. Genou arrière : GPIO26.
+- Fil marron côté GND.
+- Bon : aucun câble tendu, rien ne dépasse du bord de la plaque.
+
+### 83. Loger la batterie
+
+- Bascule sur arrêt. Les 2 Bouchons sur leurs prises, secouez pour vérifier.
+- Glissez la batterie par l'arrière, câbles vers vous, sous les 2 sangles. Serrez-les. Elle bouge : mousse de 2 mm.
+- Porte : 2 vis M3×8, clé hexagonale 2 mm. La prise verte reste à portée, débranchée.
+- Bon : robot incliné, rien ne glisse ; aucun fil pincé par la Porte.
+
+### 84. Recontrôler les 18 servos, robot monté
+
+- Robot sur le Tréteau, pattes en l'air. Une main sur la bascule rouge, doigts hors des hanches et des genoux.
+- Page, Calibration, « Centrer ». Choisissez chaque servo, +5° puis −5°.
+- Bon : c'est bien lui qui bouge, dans le bon sens. Un autre bouge : bascule sur arrêt, deux fiches sont inversées.
+- Les 6 pattes passent encore au gabarit G ou D. Sinon : gabarit retiré, ±1°, « Enregistrer les décalages » avant tout ARRÊT.
+- « En mémoire » dit « 18 sens validés : oui ». Photographiez, puis ARRÊT.
+
+### 85. Essayer pattes en l'air
+
+- Sur le Tréteau. Doigts loin des hanches et des genoux : à l'allumage, chaque patte part d'un coup.
+- Page : « Essai pattes en l'air », puis « Alimenter », « Se lever », et chaque direction, lentement.
+- En pleine marche : bascule rouge. Tout doit s'arrêter aussitôt.
+- Après 2 min, moteurs coupés : approchez le dos de la main des servos et du 2808, sans toucher. Trop chaud : cherchez un frottement.
+- Bruit, odeur, patte qui force : bascule rouge. À la fin, ARRÊT et bascule sur arrêt : le mode « pattes en l'air » ne doit pas servir au sol.
+
+### 86. Régler les seuils au sol
+
+- Sans les Élytres ni le Pronotum. Sol plat, lisse et dur. Jamais sur une table ni près d'un escalier : il ne voit ni obstacle ni vide.
+- Ventre posé, « Alimenter », attendez 6 s, rien ne force : « Régler le seuil à l'arrêt ». Attendu : 0,3 à 0,4 A lus.
+- « Se lever », immobile 3 s, rien ne frotte : encore « Régler le seuil à l'arrêt ». Attendu : environ 1,1 A (calculé).
+- « C'est beaucoup », « trop bas » ou « refus » s'affiche : bascule rouge, cherchez, recommencez. Comparez au courant vu la fois d'avant ; s'il a doublé, cherchez.
+- Sans ces réglages, un servo bloqué pourrait ne pas être vu.
+
+### 87. Faire les premiers pas au sol
+
+- Bascule rouge à portée de main. Jamais de tapis, de joint ni de seuil de porte : sur trois pattes seulement, les servos n'ont aucune réserve de couple.
+- Marchez 20 s dans toutes les directions, puis « Régler le seuil de marche ». Attendu : environ 2,1 A (calculé). Bien plus : cherchez ce qui force.
+- Il s'arrête 3,5 s toutes les 45 s et se couche après 3 min : c'est prévu.
+- La page ou la lampe de l'ESP32 s'éteint : bascule rouge. Ne soulevez jamais le robot en marche. Debout, n'appuyez jamais dessus et ne le posez jamais de haut.
+
+### 88. Fermer la carapace
+
+- Bascule sur arrêt, batterie débranchée. Aucun fil au-dessus des bornes ni contre les bords.
+- Élytres : 2 vis M3×8 sur les côtés. Pronotum par-dessus leur bord avant : 2 vis M3×8. Clé hexagonale 2 mm.
+- Scutellum : une goutte de colle, au milieu du dos.
+- Bon : la coque se pose seule. Elle résiste : un fil est dessous, ne forcez pas.
+- Le poids a changé : refaites les trois réglages de seuil.
+
+### 89. Arrêter, ranger, recharger
+
+- Après usage : bascule sur arrêt, batterie sortie, prises coiffées, loin du métal et des enfants. Posez le robot à deux mains, jamais de haut, rien dessus.
+- Laissez refroidir, puis chargez : hors du robot, curseur relu sur LiFe, 1 A, sans vous absenter. Lampe verte, avant de débrancher : 7,1 à 7,3 V, comme la première fois.
+- Après une chute : sortez et regardez la batterie. Gonflée, percée ou chaude : ne la chargez plus, point de collecte.
+- Chaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les câbles aux articulations.

@@ -1,0 +1,20 @@
+partdown 2
+part "Réglette d'essai des pivots" {
+  // Outil : à imprimer avant les pattes, avec un moyeu. Trois alésages : 1 point Ø9,55 ; 2 points Ø9,70 (celui du robot) ; 3 points Ø9,85.
+  // Bloc M2 : deux avant-trous Ø1,65 comme ceux du robot, un couché (coxa, tibia) sur le flanc, un debout (plots des cartes) dessus
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 2, infill: 15)
+  sketch plan on xy {
+    dots = circle(d: 1.6, center: [-16, -7.6]) + circle(d: 1.6, center: [-1.5, -7.6]) + circle(d: 1.6, center: [1.5, -7.6]) + circle(d: 1.6, center: [13, -7.6]) + circle(d: 1.6, center: [16, -7.6]) + circle(d: 1.6, center: [19, -7.6])
+    outline = rect(63, 21, center: [6.5, -1.5], corner: 3) - circle(d: 9.55, center: [-16, 1]) - circle(d: 9.7, center: [0, 1]) - circle(d: 9.85, center: [16, 1]) - dots
+  }
+  body = extrude(plan, 3.5)
+  sketch block_plan on xy(3.1) { outline = rect(10, 12, center: [31.5, 2], corner: 1) }
+  block = extrude(block_plan, 6.9)
+  screw_up = hole(block.top, at: [30, -1], d: 1.65, depth: 8.5)
+  screw_side = hole(block.right, at: [5, 6], d: 1.65, depth: 8.5)
+  sketch mark_plan on xy(3.5) { outline = text("M2", height: 4, at: [31.5, -10], align: center) }
+  mark = cut(mark_plan, depth: 0.6)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

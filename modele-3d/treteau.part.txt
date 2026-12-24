@@ -1,0 +1,19 @@
+partdown 2
+part "Tréteau d'essai" {
+  // Outil : porte le robot par ses quatre patins ventraux, 60 mm plus haut, pour les essais pattes en l'air. Imprimé à l'envers
+  // L'arrière s'arrête 4,6 mm avant la Porte de la batterie, qui descend plus bas que les patins
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 2, infill: 10)
+  param h: length = 60 "Hauteur"
+  sketch skirt_plan on xy { outline = rect(50, 111.6, center: [0, -2.2], corner: 8) - rect(47.6, 109.2, center: [0, -2.2], corner: 6.8) }
+  skirt = extrude(skirt_plan, h)
+  sketch top_plan on xy(h - 1.6) {
+    pads = circle(d: 10, center: [15, -48.2]) + circle(d: 10, center: [-15, -48.2]) + rect(10, 8, center: [9, 48.2], corner: 1) + rect(10, 8, center: [-9, 48.2], corner: 1)
+    outline = rect(50, 111.6, center: [0, -2.2], corner: 8) - rect(32, 74, corner: 8) - pads
+  }
+  top = extrude(top_plan, 1.6)
+  sketch seat_plan on xy(h - 2.8) { outline = rect(42, 14, center: [0, -48.2], corner: 2) + rect(32, 11.4, center: [0, 47.9], corner: 2) }
+  seats = extrude(seat_plan, 1.4)
+  frame print_bed = place(top.top, at: [0, 0])
+}

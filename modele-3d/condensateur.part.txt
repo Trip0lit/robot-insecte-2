@@ -1,0 +1,11 @@
+partdown 2
+part "Condensateur 1000 µF" {
+  material "ABS"
+  color "#1f2a44"
+  bought
+  designation "Condensateur 1000 µF 16 V, Ø10 × 20"
+  mass 3 g
+  sketch plan on xy { outline = circle(d: 10) }
+  body = extrude(plan, 20)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

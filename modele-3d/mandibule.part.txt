@@ -1,0 +1,27 @@
+partdown 2
+part "Mandibule gauche" {
+  // Ornement fixe, sans actionneur, bouts arrondis. Tenon vissé dans la tête.
+  material "PLA"
+  color "#5d4852"
+  made by print(walls: 2, infill: 10)
+  param front: length = -80 "Face avant de la tête"
+  param z0: length = 22.6 "Dessous"
+  param t: length = 7 "Épaisseur"
+  sketch plan on xy(z0) {
+    horn = path([4.8, front], line([13.4, front]), spline([[22, -84.4], [27.6, -90.5], [28.9, -98], [26.6, -105.5], [22.6, -113], [20.3, -121], [20.9, -129.5], [24.2, -136.4], [29.6, -141.2]]), line([26.2, -146]), spline([[19.6, -141], [15.2, -133.6], [12.9, -124.5], [13, -116.5], [15.8, -109], [19.6, -102.5], [20.8, -96.5], [18, -90.6], [12, -87], [4.8, -84.4]]), line([4.8, front]))
+    tip = circle(d: 6.4, center: [27.4, -143.2])
+    spur = polygon([[27.5, -92], [36.9, -103.6], [36.4, -107.6], [32.4, -108.4], [25.5, -107]])
+    outline = round(horn + tip + spur, 2.4)
+  }
+  body = extrude(plan, t)
+  soft = chamfer(edges(body.top), 1.5)
+  soft_under = chamfer(edges(body.bottom), 1.2)
+  sketch flush_plan on xy(60) { outline = rect(60, 20, center: [20, front + 9.9]) }
+  flush = cut(flush_plan, depth: 60)
+  sketch tenon_plan on xy(z0) { outline = polygon([[4.2, front - 2], [10.6, front - 2], [10.6, -72.6], [4.2, -72.6]]) }
+  tenon = extrude(tenon_plan, 4.8)
+  sketch pilot_plan on xy(60) { outline = circle(d: 2.6, center: [7.4, -75.6]) }
+  pilot = cut(pilot_plan, depth: 50)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [20, -100])
+}

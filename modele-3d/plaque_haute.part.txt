@@ -1,0 +1,130 @@
+partdown 2
+part "Plaque haute" {
+  // Repère du robot : -Y vers l'avant, +X à gauche, z=0 sur l'axe des fémurs
+  material "PETG"
+  color "#5d4852"
+  made by print(walls: 2, infill: 15)
+  param hx: length = 38 "Hanches : demi-écart"
+  param hy: length = 48 "Hanches : pas"
+  param z0: length = 12.5 "Face interne"
+  param t: length = 2.4 "Épaisseur"
+  param pad: length = 1.8 "Surépaisseur aux hanches"
+  let top = z0 + t
+  sketch plan on xy(z0) {
+    side = polygon([[0, -60], [21, -60], [26, -57.5], [40, -57.5], [47.5, -50], [47.5, -43], [37, -34], [37, -14], [47.5, -6], [47.5, 6], [37, 14], [37, 26], [41.5, 30], [41.5, 37], [47.5, 43], [47.5, 50], [40.5, 57.5], [33, 58], [29, 61.4], [22, 61.4], [20, 58], [0, 58]])
+    outline = round(side + mirror(side, across: y), 3)
+  }
+  plate = extrude(plan, t)
+  // Surépaisseur avant : relie chaque hanche avant à la colonne et au plot voisins
+  sketch front_plan on xy(top - 0.4) {
+    side = polygon([[22.2, -57.6], [27, -57.3], [39.6, -57.3], [47, -50], [47, -43.2], [36.8, -34], [36.8, -24], [34.5, -19.5], [29.5, -19.5], [28.6, -24.8], [28.6, -33.5], [15, -33.5], [15, -50], [18, -52.2], [22.2, -52.2]])
+    outline = side + mirror(side, across: y)
+  }
+  front_pads = extrude(front_plan, pad + 0.4)
+  // Renforts des palonniers de hanche
+  sketch pad_plan on xy(top - 0.4) {
+    one = slot(from: [hx, 0], to: [hx - 15.9, 0], width: 14, end_width: 9)
+    row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy]) + circle(d: 5, center: [20.3, -43.6])
+    outline = row + mirror(row, across: y)
+  }
+  pads = extrude(pad_plan, pad + 0.4)
+  sketch tail_plan on xy(top - 0.4) { outline = circle(d: 8.4, center: [20, 53]) + circle(d: 8.4, center: [-20, 53]) }
+  tail_seats = extrude(tail_plan, 2.5)
+  // Plots des vis de coque, taraudées dans le plastique
+  sketch block_plan on xy(top - 0.4) {
+    side = rect(6.3, 8.4, center: [35.65, 35.8], corner: 1) + rect(9.6, 8.8, center: [24.9, -39.4], corner: 1)
+    outline = side + mirror(side, across: y)
+  }
+  blocks = extrude(block_plan, 11.4)
+  // Entretoises des cartes : 4 mm, 6,5 mm sous l'ESP32 retourné
+  sketch post_plan on xy(top - 0.4) {
+    outline = circle(d: 5.4, center: [5.5, -13.9]) + circle(d: 5.4, center: [24.5, -13.9]) + circle(d: 5.4, center: [5.5, 42]) + circle(d: 5.4, center: [24.5, 42]) + circle(d: 5.4, center: [-7.6, -35.5]) + circle(d: 5.4, center: [7.6, -35.5])
+  }
+  posts = extrude(post_plan, 4.4)
+  sketch esp_post_plan on xy(top - 0.4) { outline = circle(d: 5.4, center: [-2.6, -5.5]) + circle(d: 5.4, center: [-26, -5.5]) + circle(d: 5.4, center: [-2.6, 41.5]) + circle(d: 5.4, center: [-26, 41.5]) }
+  esp_posts = extrude(esp_post_plan, 6.9)
+  // Plots du support de puissance, à l'avant, au-dessus du MPU6050
+  param power_z: length = 27 "Dessous du support de puissance"
+  sketch power_post_plan on xy(top - 0.4) {
+    side = circle(d: 6, center: [19.05, -41]) + circle(d: 6, center: [19.05, -28.3])
+    outline = side + mirror(side, across: y)
+  }
+  power_posts = extrude(power_post_plan, power_z - top + 0.4)
+  sketch power_hole_plan on xy(power_z) {
+    side = circle(d: 1.65, center: [19.05, -41]) + circle(d: 1.65, center: [19.05, -28.3])
+    outline = side + mirror(side, across: y)
+  }
+  power_holes = cut(power_hole_plan, depth: 8)
+  sketch post_holes_plan on xy(top + 8) {
+    outline = circle(d: 1.65, center: [5.5, -13.9]) + circle(d: 1.65, center: [24.5, -13.9]) + circle(d: 1.65, center: [5.5, 42]) + circle(d: 1.65, center: [24.5, 42]) + circle(d: 1.65, center: [-2.6, -5.5]) + circle(d: 1.65, center: [-26, -5.5]) + circle(d: 1.65, center: [-2.6, 41.5]) + circle(d: 1.65, center: [-26, 41.5]) + circle(d: 1.65, center: [-7.6, -35.5]) + circle(d: 1.65, center: [7.6, -35.5])
+  }
+  post_holes = cut(post_holes_plan, depth: 15)
+  // Avant-trous latéraux des vis de coque M3×8
+  sketch side_holes_plan on yz(60) { outline = circle(d: 2.6, center: [35.8, 22]) + circle(d: 2.6, center: [-39, 22]) }
+  side_holes = cut(side_holes_plan, depth: 36)
+  sketch side_holes_r_plan on yz(-24) { outline = circle(d: 2.6, center: [35.8, 22]) + circle(d: 2.6, center: [-39, 22]) }
+  side_holes_r = cut(side_holes_r_plan, depth: 36)
+  // Empreintes des palonniers, côté interne
+  sketch arm_plan on xy(z0 + 1.8) {
+    one = slot(from: [hx, 0], to: [hx - 15.9, 0], width: 5.9, end_width: 4.6) + circle(d: 7.4, center: [hx, 0])
+    row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy])
+    outline = row + mirror(row, across: y)
+  }
+  arms = cut(arm_plan, depth: 5)
+  sketch arm_holes_plan on xy(top + 10) {
+    one = circle(d: 5, center: [hx, 0]) + circle(d: 2.2, center: [hx - 9, 0]) + circle(d: 2.2, center: [hx - 14, 0])
+    row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy])
+    // vis du pygidium, par dessous
+    tail = circle(d: 3.3, center: [20, 53])
+    outline = row + tail + mirror(row + tail, across: y)
+  }
+  arm_holes = cut(arm_holes_plan, depth: 20)
+  // Huit colonnes, vis M3
+  column_holes = hole(plate.top, at: [[32, 24], [26.5, 57.4], [-32, 24], [-26.5, 57.4]], d: 3.3)
+  // Têtes sur la surépaisseur : vis M3×12
+  front_holes = hole(front_pads.top, at: [[32, -25.3], [-32, -25.3]], d: 3.3)
+  head_holes = hole(plate.top, at: [[17, -56], [-17, -56]], d: 3.3)
+  // Passages de câbles et allègements
+  sketch window_plan on xy(top + 10) {
+    side = rect(16, 7, center: [20, -21.3], corner: 3) + rect(8.4, 8, center: [10.2, -46.5], corner: 3) + rect(14, 7, center: [9.5, 55.5], corner: 2.5) + rect(25.6, 11, center: [15.8, 11.5], corner: 2) + rect(25.6, 15, center: [15.8, 27.5], corner: 2) + rect(13.7, 9.2, center: [25.05, 32.6], corner: 1.5) + rect(14, 12, center: [0, -24], corner: 3) + rect(9.6, 11.5, center: [12.2, -4.6], corner: 2.5)
+    outline = side + mirror(side, across: y)
+  }
+  windows = cut(window_plan, depth: 20)
+  // Fentes des colliers : wattmètre à l'avant, porte-fusible à l'arrière
+  sketch tie_plan on xy(top + 1) {
+    side = rect(2, 4, center: [11.7, -30.8], corner: 0.5) + rect(2, 4, center: [12.1, 47.3], corner: 0.5)
+    outline = side + mirror(side, across: y)
+  }
+  ties = cut(tie_plan, depth: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_l1 = place(origin: [hx, -hy, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_l2 = place(origin: [hx, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_l3 = place(origin: [hx, hy, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame hip_r1 = place(origin: [-hx, -hy, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame hip_r2 = place(origin: [-hx, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame hip_r3 = place(origin: [-hx, hy, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_l1 = place(origin: [38, -48, z0 - 29.5], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_l2 = place(origin: [38, 0, z0 - 29.5], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_l3 = place(origin: [38, 48, z0 - 29.5], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_r1 = place(origin: [-38, -48, z0 - 29.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_r2 = place(origin: [-38, 0, z0 - 29.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_r3 = place(origin: [-38, 48, z0 - 29.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame column_screws = axis(column_holes, at: plate.top)
+  frame front_screws = axis(front_holes, at: front_pads.top)
+  frame head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame power = place(origin: [0, -36.5, power_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame current = place(origin: [0, -38, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame fuse = place(origin: [0, 34, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame wago = place(origin: [0, -4.7, z0], z: [0, 0, -1], x: [0, 1, 0])
+  frame tie_w = place(origin: [0, -0.9, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie_a = place(origin: [0, -46.5, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie_b = place(origin: [0, -30.8, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie_c = place(origin: [0, 27, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie_d = place(origin: [0, 47.3, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame pca = place(origin: [15, 14, top + 4], z: [0, 0, 1], x: [0, 1, 0])
+  frame esp = place(origin: [-14.3, 18, top + 6.5], z: [0, 0, 1], x: [0, 1, 0])
+  frame imu = place(origin: [0, -30, top + 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame hood_l = place(origin: [41.05, 35.8, 22], z: [-1, 0, 0], x: [0, 1, 0])
+  frame hood_r = place(origin: [-41.05, 35.8, 22], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

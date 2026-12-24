@@ -1,0 +1,15 @@
+partdown 2
+part "Vis M3" {
+  // z=0 sous la tête, tige vers +Z
+  material "1018 steel"
+  color "#aeb3bb"
+  bought
+  designation "Vis M3 × {length} à tête bombée"
+  param length: length = 8 "Longueur sous tête"
+  sketch head_plan on xy(-1.9) { outline = circle(d: 5.6) - circle(d: 2.2) }
+  head = extrude(head_plan, 1.9)
+  // tige dessinée au fond de filet : la vis taraude elle-même le plastique
+  sketch shank_plan on xy(-0.4) { outline = circle(d: 2.5) }
+  shank = extrude(shank_plan, length + 0.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

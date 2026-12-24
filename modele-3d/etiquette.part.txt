@@ -1,0 +1,12 @@
+partdown 2
+part "Étiquette du chargeur" {
+  // À coller à côté du curseur de chimie du chargeur : les cotes du curseur ne sont pas connues, donc pas de cavalier
+  material "PETG"
+  color "#e08a3c"
+  made by print(walls: 2, infill: 100)
+  sketch plan on xy { outline = rect(50, 22, corner: 2) }
+  body = extrude(plan, 1.2)
+  sketch words_plan on xy(1) { words = text("LiFe", height: 9, at: [0, 0.5], align: center) + text("JAMAIS LiPo", height: 4, at: [0, -8], align: center) }
+  words = extrude(words_plan, 0.8)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

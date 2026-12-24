@@ -1,0 +1,19 @@
+partdown 2
+part "Levier d'essai de couple" {
+  // Outil : se visse sur le palonnier comme un fémur ; le sac d'eau pend à 100 mm de l'axe
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 3, infill: 30)
+  param reach: length = 100 "Axe → creux du crochet"
+  sketch plan on xy {
+    arm = slot(from: [0, 0], to: [reach + 4, 0], width: 15, end_width: 13)
+    hook = slot(from: [reach, 1], to: [reach, 12], width: 7)
+    outline = round(arm - hook, 1.2)
+  }
+  body = extrude(plan, 3.5)
+  sketch horn_plan on xy(3.5) { outline = slot(from: [0, 0], to: [15.9, 0], width: 5.9, end_width: 4.6) + circle(d: 7.4) }
+  horn = cut(horn_plan, depth: 1.8)
+  sketch hole_plan on xy(3.5) { outline = circle(d: 5) + circle(d: 2.2, center: [9, 0]) + circle(d: 2.2, center: [14, 0]) }
+  holes = cut(hole_plan, depth: 5)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

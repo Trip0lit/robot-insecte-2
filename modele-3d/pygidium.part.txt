@@ -1,0 +1,53 @@
+partdown 2
+part "Pygidium" {
+  // Bout de l'abdomen, fixe : il porte l'arrêt d'urgence, les élytres se retirent sans toucher au câblage
+  material "PLA"
+  color "#98bb3b"
+  made by print(walls: 3, infill: 20)
+  param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
+  param base: length = 17 "Bas de la coque"
+  param ridge: length = 39 "Hauteur de l'arête"
+  param wall: length = 1.2 "Paroi"
+  param deck: length = 38 "Hauteur de la platine"
+  let grow = 0
+  let wf = 43.6
+  sketch plan on xy(base) {
+    side = path([0, -22], line([wf * k, -22]), line([46.2 * k, -16 * k]), line([46.2 * k, 20 * k]), spline([[45 * k, 47 * k], [42 * k, 57.3 * k], [37.4 * k, 63.6 * k], [27.8 * k, 70.8 * k], [14.5 * k, 76.8 * k], [0, 79.3 * k]]), line([0, -22]))
+    whole = side + mirror(side, across: y)
+    outline = round(whole, 1)
+  }
+  body = extrude(plan, ridge + 30)
+  let u0 = 62 * k
+  let crown = plot(v, from: 0, to: 1, count: 13, at: plot(u, from: -1, to: 1, count: 9, at: [u0 * u, (-52 + 146 * v) * k, base + grow + ridge - 0.1 * (u0 * u) - 0.0052 * u0 * u * u0 * u - 0.44 * ridge * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65) * (((-52 + 146 * v) - 14) / 65)]))
+  right_dome = cut(surface: crown, toward: [0, 0, 1])
+  left_dome = mirror(right_dome, across: yz)
+  sketch fore_plan on xy(100) { outline = rect(120, 100, center: [0, 0]) }
+  fore = cut(fore_plan, depth: 100)
+  hollow = shell(open: body.bottom + fore.walls, wall: wall)
+  // Platine plate de l'interrupteur
+  sketch above_plan on xy(100) { outline = rect(25, 30, center: [0, 67.4], corner: 1.5) }
+  above = cut(above_plan, depth: 100 - deck)
+  sketch deck_plan on xy(deck - 2) { outline = polygon([[-14.9, 50], [14.9, 50], [14.9, 67], [7, 68.9], [0, 69.8], [-7, 68.9], [-14.9, 67]]) }
+  platform = extrude(deck_plan, 2)
+  // Cloison : ferme l'intérieur devant l'interrupteur
+  sketch bulkhead_plan on xz(-52.4) { outline = polygon([[-14.4, deck - 2], [14.4, deck - 2], [14.4, base + 34.8], [0, base + 37.2], [-14.4, base + 34.8]]) }
+  bulkhead = extrude(bulkhead_plan, 2.4)
+  sketch switch_plan on xy(deck + 5) { outline = rect(19.6, 13.1, center: [0, 59.8], corner: 0.5) }
+  switch_hole = cut(switch_plan, depth: 10)
+  // Colonnes vissées par dessous dans la plaque haute, M3×12
+  sketch column_plan on xy(base) { outline = circle(d: 7.4, center: [20, 53.4]) + circle(d: 7.4, center: [-20, 53.4]) }
+  columns = extrude(column_plan, 24)
+  // Nervures entre les colonnes et la paroi
+  sketch rib_plan on xy(base) { outline = polygon([[20, 52.6], [36, 52.6], [35, 54.2], [20, 54.2]]) + polygon([[-20, 52.6], [-36, 52.6], [-35, 54.2], [-20, 54.2]]) }
+  ribs = extrude(rib_plan, 22)
+  sketch pilot_plan on xy(base + 12) { outline = circle(d: 2.6, center: [20, 53]) + circle(d: 2.6, center: [-20, 53]) }
+  pilots = cut(pilot_plan, depth: 20)
+  // Dégagement des têtes de vis des deux colonnes arrière
+  sketch head_plan on xy(base + 1.3) { outline = circle(d: 7.4, center: [26.5, 57.4]) + circle(d: 7.4, center: [-26.5, 57.4]) }
+  heads = cut(head_plan, depth: 10)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_l = place(origin: [20, 53, 12.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_r = place(origin: [-20, 53, 12.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch_seat = place(origin: [0, 59.8, deck], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 55, base], z: [0, 0, -1], x: [1, 0, 0])
+}

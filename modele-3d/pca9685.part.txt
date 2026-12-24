@@ -1,0 +1,18 @@
+partdown 2
+part "Carte PCA9685" {
+  // Origine sous le circuit, au centre ; fiches des servos comprises
+  material "FR4"
+  color "#2b5d8a"
+  bought
+  designation "PCA9685, 16 voies PWM"
+  mass 9 g
+  sketch pcb_plan on xy { outline = rect(62.5, 25.5, corner: 2) - circle(d: 2.7, center: [27.95, 9.5]) - circle(d: 2.7, center: [-27.95, 9.5]) - circle(d: 2.7, center: [27.95, -9.5]) - circle(d: 2.7, center: [-27.95, -9.5]) }
+  pcb = extrude(pcb_plan, 1.6)
+  sketch plugs_plan on xy(1.6) { outline = rect(44, 7.6, center: [0, -7.5]) }
+  plugs = extrude(plugs_plan, 22)
+  sketch term_plan on xy(1.6) { outline = rect(10, 8, center: [0, 7]) }
+  terminal = extrude(term_plan, 10)
+  // Condensateur soudé debout à côté du bornier
+  frame capacitor = place(origin: [13, 7, 1.6], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
