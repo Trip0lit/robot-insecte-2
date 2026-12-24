@@ -3,7 +3,7 @@
 Repère robot : X avant, Y gauche, Z haut. Origine au centre du châssis, **Z = 0 sur l'axe des fémurs**.
 Pour la CAO (avant vers -Y) : `X_cao = Y_robot`, `Y_cao = -X_robot`, `Z_cao = Z_robot`. Cotes en mm.
 Les calculs sont dans `calculs.py` (résultats : `calculs_sortie.txt`).
-**Version 4, textes revus le 24/12/2026 après l'audit mécanique ; modèle 3D v5 enregistré** : montable par un débutant, sans carte à fabriquer. Les raisons et l'implantation électrique sont dans `sans_outils_v4.md` ; les versions 1 à 3 dans `archive/`.
+**Textes revus le 24/12/2026 pour la version 6 du modèle 3D**, après l'audit externe : montable par un débutant, sans carte à fabriquer. Les raisons et l'implantation électrique sont dans `sans_outils_v4.md` ; les versions 1 à 3 dans `archive/`.
 Quand la CAO a changé un détail de pièce depuis (pivots, visserie), **le modèle fait foi**.
 
 ## 1. Architecture retenue
@@ -17,21 +17,32 @@ Quand la CAO a changé un détail de pièce depuis (pivots, visserie), **le mod�
 
 Critère : marge **≥ 1,5** dans le cas le plus sévère : **plafond de 830 g**, centre de gravité décalé de ±10/±6 mm, toutes directions et rotations, effort latéral 15 %, facteur dynamique 1,3, poids de la patte non déduit. Couple retenu = chiffre vendeur −30 %.
 
-| Articulation (servo, couple retenu) | Marche à 830 g, sévère | Marche à 771 g, nominal |
+**Ce tableau suppose six pieds parfaitement à niveau.** Hauteurs inégales : tableau suivant.
+
+| Articulation (servo, couple retenu) | Marche à 830 g, sévère | Marche à 804 g, nominal |
 |---|---|---|
-| Fémur avant/arrière (MG92B, 2,38 kg·cm) | 0,82 kg·cm → 2,22 | 2,68 |
-| Fémur milieu (MG92B) | 0,92 → 1,98 | 2,36 |
-| Genou avant/arrière (MG90S, 1,54) | 0,58 → 2,05 | 2,21 |
-| **Genou milieu** (MG90S) | 0,65 → **1,84** | 1,98 |
-| Hanche (MG90S) | 0,40 → 2,93 | 3,16 |
-| Se lever, se coucher (**corps droit**) | **1,67** | 1,96 |
-| Allure rapide (tripode) | **1,28 : non tenu** | 1,37 : non tenu |
+| Fémur avant/arrière (MG92B, 2,38 kg·cm) | 0,82 kg·cm → 2,22 | 2,56 |
+| Fémur milieu (MG92B) | 0,92 → 1,98 | 2,26 |
+| Genou avant/arrière (MG90S, 1,54) | 0,58 → 2,05 | 2,12 |
+| **Genou milieu** (MG90S) | 0,65 → **1,84** | 1,90 |
+| Hanche (MG90S) | 0,40 → 2,93 | 3,03 |
+| Se lever, se coucher (**corps droit**) | **1,67** | 1,88 |
+| Allure rapide (tripode) | **1,28 : non tenu** | 1,32 : non tenu |
 | Pied qui accroche, frottement 0,5 | **0,93 : non tenu** (1,21 sans le facteur 1,3) | — |
-| **Corps sur 3 pattes seulement** (audit, 785 g) | marche **0,94**, lever **1,11** : non tenu | — |
+
+**Hauteurs de pied réelles** (`appuis.py`, 830 g, 6 V aux servos, 1500 tirages au hasard ; médiane / 5 % des tirages sont pires / le pire) :
+
+| État | Se lever | Ramener les pattes | Marcher |
+|---|---|---|---|
+| Version 5 : patin plein, pieds non réglés (±1,1 mm) | 1,37 / 1,14 / 1,05 | 1,57 / 1,13 / 1,07 | 1,71 / 1,37 / 1,11 |
+| Version 6, **réglage des pieds oublié** | 1,83 / 1,34 / 1,09 | 1,89 / 1,25 / 1,08 | 2,15 / 1,61 / 1,24 |
+| **Version 6 : patin ajouré, pieds réglés (±0,4 mm)** | 2,51 / 2,09 / 1,77 | 2,06 / **1,59** / 1,36 | 2,51 / 2,03 / 1,65 |
+
+Le critère retenu est 95 % des tirages au-dessus de 1,5 : tenu une fois les pieds réglés. L'appui sur 3 pattes seulement passe de 39 % des tirages de marche à 0 %. La raideur du patin (2,4 N/mm) est calculée, pas mesurée ; en TPU plus ferme (3,3 N/mm), la valeur la plus basse à 5 % descend à 1,49.
 
 - **Tolérance de masse** : le critère 1,5 est encore tenu à 920 g (1,66 en marche, 1,51 au lever). Le plafond reste à 830 g.
 - **Une seule allure livrée** : une patte à la fois, **12 mm/s**, foulée avant 25 mm. L'allure rapide est verrouillée dans le firmware ; il faudrait mesurer 1,85 kg·cm sur un MG90S et 2,5 sur un MG92B.
-- **Aucune réserve de couple si le corps ne repose que sur 3 pattes, ou si un pied accroche** : le servo peut caler. Sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
+- **Peu ou pas de réserve si un pied accroche, ou si les pieds ne sont pas à niveau** : le servo peut caler. Sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
 - Aucun couple n'a été mesuré : essai d'un servo de chaque type **avant** d'imprimer les pattes en série.
 
 ## 2. Servo micro (enveloppe commune MG90S / MG92B)
@@ -44,11 +55,11 @@ Origine : dessous du boîtier = 0, axe du servo vers le haut.
 - Bossage Ø11,8 jusqu'à 27 ; cannelures jusqu'à 29.
 - **Palonnier : le simple bras plastique fourni**, noyé dans la pièce menée. Empreinte : moyeu Ø7,4 traversant, bras de 18 de long depuis l'axe, largeur 5,8 au moyeu et 4,4 au bout, profondeur 1,8, 2 vis autoformeuses **M2×5** dans les trous du bras (une M2×6 dépasse de 2,5 et touche le haut du bossage du servo). Trou d'accès à la vis d'axe Ø5. Paramètre CAO pour ces cotes : elles se mesurent sur le lot reçu.
 - **Face interne de la pièce menée : +29,5** (param. `horn_z` ; **+2,5 pour les 6 fémurs MG92B**).
-- Le câble (fiche 8 × 2,6 × 14) sort en bas du petit côté proche de l'axe : dégagement 5 × 4. **Hauteur de sortie jamais confirmée** : à mesurer sur le premier servo ; trou demandé jusqu'à 8 mm pour la v5.
+- Le câble (fiche 8 × 2,6 × 14) sort en bas du petit côté proche de l'axe : dégagement 5 × 4. **Hauteur de sortie jamais confirmée** : à mesurer sur le premier servo ; trou jusqu'à 8 mm.
 
 ## 3. Pivot arrière (18 fois)
 
-> **Périmé : le modèle 3D v5 fait foi.** Gardé pour l'historique des cotes.
+> **Périmé : le modèle 3D fait foi.** Gardé pour l'historique des cotes.
 
 **Remplacé dans la CAO par un moyeu imprimé** Ø9,4 à écrou frein M3 prisonnier, serré par une vis M3×8 bombée : ni rondelle, ni clé, ni vis fraisée. Les cotes ci-dessous sont celles de la v3, gardées pour l'écart de 33,0 entre pièces menées.
 
@@ -58,7 +69,7 @@ Origine : dessous du boîtier = 0, axe du servo vers le haut.
 
 ## 4. Patte (identique ×6, versions gauche/droite en miroir)
 
-> **Construction périmée** (entretoise, vis M2,5, cages) **: le modèle 3D v5 fait foi.** Longueurs, implantation et angles restent justes.
+> **Construction périmée** (entretoise, vis M2,5, cages) **: le modèle 3D fait foi.** Longueurs, implantation et angles restent justes.
 
 `r` = distance à l'axe de hanche (vertical) dans le plan de la patte.
 
@@ -74,8 +85,8 @@ Origine : dessous du boîtier = 0, axe du servo vers le haut.
 - **Coxa** = une pièce qui tient A et B.
 - **Fémur** = **2 pièces** : flasque palonnier + flasque roulement, assemblées par une entretoise située entre 14 et 19 de l'axe fémur (épaisseur ≤ 5), 2 vis M2,5 ou M3 et écrous. Une pièce fermée ne pourrait pas être montée sur les servos.
 - **Servo D (genou)** dans le tibia : axe au genou, boîtier le long du tibia vers le pied (jusqu'à 21,7). Cage ≤ ±8,2 dans le plan de la patte, puis tibia ≤ ±5.
-- Pied : demi-sphère R 5, antidérapante (TPU 95A, sinon PLA + gaine thermorétractable).
-- Fixation des servos : 2 vis M2×8 autoformeuses dans **Ø1,6 à 1,7** (1,65 dans le modèle v5).
+- Pied : patin TPU 95A ajouré, même rayon de 5 au sol, qui s'écrase d'environ 1 mm. **Pas de pied rigide** : les calculs d'appui reposent sur cette souplesse.
+- Fixation des servos : 2 vis M2×8 autoformeuses dans **Ø1,6 à 1,7** (1,65 dans le modèle).
 
 ### Implantation et angles
 
@@ -98,7 +109,7 @@ Lacet : 0° = latéral, positif vers l'avant. Fémur : 0° = horizontal, positif
 
 ## 5. Châssis et coque
 
-- **Plaque haute** : Z +12,5 à +15,5. **Plaque basse** : Z −23,5 à −20,5. Écart 33. Contour ≤ **118 (X) × 96 (Y)**, une seule pièce, 3 mm, 8 colonnes imprimées (vis M3 autoformeuses, sans écrou) hors du balayage des hanches (rayon 15 autour de chaque axe côté intérieur).
+- **Plaque haute** : Z +12,5 à +15,5. **Plaque basse** : Z −23,5 à −20,5. Écart 33. Contour ≤ **118 (X) × 96 (Y)**, une seule pièce, 3 mm, 8 colonnes imprimées Ø 8 (vis M3 autoformeuses, sans écrou, posées une seule fois) hors du balayage des hanches (rayon 15 autour de chaque axe côté intérieur).
 - Volume libre entre plaques : **|Y| ≤ 23**, |X| ≤ 58, Z de −20,5 à +12,5.
 - Coque libre, à l'échelle de l'image : corps + tête ≤ 160 (X de −76 à +84), largeur ≤ 90, bout des mandibules ≤ X = +148. **Longueur hors tout visée 215 à 235, minimum 200.**
 - La coque au-dessus des pattes reste au-dessus de Z = +16. Patte avant à +65° : garder |Y| < 24 pour X > 70.
@@ -108,18 +119,18 @@ Lacet : 0° = latéral, positif vers l'avant. Fémur : 0° = horizontal, positif
 
 ## 6. Composants internes
 
-> **Positions périmées par endroits : le modèle 3D v5 fait foi.** Les enveloppes des composants restent justes.
+> **Positions périmées par endroits : le modèle 3D fait foi.** Les enveloppes des composants restent justes.
 
 | Élément | Enveloppe L×l×h | Masse | Position (robot) |
 |---|---|---|---|
-| Batterie LiFePO4 2S 6,6 V **1100 mAh MaxPro, 90,5 × 34,3 × 15,8** | baie 108 × 46 × 18, 4 cales imprimées | 88 | entre plaques, X −54…+54, Z −20,5…−2,5 ; glisse **par l'arrière**, porte à 2 vis, sangle velcro |
+| Batterie LiFePO4 2S 6,6 V **1100 mAh MaxPro, 90,5 × 34,3 × 15,8** | baie 108 × 46 × 18, 4 cales imprimées | 88 | entre plaques, X −54…+54, Z −20,5…−2,5 ; glisse **par l'arrière**, porte à 2 vis M3×12 dans des écrous frein, sangle velcro |
 | ESP32 WROOM-32, **30 broches, 4 trous Ø3 à 47 × 23,4** | 51,5 × 28,3 | 10 | plaque haute, X −54…+1, Y −29…−1, USB vers l'arrière, **retournée** sur plots de 6,5 |
 | PCA9685 (un seul) | 62,5 × 25,5 × 26 (fiches comprises) | 9 | plaque haute, X −56…+7, Y +2…+28, trous Ø2,7 entraxes 55,9 × 19 |
 | MPU6050 (GY-521), **sans barrette, fils soudés** | 21 × 16 × 4 | 2 | plaque haute, X +30, Y 0 |
-| **Support puissance** imprimé : 3 bornes Wago 221-415, 2 diodes, Pololu 2808, condensateur 470 µF Ø10 × 13 | 33 × 52 × 21 garni | ~30 | au-dessus de la plaque haute, centre X +37,2, Y 0, dessous Z +27, dessus ≤ +48, sur les 4 plots existants |
+| **Support puissance** imprimé : 3 bornes Wago 221-415, pont W2–W3, Pololu 2808, condensateur 470 µF Ø10 × 13 | 33 × 52 × 21 garni | ~30 | au-dessus de la plaque haute, centre X +37,2, Y 0, dessous Z +27, dessus ≤ +48, sur les 4 plots existants |
 | **SEN0291** (capteur de courant) | 30 × 22 × 12 | 6 | sous la plaque haute, centre X +38, Y 0, Z +0,5…+12,5, 2 colliers |
 | 4e borne Wago (W1, batterie +) | 30 × 18,6 × 8,5 | 4 | entre plaques, près du porte-fusible, 1 collier |
-| Porte-fusible lame ATO en ligne | 40 × 20 × 12 | 12 | sous la plaque haute, centre X −34, Z +0,5…+12,5, 2 colliers |
+| Porte-fusible lame « mini » en ligne | 44 × 26 × 13 | 12 | sous la plaque haute, à l'arrière, dans son berceau, 2 colliers |
 | **Bouton Départ** vert R1829G | trou 7,3, longueur 27 | 4 | milieu de la visière, axe Z = +17 |
 | Interrupteur rouge, arrêt d'urgence, KCD1 | découpe **19,5 × 13**, profondeur 24 | 6 | dessus arrière de l'abdomen, atteignable sans passer la main entre les pattes |
 | Condensateur 1000 µF 16 V | Ø10 × 16 | 2 | pattes vissées dans le bornier du PCA9685, X −27, Y +8 |
@@ -131,13 +142,12 @@ Lacet : 0° = latéral, positif vers l'avant. Fémur : 0° = horizontal, positif
 ## 7. Matières et masse
 
 - Châssis, coxas, fémurs, tibias : PETG. Coque : PLA. **Parois et remplissage : ceux des fichiers 3mf** (2 à 4 parois, 15 % pour la plupart). Pièces ≤ 175 dans chaque direction.
-- **Masse estimée : 790 g** sur le modèle v5 (771 g d'après nos fiches). **Plafond : 830 g.** Sans balance : additionner les grammages du logiciel de tranche et les masses des fiches ; la tolérance de 920 g couvre l'erreur.
+- **Masse estimée : 804 g** (modèle 3D v6 et filament réel, dont 76 g estimés de fils et de petites pièces). **Plafond : 830 g.** Sans balance : additionner les grammages du logiciel de tranche et les masses des fiches ; la tolérance de 920 g couvre l'erreur.
 - Centre de gravité à moins de 10 mm du centre du châssis en X (mandibules légères, creuses).
 
 Les hauteurs « sol » sont celles du centre du pied (sphère R5) : le vrai sol est 5 mm plus bas (Z = −45 debout).
 
 ## 8. Budget
 
-**381 € au prix probable (380,83) pour un budget de 382 €, 339 € au plus bas, 562 € au plus haut**, TTC, ports, outils et consommables compris, sans rien posséder (`nomenclature.csv`). Filament non compté. La cible de 350 € n'est pas tenue avec 6 MG92B aux prix relevés.
+**381 € au prix probable (380,60) pour un budget de 382 €, 338 € au plus bas, 558 € au plus haut**, TTC, ports, outils et consommables compris, sans rien posséder (`nomenclature.csv`). Filament non compté. La cible de 350 € n'est pas tenue avec 6 MG92B aux prix relevés.
 
-COTES FIGEES v4

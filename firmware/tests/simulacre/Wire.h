@@ -8,7 +8,7 @@ struct WireT {
   int endTransmission(bool = true) {
     if (adr == 0x40) { if (!M.pcaOk) { M.us += 1000; return 5; }
       if (buf[0] == 0xFA) for (int i = 0; i < 16; i++) { M.pca[i] = 0; M.pcaEteint[i] = true; }
-      if (buf[0] >= 6 && buf[0] < 70 && n == 5) { int c = (buf[0] - 6) / 4; M.pcaEteint[c] = buf[4] & 0x10; M.pca[c] = buf[3] | (buf[4] & 15) << 8; } return 0; }
+      if (buf[0] >= 6 && buf[0] < 70 && n == 5) { int c = (buf[0] - 6) / 4; M.pcaEteint[c] = buf[4] & 0x10; int on = buf[1] | (buf[2] & 15) << 8, off = buf[3] | (buf[4] & 15) << 8; M.pca[c] = (off - on) & 4095; M.depart[c] = on; } return 0; }
     if (adr == 0x41) { if (M.inaOk) { reg = buf[0]; if (n == 3 && reg == 0) { cfg = buf[1] << 8 | buf[2]; if (cfg & 0x8000) cfg = 0x399F; } } return M.inaOk ? 0 : 5; }
     return M.mpuOk ? 0 : 5; }
   int requestFrom(int a7, int k) {

@@ -49,20 +49,16 @@ inline Vec3 piedNeutre(int l, float r, float z) {
 }
 
 inline float doux(float u) { u = borne(u, 0, 1); return u * u * (3 - 2 * u); }
-// Position des pieds au temps t d'une sequence qui change de rayon une patte a la fois. Avant chaque pas, le corps
-// se penche a l'oppose de la patte : les pattes voisines gardent leur marge de couple.
+// Position des pieds au temps t d'une sequence qui change de rayon une patte a la fois, corps droit.
 inline void pasUnParUn(Vec3 pied[NLEG], float t, bool inverse, float r0, float r1, float z) {
-  const float D = T_PENCHE + T_PAS; int k = (int)floorf(t / D); float px = 0, py = 0;
-  auto pen = [&](int i, int c) { return i < 0 || i >= NLEG ? 0.0f : PENCHE[ORDRE_LEVER[inverse ? NLEG - 1 - i : i]][c]; };
-  if (t > 0) { float u = doux((t - k * D) / T_PENCHE); px = pen(k - 1, 0) + (pen(k, 0) - pen(k - 1, 0)) * u; py = pen(k - 1, 1) + (pen(k, 1) - pen(k - 1, 1)) * u; }
+  const float D = T_POSE + T_PAS;
   for (int i = 0; i < NLEG; i++) {
-    int l = ORDRE_LEVER[inverse ? NLEG - 1 - i : i]; float u = borne((t - i * D - T_PENCHE) / T_PAS, 0, 1);
+    int l = ORDRE_LEVER[inverse ? NLEG - 1 - i : i]; float u = borne((t - i * D - T_POSE) / T_PAS, 0, 1);
     float s = sinf((float)M_PI * u);                 // le pied s'ecarte en se levant, comme en marche
-    Vec3 p = piedNeutre(l, r0 + (r1 - r0) * doux(u) + ECART_LEVER * s, z + LEVER * s);
-    pied[l] = { p.x - px, p.y - py, p.z };
+    pied[l] = piedNeutre(l, r0 + (r1 - r0) * doux(u) + ECART_LEVER * s, z + LEVER * s);
   }
 }
-constexpr float T_SEQUENCE = NLEG * (T_PENCHE + T_PAS) + T_PENCHE;      // les 6 pas, puis retour au centre
+constexpr float T_SEQUENCE = NLEG * (T_POSE + T_PAS) + T_POSE;          // les 6 pas
 
 enum Allure { TRIPODE, RIPPLE };
 

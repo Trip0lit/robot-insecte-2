@@ -17,6 +17,7 @@ assembly "Outils imprimés" {
   use cap_jr = part("bouchon.part")
   use cap_xh = part("bouchon.part", w: 10.1, d: 6.1, depth: 8)
   use stand = part("treteau.part")
+  use drill = part("manche_foret.part")
   joint a1 = fixed(modules.spot_ruler, ruler.print_bed)
   joint a2 = fixed(modules.spot_hub, test_hub.print_bed)
   joint a3 = fixed(modules.spot_cap, test_cap.print_bed)
@@ -31,4 +32,5 @@ assembly "Outils imprimés" {
   joint a12 = fixed(modules.spot_jr, cap_jr.print_bed)
   joint a13 = fixed(modules.spot_xh, cap_xh.print_bed)
   joint a14 = fixed(modules.spot_stand, stand.print_bed)
+  joint a15 = fixed(modules.spot_drill, drill.print_bed)
 }

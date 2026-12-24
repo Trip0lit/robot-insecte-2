@@ -4,8 +4,8 @@ part "Berceau du porte-fusible" {
   material "PETG"
   color "#5d4852"
   made by print(walls: 3, infill: 15)
-  param w: length = 20 "Largeur du porte-fusible"
-  param h: length = 12 "Hauteur du porte-fusible"
+  param w: length = 26 "Largeur du porte-fusible"
+  param h: length = 13 "Hauteur du porte-fusible"
   param l: length = 44 "Longueur"
   param t: length = 1.2 "Paroi"
   sketch plan on xz(-l / 2) { outline = rect(w + 0.4 + 2 * t, t, center: [0, h + t / 2]) + rect(t, 9, center: [w / 2 + 0.2 + t / 2, h + t - 4.5]) + rect(t, 9, center: [-w / 2 - 0.2 - t / 2, h + t - 4.5]) }

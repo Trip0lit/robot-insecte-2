@@ -14,16 +14,16 @@ part "Moyeu de pivot" {
   sketch body_plan on xy(0.2) { outline = circle(d: od) }
   body = extrude(body_plan, h - 0.2)
   tip = chamfer(edges(body.top), 0.4)
-  // Empreinte de l'écrou frein M3, 4 mm de haut
+  // Empreinte de l'écrou frein M3, 4 mm de haut. Tiré par la vis, il va de z=1,2 à 5,2 : la vis M3×8 traverse tout son anneau de nylon et s'arrête à 0,9 du servo
   sketch nut_plan on xy(0.2) { outline = ngon(6, d: nut_af / cos(30 deg)) }
-  nut = cut(nut_plan, depth: 4.2, from: -4.2)
+  nut = cut(nut_plan, depth: 5, from: -5)
   // Passage de la vis ; deux couches en pont (fente, puis carré) l'impriment sans support au-dessus de l'écrou
-  sketch slot_plan on xy(4.6) { outline = rect(nut_af, 3.3) }
+  sketch slot_plan on xy(5.4) { outline = rect(nut_af, 3.3) }
   slot = cut(slot_plan, depth: 0.4)
-  sketch square_plan on xy(4.8) { outline = rect(3.3, 3.3) }
+  sketch square_plan on xy(5.6) { outline = rect(3.3, 3.3) }
   square = cut(square_plan, depth: 0.6)
   sketch hole_plan on xy(h) { outline = circle(d: 3.3) }
-  bore = cut(hole_plan, depth: h - 4.7)
+  bore = cut(hole_plan, depth: h - 5.5)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(flange.bottom, at: [0, 0])
 }

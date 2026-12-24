@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Dimensionnement de l'hexapode scarabee, VERSION 4 (6 MG92B aux femurs, coupure Pololu 2808, capteur SEN0291). v3 : archive/calculs_v3.py. Unites : mm, g, kg.cm, A, V.
+"""Dimensionnement de l'hexapode scarabee, VERSION 6 (6 MG92B aux femurs, coupure Pololu 2808, capteur SEN0291, pont W2-W3 sans diode). v3 : archive/calculs_v3.py.
+Pieds supposes parfaitement a niveau : le cas reel, hauteurs inegales, est dans appuis.py. Unites : mm, g, kg.cm, A, V.
 Repere robot : X avant, Y gauche, Z haut, origine au centre du chassis, Z=0 = axe des femurs."""
 import math, itertools
 import numpy as np
@@ -22,12 +23,12 @@ DEUX = '--deux' in sys.argv        # variante economique : MG92B aux 2 femurs du
 FEM = {k:('MG92B' if k[:2]=='MI' or not DEUX else 'MG90S') for k in HIP}
 LOURD = 2 if DEUX else 6
 # --- masses (g) : relevees sur le modele CAO (filament reel, remplissage compris), plus ce qui n'est pas dessine
-MASSE = {f'{18-LOURD} MG90S':(18-LOURD)*13.4,f'{LOURD} MG92B':LOURD*13.8,'batterie LiFe 2S 1100':88,'cartes, fusible, inter, condensateur':51,
- 'v4 : support puissance, 4 Wago, 2808, SEN0291, bouton, diodes, 470 uF, capuchons':36.4,
- 'visserie dessinee':51,'imprime : 6 pattes (6 x 25)':150,'imprime : chassis, porte, colonnes':56,'imprime : tete, coque, antennes':49,
- 'non dessine : fils, vis de cartes, colliers, colle':46}
+MASSE = {f'{18-LOURD} MG90S':(18-LOURD)*13.4,f'{LOURD} MG92B':LOURD*13.8,'batterie LiFe 2S 1100':88,
+ 'cartes, bornes, porte-fusible, bascule, bouton, condensateurs':71,'vis, ecrous, palonniers, colliers':54,
+ 'imprime : PETG':216,'imprime : PLA (coque)':48,'imprime : TPU (patins, antennes)':7,
+ 'non dessine : fils, faisceau, rallonges, vis de cartes, colle (estime)':76}
 W = sum(MASSE.values())/1000
-W_SEVERE = .830                     # plafond v4 ; masse estimee 771 g (a corriger avec le modele CAO v4)
+W_SEVERE = .830                     # plafond ; masse du modele 3D v6, filament reel compris, + 76 g estimes
 M_FEMUR, M_TIBIA = .0085, .0245     # kg portes au-dela de l'axe du femur : flasques ; tibia + servo + pivot + patin
 # --- allures, identiques au firmware : part au sol, dephasages, foulee radiale max (coin, milieu)
 L6 = ['AVG','MIG','ARG','AVD','MID','ARD']
@@ -100,14 +101,15 @@ def main():
             pire=marche(al,pp); print(f"\n {al} :\n  articulation   couple   F pied  servo   retenu   marge")
             for (n,l),(m,v,F,r,s) in sorted(pire.items()): print(f"  {n:7s}{l:3s} {v:8.2f}  {F:6.2f}   {s:7s}{SERVO[s]['ret']:5.2f}  {m:6.2f}")
             m=min(v[0] for v in pire.values()); print("  minimum %.2f ->"%m,"TENU" if m>=1.5 else "NON TENU")
-        for p in (True,False): print(f"\n Se lever / se coucher, {'corps penche (firmware v3)' if p else 'corps droit  (firmware v4)'} : marge minimale %.2f"%min(v[0] for v in sequence(p,pp).values()),end='')
+        for p in (True,False): print(f"\n Se lever / se coucher, {'corps penche (firmware v3)' if p else 'corps droit  (firmware v4 et suivants)'} : marge minimale %.2f"%min(v[0] for v in sequence(p,pp).values()),end='')
         print()
+    print("\nAttention : ces marges supposent des pieds parfaitement a niveau. Hauteurs inegales : appuis.py.")
     print("\nPied qui bute, frottement 0,5 (%.0f g, allure lente, rien deduit) : marge %.2f, ou %.2f sans le facteur dynamique 1,3. Critere 1,5 NON TENU : le servo peut caler."%(W*1000,accroche(),accroche(pire=1.)))
     p=marche('tripode (rapide)',False); besoin={k:max(v[1]*FD*1.5 for v in p.values() if v[4]==k) for k in SERVO}
     print("Allure rapide : couple a mesurer pour revenir a 1,5 : MG90S %.2f kg.cm, MG92B %.2f kg.cm"%(besoin['MG90S'],besoin['MG92B']))
     W=w0
     print("\nMarge minimale selon la masse (cas le plus severe) :\n   masse   marche   lever (droit)   lever (penche)   rapide")
-    for g in (720,750,771,790,830,900,920):
+    for g in (720,750,803,830,900,920):
         W=g/1000; f=lambda d:min(v[0] for v in d.values())
         print(f"   {g:4d} g   {f(marche('une patte a la fois (lente)',False)):5.2f}   {f(sequence(False,False)):8.2f}   {f(sequence(True,False)):12.2f}   {f(marche('tripode (rapide)',False)):10.2f}")
     W=w0
@@ -156,14 +158,18 @@ def electrique():
     marche+=(3+15*.3)*I0+.20                                   # 3 servos rapides, 15 lents ; cartes et Wi-Fi
     creux=marche*2.6
     bloc=(18-LOURD)*IS90+LOURD*IS92
-    print("\nCourants estimes (rail 6 V) :"); print(f"  debout {debout:.2f} A ; marche moyenne {marche:.2f} A ; crete de marche ~{creux:.1f} A ; 18 servos bloques {bloc:.1f} A (fusible 7,5 A)")
+    print("\nCourants estimes (rail 6 V) :"); print(f"  debout {debout:.2f} A ; marche moyenne {marche:.2f} A ; crete de marche ~{creux:.1f} A ; 18 servos bloques {bloc:.1f} A (fusible 5 A)")
     cap=1.10*.8
     print(f"  autonomie sur 80 % de 1100 mAh : marche {cap/marche*60:.0f} min, debout {cap/debout*60:.0f} min")
     for nom,I in (('debout',debout),('marche',marche),('crete',creux)):
-        # pack 20 mohm, AWG20 33 mohm/m sur 0,6 m, fusible et contacts 30, shunt 10, Pololu 2808 ~40 (estime, prudent), 2 diodes 1N5822 en parallele
-        ri,fil,cont,sh,mos=.020,.033*.6,.030,.010,.040; vd=.30+.10*I/2
-        print(f"  chute a {I:.1f} A : pack {ri*I*1000:.0f} mV, fils AWG20 {fil*I*1000:.0f} mV, fusible+contacts ~{cont*I*1000:.0f} mV, shunt {sh*I*1000:.0f} mV, 2808 ~{mos*I*1000:.0f} mV, diodes ~{vd*1000:.0f} mV -> rail {6.6-(ri+fil+cont+sh+mos)*I-vd:.2f} V ; {vd*I/2:.1f} W par diode ; 2808 {mos*I*I:.2f} W")
-    print(f"  rail au repos juste apres charge (6,9 V) : {6.9-.25:.1f} V")
+        # pack 20 mohm, AWG20 33 mohm/m sur 0,6 m, fusible mini 5 A et contacts 45, shunt 10, Pololu 2808 ~40 (estime, prudent), pont en fil : negligeable
+        ri,fil,cont,sh,mos=.020,.033*.6,.045,.010,.040
+        print(f"  chute a {I:.1f} A : pack {ri*I*1000:.0f} mV, fils AWG20 {fil*I*1000:.0f} mV, fusible+contacts ~{cont*I*1000:.0f} mV, shunt {sh*I*1000:.0f} mV, 2808 ~{mos*I*1000:.0f} mV -> rail {6.6-(ri+fil+cont+sh+mos)*I:.2f} V ; 2808 {mos*I*I:.2f} W")
+    print(f"  avec les 2 diodes 1N5822 de la v5, le rail perdait en plus {.30+.10*marche/2:.2f} V en marche, {.30+.10*creux/2:.2f} V en pointe")
+    print("  rail a vide, batterie pleine et reposee : 6,6 a 6,8 V. Le MG92B est donne pour 6,6 V, le MG90S pour 6,0 ou 6,6 V selon la fiche : usure plus rapide possible.")
+    i_esp=.35                                                   # pointe Wi-Fi moyennee par les condensateurs de la carte (estime)
+    v=6.6-(ri+fil+cont+sh+mos)*creux; print(f"  VIN de l'ESP32 au creux : {v:.2f} - 1N5819 0,45 - RUEF090 {.22*i_esp:.2f} = {v-.45-.22*i_esp:.2f} V ; le regulateur demande environ 4,5 V")
+    print(f"  fusible rearmable : 0,9 A tenus a 23 degC, environ 0,65 A a 60 degC (extrait de fiche, a verifier) ; l'ESP32 tire {i_esp} A en pointe, 0,15 A en moyenne")
 def minuterie():
     """Broche OFF du 2808 : 22 k vers VOUT, 470 uF vers la masse. L'ESP32 tient OFF bas ; s'il se tait, le condensateur monte et coupe.
     Entree OFF supposee entre 10 k vers la masse et haute impedance (non documentee) ; seuil annonce : plus de 1 V."""
@@ -173,5 +179,13 @@ def minuterie():
         vf=V*Rin/(R1+Rin); rp=R1*Rin/(R1+Rin)
         t=[rp*C*k*math.log(vf/(vf-s)) if vf>s else float('inf') for k,s in ((.8,1.0),(1,1.0),(1.2,1.6))]
         print(f"  {nom:26s} tension finale {vf:.1f} V ; coupure en {t[0]:.1f} s au plus tot, {t[1]:.1f} s typique, {t[2]:.1f} s au plus tard")
+    print("Coupure commandee par GPIO23 (3,3 V, 330 ohms en serie, 470 uF) :")
+    t=[330*C*k*math.log(3.3/(3.3-s)) for k,s in ((.8,1.0),(1,1.0),(1.2,1.6))]; print(f"  {t[0]:.2f} s au plus tot, {t[1]:.2f} s typique, {t[2]:.2f} s au plus tard ; courant dans la broche : {3.3/330*1000:.0f} mA au plus")
+    print(f"  si la broche passe a la masse condensateur charge a 3,3 V : {3.3/330*1000:.0f} mA au lieu de plus de 100 mA sans la resistance")
+    print(f"Rallumage : le condensateur se vide par 22 k, tau = {R1*C:.0f} s ; sous 0,3 V en {R1*C*math.log(3.3/.3):.0f} s -> attendre 30 s")
     print("  L'ESP32 doit mettre GPIO23 a la masse avant ce delai : setup() le fait en premier, vers 0,3 a 0,7 s (estime).")
-electrique(); minuterie()
+def colonnes():
+    """8 colonnes PETG imprimees debout, vis M3 autotaraudees dans un trou de 2,5. Patte bloquee : 26 N lateraux entre les deux plaques."""
+    F,L=26.,34.; print("\nColonnes, flexion entre plaques, 26 N lateraux partages par 8 :")
+    for d in (6.,8.): Z=math.pi*(d**4-2.5**4)/32/d; print(f"  D{d:.0f} : {F/8*L/2/Z:.1f} MPa entre couches (PETG debout : 20 a 30 MPa, ordre de grandeur) ; paroi autour de la vis {(d-2.5)/2:.2f} mm")
+electrique(); minuterie(); colonnes()

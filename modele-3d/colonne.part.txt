@@ -2,9 +2,10 @@ partdown 2
 part "Colonne" {
   material "PETG"
   color "#5d4852"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 100)
   param h: length = 33 "Écart entre les plaques"
-  sketch plan on xy { outline = circle(d: 6) - circle(d: 2.6) }
+  param od: length = 8 "Diamètre"
+  sketch plan on xy { outline = circle(d: od) - circle(d: 2.6) }
   body = extrude(plan, h)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(body.bottom, at: [0, 0])

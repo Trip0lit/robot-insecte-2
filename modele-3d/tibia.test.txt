@@ -1,6 +1,6 @@
 {
  "title": "Tibia, réception",
- "format": "3.146",
+ "format": "3.154",
  "target": 3,
  "maxDeflection_mm": 1,
  "body": "g2.tibia",
@@ -10,10 +10,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d11j5pqa2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,2 2los4,8,0 2u5sw,2,0 39vaw,18,0 454db,1,0 4h9r5,12,1 4v9yc,1,0 752c8,1,0 7juqv,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,5,0 ct4iq,1,0 eqo5k,6,1 i7kml,6,1 i9vpu,1,0 ijevk,1,0 k2ivo,32,0 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,1 qixn0,4,0 qyo79,2,0 rakep,6,0 s7qly,18,1 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;1jej9:contact=-12.2,57,-10.6,17.4,-6.4,21.6 -5.7,16.2,-4.4,-4.4,-3,-3 -7.8,7.8,-5.8,-5.8,5.8,5.8;4h9r5:contact=-12.2,57,-10.7,21.7 -5.7,16.2,-5.7,13 -7.8,7.8,-6.1,6.1;eqo5k:contact=-12.2,57,51.1,57 -5.7,16.2,-5,5 -7.8,7.8,-5,5;i7kml:contact=-12.2,57,-12.2,33.6 -5.7,16.2,-5.7,16.2 -7.8,7.8,-7.8,7.8;pxyz5:contact=-12.2,57,-5.5,5.5 -5.7,16.2,13.2,16.2 -7.8,7.8,-5.5,5.5;s7qly:contact=-12.2,57,-3.2,3.2 -5.7,16.2,13.3,16.2 -7.8,7.8,-2.8,2.8;4h9r5:material=ABS;i7kml:material=PETG;pxyz5:material=PETG;2 * (battery.grams + (742 g as mass))=1660;tibia.l3=60;#=1m875l9",
+  "loads": "source=d7o7q2f2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,2 2los4,8,0 39vaw,18,0 454db,1,0 4h9r5,12,1 4v9yc,1,0 752c8,1,0 7juqv,1,0 7o315,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,5,0 cer40,2,0 ct4iq,1,0 eqo5k,6,1 i7kml,6,1 i9vpu,1,0 ijevk,1,0 k2ivo,32,0 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,1 qixn0,4,0 qyo79,2,0 rakep,6,0 s7qly,18,1 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;1jej9:contact=-12.2,57,-10.6,17.4,-6.4,21.6 -5.7,16.2,-4.4,-4.4,-3,-3 -7.8,7.8,-5.8,-5.8,5.8,5.8;4h9r5:contact=-12.2,57,-10.7,21.7 -5.7,16.2,-5.7,13 -7.8,7.8,-6.1,6.1;eqo5k:contact=-12.2,57,51.1,57 -5.7,16.2,-5.7,5.8 -7.8,7.8,-4.5,4.5;i7kml:contact=-12.2,57,-12.2,33.6 -5.7,16.2,-5.7,16.2 -7.8,7.8,-7.8,7.8;pxyz5:contact=-12.2,57,-5.5,5.5 -5.7,16.2,13.2,16.2 -7.8,7.8,-5.5,5.5;s7qly:contact=-12.2,57,-3.2,3.2 -5.7,16.2,13.9,16.2 -7.8,7.8,-2.8,2.8;4h9r5:material=ABS;i7kml:material=PETG;pxyz5:material=PETG;2 * (battery.grams + (742 g as mass))=1660;tibia.l3=60;making=onf5yy;weighed=1sm0igd,qhhciq;#=4hrwxu",
   "touches": "0=1;0:4h9r5=1;0:i7kml=0.5;1=1;1:pxyz5=1;1:i7kml=1;2=1;2:eqo5k=1",
   "strength": "formed=",
-  "answer": "source=d11j5pqa2166136261;axis=z;solid=432098956;strength=2251374938;up=[-0.991,0,-0.134];asked=3192897645;seconds=56",
+  "answer": "source=d7o7q2f2166136261;axis=z;solid=2715655725;strength=2251374938;up=[-0.991,0,-0.134];asked=1190764925;seconds=59",
   "edges": "13whl5d=x 62~62 51.7~57 near max:57 max:57,y 0~0 -2.6~2.6 middle min:-2.6 max:2.6,z 0~0 -2.6~2.6 middle min:-2.6 max:2.6"
  },
  "partBox": [
@@ -27,8 +27,8 @@
   {
    "name": "Vis du servo",
    "faces": [
-    "screws hole [0,1,0] from [-9.32,-3,-0.82] to [-7.67,3,0.82] 0t7z-m3x4-314-19r5-@p8lg",
-    "screws hole [0,1,0] from [18.68,-3,-0.82] to [20.32,3,0.82] 0t7z-s0yb-314-3rdg-@qtuz"
+    "screws hole [0,1,0] from [-9.32,-3,-0.82] to [-7.67,4.5,0.82] 0t7z-m3x4-314-19r5-@p8lg",
+    "screws hole [0,1,0] from [18.68,-3,-0.82] to [20.32,4.5,0.82] 0t7z-s0yb-314-3rdg-@qtuz"
    ]
   },
   {

@@ -6,7 +6,7 @@ Robot à six pattes en forme de scarabée : 18 servos, un ESP32, une batterie Li
 
 **Prototype.** Tout vient de calculs et de simulations. Rien n'a encore été imprimé, monté ni essayé en vrai.
 
-- [**Notice pas à pas**](NOTICE.md), 89 étapes
+- [**Notice pas à pas**](NOTICE.md), 92 étapes
 - [**Schémas de câblage**](CABLAGE.md)
 - [**Vue 3D**](#voir-le-robot-en-3d)
 
@@ -35,7 +35,8 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 
 - **La bascule rouge du dos est le seul arrêt d'urgence.** Les autres coupures sont censées agir ; les essais de la notice servent à le constater.
 - **Batterie LiFe 6,6 V seulement, jamais LiPo.** Curseur du chargeur sur LiFe. Jamais de charge sans surveillance, batterie sortie du robot.
-- **Sol plat, lisse et dur seulement.** Sur trois pattes, les servos n'ont pas assez de couple (marge calculée 0,93, il faudrait 1,5).
+- **Mettre les six pieds à niveau avant de marcher**, comme le dit la notice. Sans ce réglage, quelques pattes portent tout et leurs servos peuvent caler.
+- **Sol plat, lisse et dur seulement.** Un pied qui accroche fait caler le servo (marge calculée 0,93, il faudrait 1,5).
 - **Doigts, enfants et animaux loin des pattes** : au genou, l'espace descend à 4 mm.
 - Vitesse prévue : 12 mm par seconde. Il marche, il ne court pas.
 
@@ -44,10 +45,10 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 | Dossier | Contenu |
 |---|---|
 | `achats/` | la liste, avec les liens et les prix relevés |
-| `impression/` | 6 plateaux pour Bambu A1, P1 ou X1, les cales, et leur mode d'emploi |
+| `impression/` | 7 plateaux pour Bambu A1, P1 ou X1, les cales, et leur mode d'emploi |
 | `schemas/` | les 5 schémas de câblage, réunis et expliqués dans [`CABLAGE.md`](CABLAGE.md) |
 | `docs/`, `vue-3d/` | la vue 3D interactive et le fichier d'aperçu |
 | `firmware/` | le programme de l'ESP32 et son mode d'emploi pour débutant |
 | `specs/` | le tableau des 25 fils, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
 | `modele-3d/` | les fichiers source du modèle (format 3D Builds) et de ses essais de résistance |
-| `audits/` | les relectures des versions 1, 4 et 5. Les défauts que cite la dernière ont été corrigés ou atténués ensuite, sauf mention contraire dans la notice |
+| `audits/` | les relectures des versions 1, 4 et 5, puis [la réponse à l'audit externe](audits/reponse-audit-externe.md), point par point : ce qui a changé dans la version 6, et ce qui reste |

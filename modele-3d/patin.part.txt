@@ -1,12 +1,23 @@
 partdown 2
 part "Patin" {
-  // Origine au centre de la sphère de contact, z vers le genou
+  // Origine au centre du cylindre de contact, z vers le genou. Anneau ovale souple : il s'écrase d'environ 0,7 mm sous 2,6 N (calculé pour un TPU 95A courant), puis bute à 1,6 mm.
+  // Il rattrape les petits écarts de hauteur entre les six pieds. S'imprime couché, sans support
   material "TPU 95A"
   color "#3f3a3f"
-  made by print(walls: 3, infill: 60)
+  made by print(walls: 4, infill: 100)
   param r: length = 5 "Rayon de contact"
-  sketch profile on xz { half = path([0, -r], arc([r, 0], through: [r * 0.70711, -r * 0.70711]), line([4.2, 8.9]), line([2.85, 8.9]), line([2.22, 8.15]), line([2.22, 5.95]), line([2.65, 5.2]), line([2.65, 4.2]), line([1.6, 2.8]), line([0, 2.8]), line([0, -r])) }
-  body = revolve(profile, axis: y)
+  param w: length = 9 "Largeur"
+  sketch plan on xz(-w / 2) {
+    ring = spline([[0.00, -5.00], [1.08, -4.88], [2.10, -4.54], [3.03, -3.98], [3.90, -3.34], [4.75, -2.67], [5.47, -1.86], [5.80, -0.84], [5.62, 0.22], [5.08, 1.15], [4.25, 1.84], [3.24, 2.24], [2.17, 2.35], [1.08, 2.35], [-0.00, 2.35], [-1.08, 2.35], [-2.17, 2.35], [-3.24, 2.24], [-4.25, 1.84], [-5.08, 1.15], [-5.62, 0.22], [-5.80, -0.84], [-5.47, -1.86], [-4.75, -2.67], [-3.90, -3.34], [-3.03, -3.98], [-2.10, -4.54], [-1.08, -4.88]])
+    void = spline([[0.00, -3.80], [0.81, -3.71], [1.58, -3.45], [2.28, -3.04], [2.94, -2.56], [3.59, -2.08], [4.20, -1.54], [4.59, -0.84], [4.44, -0.05], [3.94, 0.59], [3.24, 0.99], [2.44, 1.14], [1.63, 1.15], [0.81, 1.15], [0.00, 1.15], [-0.81, 1.15], [-1.63, 1.15], [-2.44, 1.14], [-3.24, 0.99], [-3.94, 0.59], [-4.44, -0.05], [-4.59, -0.84], [-4.20, -1.54], [-3.59, -2.08], [-2.94, -2.56], [-2.28, -3.04], [-1.58, -3.45], [-0.81, -3.71]])
+    stop = polygon([[-1.5, 1.4], [1.5, 1.4], [1.1, -2.2], [-1.1, -2.2]])
+    sleeve = polygon([[-2.6, 1.9], [2.6, 1.9], [4.2, 3], [4.2, 8.9], [-4.2, 8.9], [-4.2, 3]])
+    outline = ring - void + stop + sleeve
+  }
+  body = extrude(plan, w)
+  // Logement du tenon du tibia et de son bourrelet
+  sketch socket_plan on xz { half = polygon([[0, 9.2], [2.85, 9.2], [2.85, 8.9], [2.22, 8.15], [2.22, 5.95], [2.65, 5.2], [2.65, 4.2], [1.6, 2.8], [0, 2.8]]) }
+  socket = cut(socket_plan, axis: y)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [0, 0, 8.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, w / 2, 1], z: [0, 1, 0], x: [1, 0, 0])
 }

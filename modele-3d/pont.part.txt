@@ -1,0 +1,12 @@
+partdown 2
+part "Pont W2–W3" {
+  // Fil souple entre les deux bornes ; axe le long de X
+  material "PVC"
+  color "#d02a22"
+  bought
+  designation "Fil AWG20 rouge, 4 cm, dénudé de 11 mm à chaque bout"
+  mass 0.5 g
+  sketch plan on yz(-7.4) { outline = circle(d: 2) }
+  body = extrude(plan, 14.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,6 +1,6 @@
-# Version 4 : électronique, coût et montage pour un débutant
+# Électronique, coût et montage pour un débutant
 
-24/12/2026, version réduite en coût, corrigée après les audits de sécurité et de mécanique v4 (`../audits/`). Remplace la proposition à 540 € (`archive/sans_outils_v4_540eur.md`).
+Rédigé pour la version 4, **mis à jour pour la version 6** après l'audit externe (`../audits/reponse-audit-externe.md`).
 Rien n'a été monté ni mesuré. Courants, tensions et couples sont **calculés**. Une protection décrite ici est **censée** agir ; elle ne vaut qu'après l'essai du §5. **La bascule rouge est le seul arrêt d'urgence.** Faire relire le câblage de puissance et de la batterie par une personne qualifiée avant la première mise sous tension.
 
 Prix : **R** = relevé dans une recherche le 23/12/2026, jamais sur la page du marchand (sites bloqués d'ici, extraits non datés). **E** = estimé. Détail ligne par ligne : `nomenclature.csv`. Liste à commander : `../achats/liste-achats.md`.
@@ -9,10 +9,10 @@ Prix : **R** = relevé dans une recherche le 23/12/2026, jamais sur la page du m
 
 | | Bas | **Probable** | Haut | Avant (probable) | Visé |
 |---|---|---|---|---|---|
-| Robot, batterie, chargeur, ports | 246 € | **281 €** | 412 € | 326 € | 250 € |
-| Outils | 73 € | **75 €** | 101 € | 177 € | 70 € |
+| Robot, batterie, chargeur, ports | 244 € | **280 €** | 407 € | 326 € | 250 € |
+| Outils | 74 € | **76 €** | 102 € | 177 € | 70 € |
 | Consommables | 20 € | **25 €** | 50 € | 37 € | 20 € |
-| **Total** | **339 €** | **381 €** (380,83) | **562 €** | **540 €** | **350 €** |
+| **Total** | **338 €** | **381 €** (380,60) | **558 €** | **540 €** | **350 €** |
 
 Part estimée du total probable : 43 €, le reste est relevé. **350 € n'est pas tenu honnêtement avec 6 MG92B** : ces servos et leur port pèsent 79 €. Le haut suppose 6 Power HD 1810MG faute de MG92B (+63 €) et les solutions de rechange partout.
 
@@ -26,13 +26,13 @@ Part estimée du total probable : 43 €, le reste est relevé. **350 € n'est 
 | Pince à dénuder | 19,99 | **7,90** R | réglage à la vis, à refaire à chaque diamètre de fil |
 | Jeu d'embouts | 19,48 | **6,90** R | rien : la clé hexagonale 2,0 est livrée avec l'imprimante, les écrous sont prisonniers |
 | Pince à becs | 4,00 | **0** | une pince à épiler de la maison |
-| Pince coupante, lunettes, cutter | 18,24 | 12,80 | rien : lunettes EN166 chez Gotronic |
+| Pince coupante, lunettes, cutter, foret de 1,5 | 18,24 | 13,40 | rien : lunettes EN166 chez Gotronic |
 | MG92B | 83,30 (7) | **71,40** (6) R | la pièce de rechange |
 | MG90S | 38,00 (20) | **35,98** (16) R | 4 rechanges sur 8. Panacher deux lots pour en avoir 14 ferait gagner 3 € et deux hauteurs d'oreilles à régler |
 | Batterie, chargeur, cordons | 54,10 | **49,45** R | rien : prix relevés |
 | Pololu 2808 | 11,90 (2) | **5,95** (1) R | la pièce de rechange : une soudure ratée coûte un nouveau port |
 | Wago, Dupont, fil AWG20 | 22,00 | **12,37** R | les longueurs en trop |
-| Porte-fusible et fusibles | 13,49 | **8,77** R | lot remplacé par l'unité |
+| Porte-fusible et fusibles | 13,49 | **8,99** R | rien : lot « mini » avec ses fusibles, dont le 5 A |
 | Yeux lumineux | 0,90 | **0** | les yeux ne s'allument pas ; prévus dans le programme, facultatifs |
 | ESP32 | 9,59 | 11,99 R | rien : +2,40 € pour un modèle livré avec son câble USB |
 | Visserie | 22,00 | 21,52 R | rien. Rondelles et vis fraisées supprimées par la CAO ; écrous chez Gotronic |
@@ -45,14 +45,14 @@ Part estimée du total probable : 43 €, le reste est relevé. **350 € n'est 
 | Option | Total | Écart | Mon avis |
 |---|---|---|---|
 | FlashRC livre les 6 MG92B à 9,92 € | **361 €** | −19 € | **à vérifier en premier** : deux pages FlashRC se contredisent sur le stock |
-| **2 MG92B** au lieu de 6 (+ 2 MG90S de rechange, balance) | **349 €** | −32 € | possible, voir ci-dessous |
+| **2 MG92B** au lieu de 6 (+ 2 MG90S de rechange, balance) | **348 €** | −32 € | possible, voir ci-dessous |
 | 8 MG92B chez AliExpress | 349 € | −32 € | 2 à 5 semaines (estimé), copies possibles, retour difficile. 24,37 $ les 4 R ; droit de 3 € et frais de 2 € compris. **Ni pour les cartes ni pour les petites pièces** : ces 5 € par catégorie mangent l'économie |
 | Sans MPU6050 | 374 € | −7 €, −4 soudures | le robot renversé continuerait à bouger. Firmware à adapter |
-| Chargeur SkyRC e3S (20,99 € R) | 368 € | −13 € | **écarté** : sa notice le dit réglé sur LiPo par défaut, et il charge à 2,2 A sans réglage, soit 2 fois la capacité du pack |
+| Chargeur SkyRC e3S (20,99 € R) | 367 € | −13 € | **écarté** : sa notice le dit réglé sur LiPo par défaut, et il charge à 2,2 A sans réglage, soit 2 fois la capacité du pack |
 
 ### 6 ou 2 servos forts ?
 
-Critère 1,5, cas le plus sévère, corps dans la position qui convient à chaque cas (`calculs.py`, option `--deux`).
+Critère 1,5, cas le plus sévère, corps dans la position qui convient à chaque cas (`calculs.py`, option `--deux`). **Pieds supposés parfaitement à niveau** ; hauteurs réelles : `appuis.py`.
 
 | | **6 MG92B** | 2 MG92B |
 |---|---|---|
@@ -61,9 +61,10 @@ Critère 1,5, cas le plus sévère, corps dans la position qui convient à chaqu
 | Masse maximale pour tenir 1,5 | **920 g** | **790 g** |
 | Tension 5 % plus basse, à 771 g | 1,88 / 1,71 | **1,47 / 1,46 : non tenu** |
 | Balance nécessaire | non | oui |
-| Total probable | **381 €** | **349 €** (333 € sans rechange ni balance) |
+| Total probable | **381 €** | **348 €** (333 € sans rechange ni balance) |
 
-- L'audit mécanique trouve 785 g et, avec 6 MG92B sur sol plat, 1,90 en marche et 1,76 au lever. **Sur trois pattes seulement : 0,94 et 1,11, aucune réserve.** D'où le sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
+- Masse estimée de la version 6 : **804 g**, soit 1,90 en marche et 1,73 au lever avec 6 MG92B, pieds parfaitement à niveau.
+- **Pieds de hauteurs inégales** (un pied imprimé l'est toujours un peu) : avec les patins ajourés et la mise à niveau faite, 95 % des cas calculés tiennent plus de 1,59 ; sans elle, 5 % tombent sous 1,25 et le pire à 1,08. D'où ce réglage, et le sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
 - **Je recommande 6.** Avec 2, le critère ne tient qu'à 2,5 % près sur une masse estimée et un couple jamais mesuré.
 - **Alléger** : baisser le remplissage des pattes et de la coque rendrait peut-être 15 à 20 g (estimé), donc 1,59 / 1,58. Il faudrait environ 720 g pour être à l'aise. Je n'ai pas trouvé 50 g à enlever sans toucher à la batterie ou à la solidité.
 - Passer à 2 demande aussi de remettre l'inclinaison du corps au lever dans `config.h` et de reprendre les 4 fémurs de coin dans la CAO.
@@ -72,18 +73,18 @@ Critère 1,5, cas le plus sévère, corps dans la position qui convient à chaqu
 ## 2. Architecture
 
 ```
-Batterie LiFe 2S ─ prise MPX ─[W1]─ fusible 7,5 A ─ bascule rouge ─ IN+ [SEN0291] IN− ─ VIN [Pololu 2808] VOUT ─[W2]
-[W2] ─ 2 diodes 1N5822 en parallèle (bande vers W3) ─[W3] ─ PCA9685 V+  (et + des 2 genoux droits)
-[W2] ─ 1N5819 ─ PTC 0,5 A ─ fiche Dupont ─ ESP32 VIN
-[W2] ─ 22 kΩ ─ broche OFF du 2808 ─ GPIO23          OFF ─ 470 µF ─ masse
-[W4] masse : batterie −, PCA9685, ESP32, − des 2 genoux droits.  Masse du 2808 : sur la vis GND du SEN0291
+Batterie LiFe 2S ─ prise MPX ─[W1]─ fusible 5 A ─ bascule rouge ─ IN+ [SEN0291] IN− ─ VIN [Pololu 2808] VOUT ─[W2]
+[W2] ─ pont de fil rouge ─[W3] ─ PCA9685 V+  (et queue rouge des 2 genoux droits)
+[W2] ─ 1N5819 ─ RUEF090 (0,9 A) ─ fiche Dupont ─ ESP32 VIN
+[W2] ─ 22 kΩ ─ broche OFF du 2808 ─ 330 Ω ─ GPIO23          OFF ─ 470 µF ─ masse
+[W4] masse : batterie −, PCA9685, 2808, ESP32, queue noire des 2 genoux droits.  Vis GND du SEN0291 : libre
 ```
 
 W1 à W4 = bornes à leviers Wago 221-415. Câblage complet : `electronique.md`.
 
-| Fonction | Solution v4 | Par rapport à la v3 |
+| Fonction | Solution | Par rapport à la v3 |
 |---|---|---|
-| Fusible | ATO 7,5 A, porte-fusible déjà câblé | conservée |
+| Fusible | mini 5 A, porte-fusible déjà câblé | conservée. Court-circuit seulement : entre 5 et 7 A, il peut tenir longtemps |
 | Arrêt d'urgence | bascule rouge, coupe tout | conservée |
 | Servo bloqué | capteur SEN0291 | conservée |
 | Batterie basse, robot oublié | l'ESP32 met OFF à 3,3 V : tout s'éteint | conservée |
@@ -93,36 +94,36 @@ W1 à W4 = bornes à leviers Wago 221-415. Câblage complet : `electronique.md`.
 
 ## 3. La protection perdue est récupérée : 2 composants, 2 soudures
 
-L'ESP32 doit **tenir la broche OFF à la masse** (GPIO23 bas). S'il ne le fait plus, une résistance de 22 kΩ charge un condensateur de 470 µF ; au-dessus de 1 V environ, le 2808 coupe. Calculé : 1,7 s, de 1,4 à 6 s selon les composants et l'entrée du 2808, dont la résistance n'est pas publiée. Coût : 0,40 €.
+L'ESP32 doit **tenir la broche OFF à la masse** (GPIO23 bas). S'il ne le fait plus, une résistance de 22 kΩ charge un condensateur de 470 µF ; au-dessus de 1 V environ, le 2808 coupe. Calculé : 1,7 s, de 1,4 à 6 s selon les composants et l'entrée du 2808, dont la résistance n'est pas publiée. Coût : 0,40 €, plus 0,20 € pour la 330 Ω qui protège GPIO23.
 
 - **Ce que le montage est censé couper** : fil GPIO23 débranché, ESP32 retiré de ses fiches, bloqué au démarrage ou en redémarrage sans fin.
 - **Panne ajoutée** : un faux contact sur ce fil éteint le robot en marche. Il se pose sur ses pattes sans force.
 - **Non couvert** : ESP32 grillé avec GPIO23 collé à la masse ; résistance de 22 kΩ débranchée ; **ESP32 privé de son fil VIN alors que GPIO23 reste relié** (la puce éteinte peut retenir OFF : `electronique.md`, §5). Reste la **bascule rouge**.
-- **Essais à refaire robot monté, puis une fois par mois** : robot posé, moteurs coupés, page « Essais de coupure ». « Essai carte muette » relâche vraiment la broche OFF ; « Essai programme bloqué » fige vraiment le programme, et seul le chien de garde peut agir. Tout doit s'éteindre en moins de 6 s, lampe comprise. Encore allumé : bascule rouge, ne plus utiliser le robot. Pour rallumer, attendre 15 s. Le bouton EN ne sert qu'à l'essai sur la planche : dans le robot, il est sous la carte.
+- **Essais à refaire robot monté, puis une fois par mois** : robot posé, moteurs coupés, page « Essais de coupure ». « Essai carte muette » relâche vraiment la broche OFF ; « Essai programme bloqué » fige vraiment le programme, et seul le chien de garde peut agir. Tout doit s'éteindre en moins de 6 s, lampe comprise. Encore allumé : bascule rouge, ne plus utiliser le robot. Pour rallumer, attendre 30 s. Le bouton EN ne sert qu'à l'essai sur la planche : dans le robot, il est sous la carte.
 
-Ce que dit Pololu (extraits de recherche, pages bloquées d'ici) : OFF au-dessus de 1 V éteint ; éteint par défaut à la mise sous tension, sauf près de la tension maximale (20 V, loin de nos 6,6 V) ; **3,0 A avec 55 °C d'échauffement, 6,0 A avec 150 °C**. Prévu ici : 2,1 A en moyenne, 5,6 A en pointe. Le schéma n'est pas publié.
+Ce que dit Pololu (extraits de recherche, pages bloquées d'ici) : OFF au-dessus de 1 V éteint ; éteint par défaut à la mise sous tension, sauf près de la tension maximale (20 V, loin de nos 6,6 V) ; **3,0 A avec 55 °C d'échauffement, 6,0 A avec 150 °C**. Prévu ici : 2,2 A en moyenne, 5,7 A en pointe. Le schéma n'est pas publié.
 
-## 4. Les 26 soudures
+## 4. Les 29 soudures
 
 Batterie jamais branchée pendant une soudure. Lunettes, fenêtre ouverte, mains lavées ensuite. Surface qui ne brûle pas, enfants et animaux hors de la pièce, fer débranché en partant. Brûlure : eau fraîche pendant au moins 10 minutes.
 **Station VTSS7** : panne fournie de 1,2 mm ; la poser à plat, par le côté, sur les gros fils et les cosses. Molette sur 350 pour commencer. L'étain doit fondre en 1 à 2 s au contact de la panne et rester brillant. Il reste en boule ou la soudure est grumeleuse : +20. La panne noircit aussitôt ou l'étain fume fort : −20. Ne pas laisser le fer chauffer posé plus de 5 min.
 
 | N° | Soudure | Nombre | Type | Départ, durée |
 |---|---|---|---|---|
-| 1 | Signal des 2 genoux droits : rallonge coupée, fil orange sur un fil Dupont | 2 | fil sur fil + gaine | 350, 3 s |
-| 2 | Faisceau capteurs : 3V3, GND, SDA, SCL. Pour chacun, torsader 4 fils (ESP32, PCA9685, MPU6050, SEN0291) | 4 | fil sur fil + gaine | 350, 3 s |
-| 3 | Ces 4 fils dans les trous VCC, GND, SCL, SDA du MPU6050 | 4 | fil dans trou | 350, 2 s |
-| 4 | Bouton vert | 2 | fil sur cosse + gaine | 350, 2 s |
-| 5 | Bascule rouge | 2 | fil sur cosse + gaine | 380, 3 s au plus : le plastique fond |
-| 6 | Cordon ESP32 : 1N5819 – PTC – fil Dupont. L'autre patte de la diode va dans W2, gainée jusqu'à 11 mm du bout | 2 | patte sur patte, patte sur fil + gaine | 350, 3 s |
-| 7 | Pololu 2808 : VIN, VOUT, GND en AWG20 ; **A et B** vers le bouton vert ; OFF ; et la patte − du 470 µF dans le second trou GND | 7 | fil dans trou | 380, 3 s |
-| 8 | Épissure OFF : fil venu de OFF + patte de la 22 kΩ + patte **+** du 470 µF + fil Dupont vers GPIO23. L'autre patte de la 22 kΩ va dans W2 : repliée en deux, gainée jusqu'à 11 mm du bout | 1 | 4 brins torsadés + gaine | 350, 4 s |
-| 9 | Bout du PCA9685 opposé au bornier : V+ et GND, reliés au bornier par 2 fils | 2 | fil dans trou | 380, 3 s |
+| 1 à 4 | 2 genoux droits, rallonges coupées. 1 et 2 : chaque fil orange sur un demi-fil Dupont. 3 : les 2 rouges ensemble sur une queue AWG20 rouge de 7 cm. 4 : les 2 marrons sur une queue noire | 4 | fil sur fil + gaine | 350, 3 à 4 s |
+| 5 à 8 | Faisceau capteurs : 3V3, GND, SDA, SCL. Pour chacun, torsader 4 fils (ESP32, PCA9685, MPU6050, SEN0291) | 4 | fil sur fil + gaine | 350, 3 s |
+| 9 à 12 | Ces 4 fils dans les trous VCC, GND, SCL, SDA du MPU6050 | 4 | fil dans trou | 350, 2 s |
+| 13 et 14 | Bouton vert | 2 | fil sur cosse + gaine | 350, 2 s |
+| 15 et 16 | Bascule rouge | 2 | fil sur cosse + gaine | 380, 3 s au plus : le plastique fond |
+| 17 et 18 | Cordon ESP32 : 1N5819 – RUEF090 – fil Dupont. L'autre patte de la diode va dans W2, gainée jusqu'à 11 mm du bout | 2 | patte sur patte, patte sur fil + gaine | 350, 3 s |
+| 19 à 25 | Pololu 2808 : VIN, VOUT, GND en AWG20 ; **A et B** vers le bouton vert ; OFF ; et la patte − du 470 µF dans le second trou GND | 7 | fil dans trou | 380, 3 s |
+| 26 et 27 | Épissure OFF. 26 : la 330 Ω au bout du fil Dupont de GPIO23. 27 : fil venu de OFF + patte de la 22 kΩ + patte **+** du 470 µF + autre patte de la 330 Ω. L'autre patte de la 22 kΩ va dans W2 : repliée en deux, gainée jusqu'à 11 mm du bout | 2 | patte sur fil, puis 4 brins torsadés + gaine | 350, 4 s |
+| 28 et 29 | Bout du PCA9685 opposé au bornier : V+ et GND, reliés au bornier par 2 fils | 2 | fil dans trou | 380, 3 s |
 | — | *Facultatif, les yeux* : 2 LED, 2 résistances 220 Ω | 6 | patte sur fil + gaine | 350, 2 s |
 
 Du plus facile au plus délicat. **Aucune soudure sur la batterie, sur un câble de servo ni sur l'ESP32.**
 **Gaine sans pistolet** : approcher le **fût** du fer (la partie chaude derrière la panne) à 2 mm, sans toucher, en tournant autour. Ni briquet ni flamme.
-**Fils trop fins pour les bornes Wago** (données pour 0,14 mm² au moins en fil souple, 0,2 en rigide) : fil Dupont, fils de rallonge de servo et patte de la 22 kΩ. Dénuder 22 mm, replier en deux, torsader, engager 11 mm, baisser le levier, **tirer dessus**. Si la 22 kΩ sort de W2, la coupure automatique disparaît sans aucun signe.
+**Fils trop fins pour les bornes Wago** (données pour 0,14 mm² au moins en fil souple, 0,2 en rigide) : fil Dupont et patte de la 22 kΩ. Les genoux droits arrivent en AWG20 (soudures 3 et 4). Dénuder 22 mm, replier en deux, torsader, engager 11 mm, baisser le levier, **tirer dessus**. Si la 22 kΩ sort de W2, la coupure automatique disparaît sans aucun signe.
 
 ## 5. Contrôles au multimètre
 
@@ -132,30 +133,32 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 | Quand | Mesure | Valeur attendue |
 |---|---|---|
 | Après chaque soudure | continuité d'un bout à l'autre, puis tirer dessus | bip, rien ne bouge |
-| Montage fini, **batterie débranchée**, fusible retiré | SDA–SCL, 3V3–GND, W2–W4, W3–W4 | **pas de bip continu**. W3–W4 peut biper une seconde (condensateur) |
+| Montage fini, **batterie débranchée**, fusible retiré | SDA–SCL, 3V3–GND, W2–W4 (ou W3–W4) | **pas de bip continu**. W2–W4 peut biper une seconde (condensateur) |
+| Idem | W2–W3 ; masse du 2808 – W4 | bip franc |
+| Idem | fiche GPIO23 – broche OFF | environ 330 Ω |
 | Idem | SDA–3V3 et SCL–3V3 | 1 à 10 kΩ |
 | Idem | V+ et VCC du PCA9685 | pas de bip : jamais reliés |
 | Idem | broche OFF – W2 | environ 22 kΩ après quelques secondes. Moins de 1 kΩ : court-circuit |
 | Idem | broche OFF – masse, pointe rouge sur OFF | pas de bip continu. **Ne dit rien du sens du condensateur** |
-| Idem, **à l'œil** | bande claire des 2 condensateurs ; bande des 3 diodes | condensateurs : bande vers GND (1000 µF) et vers la masse du 2808 (470 µF) ; 1N5822 : vers W3 ; 1N5819 : vers l'ESP32. Comparer à une photo, faire relire |
+| Idem, **à l'œil** | bande claire des 2 condensateurs ; bande de la diode | condensateurs : bande vers GND (1000 µF) et vers la masse du 2808 (470 µF) ; 1N5819 : vers l'ESP32. Comparer à une photo, faire relire |
 | Idem | les deux cosses de la bascule | arrêt : ouvert ; marche : bip |
-| Batterie seule, à sa prise | tension, pointe rouge sur le + | +6,4 à +6,9 V. **Signe « − » : polarité inversée, ne rien brancher** |
-| **Côté robot, sur la planche** : cordon branché, **fusible retiré**, bascule sur arrêt | pointe rouge sur W1, noire sur W4 (fente d'essai des bornes) | **+6,4 à +6,9 V**. Signe « − » : débrancher, corriger. Le 2808 est annoncé protégé contre l'inversion, pas le SEN0291 |
+| Batterie seule, à sa prise | tension, pointe rouge sur le + | +6,4 à +6,8 V. **Signe « − » : polarité inversée, ne rien brancher** |
+| **Côté robot, sur la planche** : cordon branché, **fusible retiré**, bascule sur arrêt | pointe rouge sur W1, noire sur W4 (fente d'essai des bornes) | **+6,4 à +6,8 V**. Signe « − » : débrancher, corriger. Le 2808 est annoncé protégé contre l'inversion, pas le SEN0291 |
 | **Dans le robot, avant la Plaque basse** : batterie loin, fusible posé, bascule sur marche | contact + de la prise verte à W1, puis à la vis IN+ ; contact − au bout noir | bip ; aucun entre + et −. Robot fermé, W1 et le fusible sont hors d'atteinte |
-| **Dans le robot, fermé** : bascule sur arrêt, batterie branchée | W2–W4 | moins de 0,3 V. Avant : batterie seule à sa prise, +6,4 à +6,9 V |
+| **Dans le robot, fermé** : bascule sur arrêt, batterie branchée | W2–W4 | moins de 0,3 V. Avant : batterie seule à sa prise, +6,4 à +6,8 V |
 | Fusible posé, ni ESP32 ni servo, bascule sur marche | W2–W4 avant d'appuyer sur Départ | moins de 0,3 V |
-| Appui sur Départ | W2–W4 | tension de la batterie, puis **retombe seule sous 0,3 V en 1 à 6 s**. Immédiate : rebond ou second appui, attendre 15 s, recommencer |
+| Appui sur Départ | W2–W4 | tension de la batterie, puis **retombe seule sous 0,3 V en 1 à 6 s**. Immédiate : rebond ou second appui, attendre 30 s, recommencer |
 | ESP32 rebranché, **batterie et USB débranchés** | 3V3 à VCC du PCA9685 ; GND à W4 ; VIN–3V3, VIN–GND, 3V3–GND | bip ; bip ; **aucun bip continu** sur les trois derniers |
-| ESP32 programmé, USB retiré, Départ | W2–W4, puis W3–W4 | tension batterie à 0,1 V près, stable ; puis 0,05 à 0,5 V de moins, jamais plus de 6,9 V |
-| Idem | broches VIN et 3V3 de l'ESP32 | 5,7 à 6,6 V ; 3,2 à 3,4 V |
+| ESP32 programmé, USB retiré, Départ | W2–W4, puis W3–W4 | tension batterie à 0,1 V près, stable ; la même. Jamais plus de 6,8 V |
+| Idem | broches VIN et 3V3 de l'ESP32 | 5,9 à 6,6 V ; 3,2 à 3,4 V |
 | Idem | page du robot | tension à 0,1 V près du multimètre ; courant 0,1 à 0,2 A |
 | Tenir EN/RST de l'ESP32, **sur la planche** | W2–W4 | sous 0,3 V en moins de 6 s |
 | Page, « Couper toute l'alimentation » | W2–W4 | sous 0,3 V en moins de 1 s |
 | Page, « Essai carte muette », puis « Essai programme bloqué » | W2–W4 | sous 0,3 V en moins de 6 s, chaque fois |
-| Montage dans le robot : W2 et W3 câblés, **étage pas encore posé** | tirer sur chaque fil ; continuité de chaque fil à sa borne | rien ne sort ; bip |
+| Montage dans le robot : W2 et W3 câblés dans la main, **avant de les enclencher** | tirer sur chaque fil ; continuité de chaque fil à sa borne | rien ne sort ; bip |
 | Ruban ôté bascule sur arrêt, puis robot allumé : **retirer la seule fiche VIN de l'ESP32**, tous modules branchés, servos débranchés | W2–W4 | sous 0,3 V en moins de 10 s. **Sinon : bascule rouge.** Voir ci-dessous |
 | Bascule **sur arrêt**, câble USB branché | W2–W4 | moins de 0,5 V dans la première minute |
-| 18 servos, debout, puis en marche | bornier V+ du PCA9685 | plus de 5,7 V debout ; plus de 5,4 V en marche |
+| 18 servos, debout, puis en marche | bornier V+ du PCA9685 | plus de 6,1 V debout ; plus de 5,7 V en marche |
 
 **Si l'essai du fil VIN échoue** (possible, même avec un câblage juste) : bascule rouge, remettre la fiche. Le robot reste utilisable si vous basculez dès que la page ou la lampe de l'ESP32 s'éteint, et si la batterie sort après chaque usage. Dans tous les cas, un tour de ruban isolant tient les fiches VIN et GND de l'ESP32. Ne pas ajouter de composant soi-même : le demander à une personne qualifiée.
 
@@ -172,7 +175,7 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 5. Mauvais : ne pas monter ce lot, le renvoyer.
 6. Sac ôté, tant que le levier est là : régler l'**échelle** de chaque modèle et l'**horloge** de la carte (`../firmware/README.md`, §4).
 
-Compter ensuite la masse du robot : grammages du logiciel de tranche + masses des fiches. L'audit l'estime à 785 g. Au-dessus de 830 g, le dire avant la première marche.
+Compter ensuite la masse du robot : grammages du logiciel de tranche + masses des fiches. Prévue : 804 g. Au-dessus de 830 g, le dire avant la première marche.
 
 ### Contrôles sur le premier servo reçu, avant les plateaux 2 et 3
 
@@ -183,7 +186,8 @@ Un MG90S **et** un MG92B, avec une règle graduée. Aucune de ces cotes n'a ét�
 | **Hauteur de sortie du câble** : du dessous du boîtier au haut du câble | plus bas que le dessus de la marche « FIL 8 » du gabarit (**8 mm**, haut du trou de la coxa) | **ne pas imprimer les plateaux 2 et 3** : aucun servo ne descendrait au fond |
 | **Longueur du câble**, boîtier au bout de la fiche | 235 mm : tout passe. 175 à 235 : les 8 rallonges prévues suffisent (calculé). Moins : compter | tableau de `electronique.md`, §3 |
 | **Palonniers** : ceux du MG90S et du MG92B n'ont pas les mêmes cannelures (extraits de fiches) | chaque sachet reste avec son modèle : MG90S aux hanches et aux genoux, MG92B aux fémurs | un palonnier du mauvais modèle peut forcer, puis glisser |
-| **Trous du palonnier simple** | un trou à 9 mm et un à 14 mm de l'axe, en face de ceux du flasque ou de l'empreinte du gabarit | ne pas imprimer les flasques ni la plaque haute |
+| **Trous du palonnier simple** | un trou à 9 mm et un à 14 mm de l'axe, à 0,8 mm près : les trous du flasque sont allongés. **Les agrandir tous au foret de 1,5 mm**, à la main : sans cela la vis M2 fend le nylon | ne pas imprimer les flasques ni la plaque haute |
+| **Épaisseur des cales** : marche la plus haute qui passe sous l'oreille, pour **chaque** modèle | un fichier `cales-<valeur>.3mf` par modèle : 24 cales pour les MG90S, 12 pour les MG92B. À 2,4 ou 2,9 : vis M2×10 | refaire la mesure |
 | **Vis M2×8** dans le bloc M2 de la réglette, une dessus, une sur le côté | elle taille son filet, entre jusqu'à la tête (trou de 8,5), ne fend pas le bloc | ne pas imprimer la suite |
 | Écrou dans le moyeu, moyeu dans la réglette | écrou à fond, moyeu qui tourne sans ballotter | corriger d'abord l'impression |
 
@@ -194,8 +198,8 @@ Un MG90S **et** un MG92B, avec une règle graduée. Aucune de ces cotes n'a ét�
 3. **Calage** : une seule méthode, dans `../firmware/README.md`, §5.1. Centrer à 1500 µs, **couper**, tourner l'axe à la main jusqu'aux cannelures, gabarit en place ; les deux palonniers d'un flasque s'engagent ensemble ; gabarit retiré avant de rallumer et entre deux réglages ; d'abord le gabarit G ou D (fémur, genou), ensuite celui de hanche ; 9° au plus par les décalages, au-delà reprendre d'une dent.
 4. **Pattes accrochées, électronique encore sur la planche** : 18 sens et 18 décalages. Ce réglage se fait **avant** de visser les cartes, tant que rien ne gêne les gabarits de hanche.
 5. **Les 2 vis des colonnes arrière avant le pygidium** : il cache ensuite leurs têtes.
-6. Dans le robot : **câbler W2 et W3, les vérifier, puis seulement poser l'étage**.
-7. Première marche **sans élytres ni pronotum**. Coque fermée ensuite, seuils réglés de nouveau.
+6. Dans le robot : **câbler W2 et W3 dans la main, les vérifier, les enclencher ensemble, puis seulement poser l'étage**. W4 se câble aussi dans la main.
+7. Première marche **sans élytres ni pronotum**, après la **mise à niveau des six pieds** (`../firmware/README.md`, §6). Coque fermée ensuite, pieds et seuils réglés de nouveau.
 
 ## 7. Gabarit de contrôle à imprimer (demande à la CAO)
 
@@ -209,7 +213,7 @@ Une plaque PETG de 3 mm, environ 150 × 100, à imprimer **avant tout le reste**
 | SEN0291 | 30 × 22, haut. 12 | 30,6 × 22,6 | — |
 | Pololu 2808 | 17,8 × 15,2 | 18,3 × 15,8 | — |
 | Wago 221-415 | 30 × 18,6 × 8,4 | fente 30,4 × 8,8 | — |
-| Porte-fusible | 40 × 20 × 12 | fente 20,5 × 12,5 | — |
+| Porte-fusible « mini » | 44 × 26 × 13, fusible posé et capot refermé (place prévue) | fente 26,5 × 13,5 | — |
 | Batterie | 90,5 × 34,3 × 15,8 | fente 35,0 × 16,5 ; trait à 92 | — |
 | Bascule rouge | découpe 19,5 × 13 | trou 19,5 × 13,0, paroi d'épaisseur réelle | — |
 | Bouton vert | perçage 7,3 | trou Ø7,4 | — |
@@ -223,7 +227,7 @@ Autres pièces d'aide : levier de 100 mm (§6), étiquette « LiFe / JAMAIS LiPo
 
 - LiFePO4 gardée. Une NiMH de 5 éléments éviterait l'erreur de chimie, mais la marge au lever tombe à 1,47 à 830 g en fin de charge et l'ESP32 risque de redémarrer sur un pic.
 - Curseur du e430 sur **LiFe**, tenu par du **ruban isolant solide**, étiquette imprimée collée à côté, position relue avant **chaque** charge. Sur LiPo, il dépasserait la tension maximale des éléments.
-- **Après chaque charge, lampe verte, avant de débrancher : 7,1 à 7,3 V à la prise verte. Plus : débrancher aussitôt, ne plus l'utiliser**, l'apporter à un point de collecte, vérifier le curseur. Puis 10 min de repos : 6,9 V au plus ; entre 6,9 et 7,3 V, attendre encore.
+- **Après chaque charge, lampe verte, avant de débrancher : 7,1 à 7,3 V à la prise verte. Plus : débrancher aussitôt, ne plus l'utiliser**, l'apporter à un point de collecte, vérifier le curseur. Puis 30 min de repos : 6,8 V au plus ; entre 6,8 et 7,3 V, attendre encore.
 - SkyRC indique le e430 comme arrêté : s'il manque, Intermodel l'affiche à 28,90 € R.
 - Dans le robot, coiffer les prises JR et d'équilibrage du pack : elles sont sous tension, sans fusible. **Secouer : les bouchons doivent tenir.** Trop lâches ou trop serrés : ruban isolant.
 - Cordon MPX : bananes coupées **et bouts isolés** avant tout contact avec la batterie. Dénuder un fil, le mettre dans sa borne, puis seulement l'autre : **jamais deux bouts nus à la fois**.
@@ -237,6 +241,7 @@ Autres pièces d'aide : levier de 100 mm (§6), étiquette « LiFe / JAMAIS LiPo
 |---|---|
 | Nettoyer les pièces imprimées | pince coupante, cutter, pince à épiler, lunettes |
 | Palonniers, cartes, servos (M2) | PH0 ou PH1 du jeu JT02 |
+| Trous des palonniers | foret HSS de 1,5 mm collé dans son manche imprimé, tourné à la main |
 | Pivots, colonnes, coque (M3) | clé hexagonale 2,0 livrée avec l'imprimante Bambu Lab (wiki Bambu, extrait), **grande branche d'au moins 45 mm** : la mesurer |
 | Étiquettes des 18 fiches (les lettres G et D sont gravées) | ruban de papier (ou papier et ruban isolant), stylo |
 | Longueurs, hauteurs | règle graduée d'écolier |
@@ -247,18 +252,19 @@ Autres pièces d'aide : levier de 100 mm (§6), étiquette « LiFe / JAMAIS LiPo
 **Clé de 2,0 plus courte que 45 mm** : le montage se fait quand même, à condition de visser le pygidium **avant** de poser la plaque basse, comme dans la notice. Ses vis ne s'atteignent ensuite que par un passage de 6 mm : pour les reprendre, ôter d'abord la plaque basse, ou acheter une clé longue (environ 3 €, estimé, non compté : le total dépasserait 382 €). Une vis qui tombe : la tenir sur la clé par un peu de pâte adhésive, batterie retirée.
 
 **Pince à dénuder 0,2 à 3 mm** : l'extrait ne dit pas si c'est le cuivre ou l'isolant. Les deux tiennent : AWG26, cuivre 0,45 et gaine 1,3 ; AWG20, cuivre 0,9 et gaine 1,8. Régler la butée sur une chute jusqu'à ne plus couper de brin.
-**Déjà commandés la station YIHUA, l'étain Stannol ou l'UT33C+ ? Gardez-les** : ils sont meilleurs, ne rachetez pas ceux d'ici. Total probable avec les trois : 417 €.
+**Déjà commandés la station YIHUA, l'étain Stannol ou l'UT33C+ ? Gardez-les** : ils sont meilleurs, ne rachetez pas ceux d'ici. Total probable avec les trois : 416 €.
 
 ## 10. Implantation (repère CAO : −Y avant, +X gauche)
 
-Inchangée, voir le journal du projet, ligne « DECISIONS v4 », plus : condensateur 470 µF Ø10 × 13 près du 2808 ; masse du 2808 vers le SEN0291 ; yeux facultatifs.
+Inchangée, voir le journal du projet, ligne « DECISIONS v4 », plus : condensateur 470 µF Ø10 × 13 couché près du 2808 ; masse du 2808 vers W4 ; yeux facultatifs.
 
 ## 11. Non vérifié
 
 - Aucune page de marchand lue : prix, stocks et contenus viennent d'extraits. Points sensibles : **stock et quantité de MG92B**, genre des prises MPX et XT60, broches soudées et entraxe des trous de l'ESP32, connecteurs soudés du PCA9685, support et éponge de la VTSS7.
-- Le fusible 7,5 A est à 3,78 € pour la fiche ; le prix de cette variante n'a pas été vu.
+- Contenu exact et dimensions du lot de porte-fusibles « mini » : lus dans un extrait. Le gabarit des modules les contrôle, fusible posé et capot refermé.
+- Tension maximale des MG90S : 6,0 V sur certaines fiches, 6,6 V sur d'autres (`electronique.md`, §1).
 - Comportement du 2808 tiré d'extraits. La protection du §3 repose sur un seuil et une résistance d'entrée non publiés : seul l'essai compte.
-- Shunt du SEN0291 : 10 mΩ, déduit du code officiel DFRobot. Sa vis GND n’est confirmée par aucun extrait : solution de rechange dans `electronique.md`, §8. Son câble à 4 fils est livré d’après DFRobot.
-- Échauffement du 2808 et des diodes : estimé (0,4 W par diode en marche), non mesuré.
+- Shunt du SEN0291 : 10 mΩ, déduit du code officiel DFRobot. Sa vis GND ne sert plus. Son câble à 4 fils est livré d’après DFRobot.
+- Échauffement du 2808 : estimé (0,2 W en marche, 1,3 W en pointe), non mesuré.
 - Conformité des copies d'Amazon (servos, bascule, porte-fusible) : inconnue. Celle de la VTSS7 n'a pas été vérifiée non plus.
 - Tenue des bouchons imprimés sur les vraies prises : à essayer.

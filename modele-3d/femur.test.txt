@@ -1,6 +1,6 @@
 {
  "title": "Fémur, réception",
- "format": "3.146",
+ "format": "3.154",
  "target": 3,
  "maxDeflection_mm": 1,
  "body": "g2.femur_h",
@@ -10,10 +10,10 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d11j5pqa2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,0 2los4,8,0 2u5sw,2,0 39vaw,18,2 454db,1,0 4h9r5,12,1 4v9yc,1,0 752c8,1,0 7juqv,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,6,0 ct4iq,1,0 eqo5k,6,0 i7kml,6,1 i9vpu,1,0 ijevk,1,0 k2ivo,32,1 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,0 qixn0,4,0 qyo79,2,0 rakep,6,1 s7qly,18,0 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,5,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;39vaw:contact=-11.1,42.6,-4.5,17,18.1,38.5 -22.5,-16.5,-20.7,-18.2,-16.6,-16.5 -11.1,12,-9.4,-3.5,3.5,4.5;4h9r5:contact=-11.1,42.6,16.1,42.6 -22.5,-16.5,-16.5,-16.5 -11.1,12,-11.1,12;i7kml:contact=-11.1,42.6,-7.4,42.4 -22.5,-16.5,-17.5,-16.5 -11.1,12,-7.4,11.6;k2ivo:contact=-11.1,42.6,14.7,20.3 -22.5,-16.5,-21.9,-16.5 -11.1,12,4.2,9.8;rakep:contact=-11.1,42.6,-11.1,11 -22.5,-16.5,-18.5,-16.5 -11.1,12,-11.1,12;39vaw:material=PA12;i7kml:material=PETG;2 * (battery.grams + (742 g as mass))=1660;g2.femur_h.l2=35;#=s7kzym",
+  "loads": "source=d7o7q2f2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,0 2los4,8,0 39vaw,18,2 454db,1,0 4h9r5,12,1 4v9yc,1,0 752c8,1,0 7juqv,1,0 7o315,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,6,0 cer40,2,0 ct4iq,1,0 eqo5k,6,0 i7kml,6,1 i9vpu,1,0 ijevk,1,0 k2ivo,32,1 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,0 qixn0,4,0 qyo79,2,0 rakep,6,1 s7qly,18,0 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,5,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;39vaw:contact=-11.1,42.6,-4.5,17,18.1,38.5 -22.5,-16.5,-20.7,-18.2,-16.6,-16.5 -11.1,12,-9.4,-3.5,3.5,4.5;4h9r5:contact=-11.1,42.6,16.1,42.6 -22.5,-16.5,-16.5,-16.5 -11.1,12,-11.1,12;i7kml:contact=-11.1,42.6,-7.4,42.4 -22.5,-16.5,-17.5,-16.5 -11.1,12,-7.4,11.6;k2ivo:contact=-11.1,42.6,14.7,20.3 -22.5,-16.5,-21.9,-16.5 -11.1,12,4.2,9.8;rakep:contact=-11.1,42.6,-11.1,11 -22.5,-16.5,-18.5,-16.5 -11.1,12,-11.1,12;39vaw:material=PA12;i7kml:material=PETG;2 * (battery.grams + (742 g as mass))=1660;g2.femur_h.l2=35;making=onf5yy;weighed=1sm0igd,qhhciq;#=jt1m96",
   "touches": "0=1;0:39vaw=1;0:i7kml=0.29;1=1;1:39vaw=1;1:i7kml=1",
   "strength": "formed=",
-  "answer": "source=d11j5pqa2166136261;axis=z;solid=3476210291;strength=2135440109;up=[0.556,0,0.831];asked=2904701983;seconds=37",
+  "answer": "source=d7o7q2f2166136261;axis=z;solid=2121122532;strength=2135440109;up=[0.556,0,0.831];asked=2904701983;seconds=36",
   "edges": "1rskopg=x 35~35 19.01~32.65 near max:32.65 max:32.65,y -17.5~-17.5 -18.3~-16.5 near min:-18.3 max:-16.5,z 0~0 -2.86~2.86 middle max0:-2.3 min1:2.3|knee_arm flat [0.04,0,1] from [19.01,-18.3,-2.86] to [32.65,-16.5,-2.3] 0t7z-lpm3-100-@1kr3|knee_arm flat [0.04,0,-1] from [19.01,-18.3,2.3] to [32.65,-16.5,2.86] 0t7z-lpm3-100-@7p9c"
  },
  "partBox": [

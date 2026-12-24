@@ -44,7 +44,7 @@ part "Plaque haute" {
   sketch esp_post_plan on xy(top - 0.4) { outline = circle(d: 5.4, center: [-2.6, -5.5]) + circle(d: 5.4, center: [-26, -5.5]) + circle(d: 5.4, center: [-2.6, 41.5]) + circle(d: 5.4, center: [-26, 41.5]) }
   esp_posts = extrude(esp_post_plan, 6.9)
   // Plots du support de puissance, à l'avant, au-dessus du MPU6050
-  param power_z: length = 27 "Dessous du support de puissance"
+  param power_z: length = 26 "Dessous du support de puissance"
   sketch power_post_plan on xy(top - 0.4) {
     side = circle(d: 6, center: [19.05, -41]) + circle(d: 6, center: [19.05, -28.3])
     outline = side + mirror(side, across: y)
@@ -72,7 +72,7 @@ part "Plaque haute" {
   }
   arms = cut(arm_plan, depth: 5)
   sketch arm_holes_plan on xy(top + 10) {
-    one = circle(d: 5, center: [hx, 0]) + circle(d: 2.2, center: [hx - 9, 0]) + circle(d: 2.2, center: [hx - 14, 0])
+    one = circle(d: 5, center: [hx, 0]) + slot(from: [hx - 9.8, 0], to: [hx - 8.2, 0], width: 2.2) + slot(from: [hx - 14.8, 0], to: [hx - 13.2, 0], width: 2.2)
     row = one + move(one, by: [0, -hy]) + move(one, by: [0, hy])
     // vis du pygidium, par dessous
     tail = circle(d: 3.3, center: [20, 53])
@@ -92,7 +92,7 @@ part "Plaque haute" {
   windows = cut(window_plan, depth: 20)
   // Fentes des colliers : wattmètre à l'avant, porte-fusible à l'arrière
   sketch tie_plan on xy(top + 1) {
-    side = rect(2, 4, center: [11.7, -30.8], corner: 0.5) + rect(2, 4, center: [12.1, 47.3], corner: 0.5)
+    side = rect(2, 4, center: [11.7, -30.8], corner: 0.5) + rect(2, 4, center: [15.1, 47.3], corner: 0.5)
     outline = side + mirror(side, across: y)
   }
   ties = cut(tie_plan, depth: 5)

@@ -6,7 +6,7 @@ part "Plaque basse" {
   param hx: length = 38 "Hanches : demi-écart"
   param hy: length = 48 "Hanches : pas"
   param z1: length = -20.5 "Face interne"
-  param t: length = 2 "Épaisseur"
+  param t: length = 2.4 "Épaisseur"
   param pad_z: length = -30 "Appui des patins ventraux"
   param bearing_d: length = 9.7 "Alésage : tourne sur le moyeu Ø9,4"
   sketch plan on xy(z1 - t) {
@@ -21,11 +21,11 @@ part "Plaque basse" {
   }
   bosses = extrude(boss_plan, 1.8)
   // Surépaisseur avant, dehors : relie chaque hanche avant aux deux colonnes voisines
-  sketch front_plan on xy(z1 - t - 1) {
+  sketch front_plan on xy(z1 - 3) {
     side = round(polygon([[13, -59.5], [21, -59.5], [26.5, -56.5], [38.7, -56.5], [45.8, -49.8], [45.8, -43.3], [36.6, -33.5], [36, -26], [34, -19.8], [28, -19.8], [28, -49], [22.5, -51.4], [13, -51.4]]), 1.5)
     outline = side + mirror(side, across: y)
   }
-  front_pads = extrude(front_plan, 1.4)
+  front_pads = extrude(front_plan, 1)
   // Patins : le ventre se pose dessus, jamais sur les écrous de pivot
   sketch pad_plan on xy(pad_z) {
     side = circle(d: 9, center: [15, -42]) + rect(9, 7, center: [9, 54.4], corner: 1)
@@ -51,9 +51,14 @@ part "Plaque basse" {
     outline = side + mirror(side, across: y)
   }
   wedges = cut(wedge_plan, depth: t)
-  // Avant-trous de la porte arrière
-  sketch door_plan on xz(-50) { outline = circle(d: 2.6, center: [9, -26.6]) + circle(d: 2.6, center: [-9, -26.6]) }
+  // Porte arrière : vis M3×12 et écrous frein prisonniers, glissés par l'avant des patins ; la porte se démonte à chaque charge
+  param door_z: length = -26.2 "Hauteur des vis de la porte"
+  sketch door_plan on xz(-50) { outline = circle(d: 3.3, center: [9, door_z]) + circle(d: 3.3, center: [-9, door_z]) }
   door_holes = cut(door_plan, depth: 10)
+  param nut_y: length = 54.6 "Appui des écrous"
+  // L'écrou entre par l'avant : une rainure de 0,9 mm sous la plaque lui laisse la place
+  sketch door_nut_plan on xz(-45) { outline = ngon(6, d: 5.7 / cos(30 deg), center: [9, door_z]) + ngon(6, d: 5.7 / cos(30 deg), center: [-9, door_z]) }
+  door_nuts = cut(door_nut_plan, depth: nut_y - 45)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame column_screws = axis(column_holes, at: plate.bottom)
   frame front_screws = axis(front_holes, at: front_pads.bottom)
@@ -63,7 +68,9 @@ part "Plaque basse" {
   frame wedge_l2 = place(origin: [17.7, 32, z1], z: [0, 0, 1], x: [1, 0, 0])
   frame wedge_r1 = place(origin: [-17.7, -40, z1], z: [0, 0, 1], x: [-1, 0, 0])
   frame wedge_r2 = place(origin: [-17.7, 32, z1], z: [0, 0, 1], x: [-1, 0, 0])
-  frame door_screw_l = place(origin: [9, 60.6, -26.6], z: [0, -1, 0], x: [1, 0, 0])
-  frame door_screw_r = place(origin: [-9, 60.6, -26.6], z: [0, -1, 0], x: [1, 0, 0])
+  frame door_nut_l = place(origin: [9, nut_y, door_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame door_nut_r = place(origin: [-9, nut_y, door_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame door_screw_l = place(origin: [9, 60.6, door_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame door_screw_r = place(origin: [-9, 60.6, door_z], z: [0, -1, 0], x: [1, 0, 0])
   frame print_bed = place(plate.top, at: [0, 0])
 }

@@ -3,7 +3,7 @@ part "Scutellum" {
   // Triangle sombre collé sur les élytres, il en épouse la courbure
   material "PETG"
   color "#6a6a35"
-  made by print(walls: 3, infill: 100, layer: 0.12)
+  made by print(walls: 3, infill: 100)
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
   param ridge: length = 39 "Hauteur de l'arête"

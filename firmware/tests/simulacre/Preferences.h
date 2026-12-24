@@ -9,5 +9,6 @@ struct Preferences {                 // la memoire garde ses valeurs d'un setup(
   void putBytes(const char* k, const void* d, size_t n) { o[k] = std::string((const char*)d, n); ecrits++; }
   uint32_t getUInt(const char* k, uint32_t d) { return u.count(k) ? u[k] : d; } void putUInt(const char* k, uint32_t v) { u[k] = v; }
   float getFloat(const char* k, float d) { return f.count(k) ? f[k] : d; } void putFloat(const char* k, float v) { f[k] = v; }
-  String getString(const char* k, const char* d) { return s.count(k) ? String(s[k]) : String(d); } void putString(const char* k, const String& v) { s[k] = v; }
+  String getString(const char* k, const char* d) { return s.count(k) ? String(s[k]) : String(d); } void putString(const char* k, const String& v) { s[k] = v; if (std::string(k) == "fin" && v.size()) finEcriteCoupee = M.gpio[23] == HIGH && M.mode[23] == OUTPUT; }
+  bool finEcriteCoupee = false;   // la coupure etait-elle deja commandee quand le motif a ete ecrit ?
 };

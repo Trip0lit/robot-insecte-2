@@ -30,8 +30,10 @@ part "Flasque palonnier" {
   femur_boss = cut(femur_boss_plan, depth: extra + 1.2)
   sketch knee_arm_plan on xz(face + 1.8) { outline = slot(from: [l2, 0], to: [l2 - 15.9, 0], width: 5.9, end_width: 4.6) + circle(d: 7.4, center: [l2, 0]) }
   knee_arm = cut(knee_arm_plan, depth: 2.8)
-  // Accès aux vis d'axe Ø5, vis M2×5 des palonniers
-  sketch access_plan on xz(face + 9) { outline = circle(d: 5) + circle(d: 5, center: [l2, 0]) + circle(d: 2.2, center: [9 * cos(arm_deg), 9 * sin(arm_deg)]) + circle(d: 2.2, center: [14 * cos(arm_deg), 14 * sin(arm_deg)]) + circle(d: 2.2, center: [l2 - 9, 0]) + circle(d: 2.2, center: [l2 - 14, 0]) }
+  // Accès aux vis d'axe Ø5. Trous oblongs des vis M2×5 : 9 et 14 mm de l'axe, à 0,8 mm près selon le lot de palonniers
+  let ca = cos(arm_deg)
+  let sa = sin(arm_deg)
+  sketch access_plan on xz(face + 9) { outline = circle(d: 5) + circle(d: 5, center: [l2, 0]) + slot(from: [8.2 * ca, 8.2 * sa], to: [9.8 * ca, 9.8 * sa], width: 2.2) + slot(from: [13.2 * ca, 13.2 * sa], to: [14.8 * ca, 14.8 * sa], width: 2.2) + slot(from: [l2 - 9.8, 0], to: [l2 - 8.2, 0], width: 2.2) + slot(from: [l2 - 14.8, 0], to: [l2 - 13.2, 0], width: 2.2) }
   access = cut(access_plan, depth: 10)
   // Emboîtement de l'entretoise et sa vis M3
   sketch key_plan on xz(face + 1.2) { outline = round(polygon([[14.98, 3.6], [21.4, 3.6], [23.55, 6.82], [23.55, 10.45], [11.98, 10.45], [13.13, 6.88]]), 0.9) }

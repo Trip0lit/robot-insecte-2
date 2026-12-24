@@ -5,7 +5,7 @@ part "Capuchon de pivot" {
   color "#5d4852"
   made by print(walls: 4, infill: 100)
   param d: length = 12.4 "Diamètre"
-  param t: length = 1.2 "Épaisseur"
+  param t: length = 1.7 "Épaisseur"
   sketch plan on xy { outline = circle(d: d) - circle(d: 3.3) }
   body = extrude(plan, t)
   soft = chamfer(edges(body.top), 0.4)

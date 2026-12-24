@@ -1,12 +1,12 @@
 partdown 2
 part "Support puissance" {
-  // Porte les deux bornes W2 et W3, entrées face à face ; les deux diodes enjambent le couloir.
+  // Porte les deux bornes W2 et W3, entrées face à face ; un pont en fil AWG20 enjambe le couloir.
   // Origine sous la pièce, au centre ; X vers la gauche du robot, Y vers l'arrière. Vissé sur les 4 plots de la plaque haute
   material "PETG"
   color "#5d4852"
   made by print(walls: 3, infill: 15)
-  param t: length = 2.2 "Fond"
-  param half_gap: length = 7.5 "Demi-couloir des diodes"
+  param t: length = 3.2 "Fond : 1,4 mm sous les têtes de vis"
+  param half_gap: length = 7.5 "Demi-couloir du pont"
   param wago_w: length = 18.6 "Borne : profondeur"
   param wago_l: length = 30 "Borne : longueur"
   param wago_h: length = 8.4 "Borne : hauteur"
@@ -45,18 +45,17 @@ part "Support puissance" {
   fingers_l = extrude(finger_plan, 4.5)
   fingers_r = mirror(fingers_l, across: yz)
   // Vis M2×8 dans les plots, têtes noyées sous les bornes
-  screws = hole(base.top, at: [[19.05, -4.5], [19.05, 8.2], [-19.05, -4.5], [-19.05, 8.2]], d: 2.4, counterbore_d: 4.8, counterbore_depth: 1.4)
+  screws = hole(base.top, at: [[19.05, -4.5], [19.05, 8.2], [-19.05, -4.5], [-19.05, 8.2]], d: 2.4, counterbore_d: 4.8, counterbore_depth: 1.8)
   // Avant-trous des vis M2×5 de l'étage
   sketch pilot_plan on xy(deck) { outline = circle(d: 1.65, center: [0, 14.6]) + circle(d: 1.65, center: [0, -14.6]) }
   pilots = cut(pilot_plan, depth: 8)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame w2 = place(origin: [-half_gap - wago_w / 2, 0, t], z: [0, 0, 1], x: [1, 0, 0])
   frame w3 = place(origin: [half_gap + wago_w / 2, 0, t], z: [0, 0, 1], x: [-1, 0, 0])
-  frame diode_a = place(origin: [0, 5.6, t + 4.2], z: [0, 0, 1], x: [1, 0, 0])
-  frame diode_b = place(origin: [0, -5.6, t + 4.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame link = place(origin: [0, 0, t + 4.2], z: [0, 0, 1], x: [1, 0, 0])
   frame off_cap = place(origin: [-23.2, end + 7.5, t + 5.1], z: [1, 0, 0], x: [0, 1, 0])
   frame deck_seat = place(origin: [0, 0, deck], z: [0, 0, 1], x: [1, 0, 0])
-  frame screw_a = place(origin: [19.05, -4.5, t - 1.4], z: [0, 0, -1], x: [1, 0, 0])
-  frame screw_b = place(origin: [19.05, 8.2, t - 1.4], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_a = place(origin: [19.05, -4.5, t - 1.8], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_b = place(origin: [19.05, 8.2, t - 1.8], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(base.bottom, at: [0, 0])
 }

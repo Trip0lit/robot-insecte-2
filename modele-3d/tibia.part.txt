@@ -54,7 +54,7 @@ part "Tibia" {
   windows = cut(window_plan, depth: 40)
   sketch back_window_plan on pocket.floor { outline = rect(7, 8, center: [13, 0], corner: 2) }
   back_window = cut(back_window_plan, depth: 5)
-  screws = hole(cage.front, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 6)
+  screws = hole(cage.front, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 7.5)
   // Moyeu du pivot : glissé de l'intérieur avant le servo, sa collerette carrée ne peut pas tourner
   pivot = hole(pocket.floor, at: [0, 0], d: hub_d)
   sketch key_plan on pocket.floor { outline = rect(key, key, corner: 0.4) }

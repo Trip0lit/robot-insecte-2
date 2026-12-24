@@ -5,7 +5,7 @@ part "Étage puissance" {
   color "#5d4852"
   made by print(walls: 3, infill: 15)
   param t: length = 1.4 "Fond"
-  param half_gap: length = 7.5 "Demi-couloir des diodes"
+  param half_gap: length = 7.5 "Demi-couloir du pont"
   param wago_w: length = 18.6 "Borne : profondeur"
   param wago_l: length = 30 "Borne : longueur"
   param wago_h: length = 8.4 "Borne : hauteur"

@@ -6,9 +6,12 @@ Cinq schémas. Les numéros des fils sont ceux du tableau de [`specs/electroniqu
 
 ## 1. Alimentation et coupure
 
-![Schéma de l'alimentation : batterie, fusible, bascule rouge, wattmètre, interrupteur, diodes, bornes W1 à W4](schemas/1-alimentation.svg)
+![Schéma de l'alimentation : batterie, fusible, bascule rouge, wattmètre, interrupteur, bornes W1 à W4](schemas/1-alimentation.svg)
 
-- **Diodes et condensateurs ont un sens.** La bande des diodes regarde W3 (1N5822) ou l'ESP32 (1N5819). La bande des condensateurs est le côté −.
+- **La diode et les condensateurs ont un sens.** La bande de la 1N5819 regarde l'ESP32. La bande des condensateurs est le côté −.
+- **W2, W3 et W4 se câblent dans la main**, avant d'être enclenchées : le couloir entre W2 et W3 ne fait que 15 mm.
+- **Le noir du 2808 va dans W4**, jamais sur le SEN0291 : la vis GND du SEN0291 reste libre.
+- Le fusible est un **mini 5 A** (brun clair). Il protège les fils d'un court-circuit, pas les servos.
 - **Ne jamais relier VCC et V+ du PCA9685** : 3,3 V d'un côté, 6 V de l'autre.
 - La bascule rouge est le seul arrêt d'urgence.
 

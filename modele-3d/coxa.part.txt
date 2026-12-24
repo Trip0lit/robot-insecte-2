@@ -56,9 +56,9 @@ part "Coxa" {
   floor_window = cut(floor_window_plan, depth: 5)
   sketch back_window_plan on femur_pocket.floor { outline = rect(8, 7, center: [l1, -13], corner: 2) }
   back_window = cut(back_window_plan, depth: 5)
-  // Avant-trous des vis M2×8 autoformeuses
-  hip_screws = hole(hip_box.top, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 6)
-  femur_screws = hole(femur_box.front, at: [[l1, -mid - 14], [l1, -mid + 14]], d: 1.65, depth: 6)
+  // Avant-trous des vis M2 autoformeuses : M2×8, ou M2×10 sous une cale de 2,4 ou plus
+  hip_screws = hole(hip_box.top, at: [[mid - 14, 0], [mid + 14, 0]], d: 1.65, depth: 7.5)
+  femur_screws = hole(femur_box.front, at: [[l1, -mid - 14], [l1, -mid + 14]], d: 1.65, depth: 7.5)
   // Moyeux des pivots : glissés de l'intérieur avant le servo, leur collerette carrée ne peut pas tourner
   hip_pivot = hole(hip_pocket.floor, at: [0, 0], d: hub_d)
   femur_pivot = hole(femur_pocket.floor, at: [l1, 0], d: hub_d)

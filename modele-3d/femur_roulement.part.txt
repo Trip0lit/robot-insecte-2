@@ -29,7 +29,7 @@ part "Flasque roulement" {
   // Alésages des moyeux
   sketch bore_plan on xz { outline = circle(d: bearing_d) + circle(d: bearing_d, center: [l2, 0]) }
   bores = cut(bore_plan, depth: 30)
-  // Avant-trou de la vis M3×12
+  // Avant-trou de la vis M3×12, 8,5 mm de filet : posée une fois. Un logement d'écrou ici couperait l'entretoise et diviserait sa résistance par deux
   sketch pilot_plan on xz(face + 2) { outline = circle(d: 2.6, center: [17.5, 7]) }
   pilot = cut(pilot_plan, depth: 13)
   // Passage du câble du genou, assez large pour sa fiche, avec bord pour un collier

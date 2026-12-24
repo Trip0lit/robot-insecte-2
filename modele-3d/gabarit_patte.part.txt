@@ -12,7 +12,7 @@ part "Gabarit de patte" {
   param l1: length = 31 "Hanche → fémur"
   param l2: length = 35 "Fémur → genou"
   param y0: length = 20.1 "Appui du flasque"
-  param t: length = 3.6 "Épaisseur"
+  param t: length = 4.2 "Épaisseur : les têtes des pivots ne touchent pas la table"
   param half_w: length = 8.1 "Demi-largeur des berceaux, jeu compris"
   let kx = l1 + l2 * cos(femur_deg)
   let kz = l2 * sin(femur_deg)

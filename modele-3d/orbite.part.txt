@@ -3,7 +3,7 @@ part "Orbite" {
   // Bague sombre autour de la LED. Le manchon fendu se clipse dans le flanc de la tête, la LED enfilée le bloque
   material "PETG"
   color "#5d4852"
-  made by print(walls: 2, infill: 100, layer: 0.12)
+  made by print(walls: 2, infill: 100)
   param wall: length = 1.6 "Paroi de la tête"
   sketch profile_plan on xz { half = polygon([[2.65, 2.4], [4.5, 2.4], [4.5, 0], [3.4, 0], [3.4, -wall - 0.15], [3.65, -wall - 0.4], [3.3, -wall - 1], [2.6, -wall - 1], [2.6, 0.4], [2.65, 0.5]]) }
   body = revolve(profile_plan, axis: y)

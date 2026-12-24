@@ -13,7 +13,7 @@ part "Levier d'essai de couple" {
   body = extrude(plan, 3.5)
   sketch horn_plan on xy(3.5) { outline = slot(from: [0, 0], to: [15.9, 0], width: 5.9, end_width: 4.6) + circle(d: 7.4) }
   horn = cut(horn_plan, depth: 1.8)
-  sketch hole_plan on xy(3.5) { outline = circle(d: 5) + circle(d: 2.2, center: [9, 0]) + circle(d: 2.2, center: [14, 0]) }
+  sketch hole_plan on xy(3.5) { outline = circle(d: 5) + slot(from: [8.2, 0], to: [9.8, 0], width: 2.2) + slot(from: [13.2, 0], to: [14.8, 0], width: 2.2) }
   holes = cut(hole_plan, depth: 5)
   frame print_bed = place(body.bottom, at: [0, 0])
 }

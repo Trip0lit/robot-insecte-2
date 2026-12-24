@@ -1,27 +1,31 @@
-# Plateaux d'impression, version 5
+# Plateaux d'impression, version 6
 
 Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm du bord. Rien n'a encore été imprimé.
 
 | Ordre | Fichier | Matière | Contenu | Supports |
 |---|---|---|---|---|
-| 0 | `0-a-imprimer-en-premier.3mf` | PETG, 73 g | gabarit des modules, réglette d'essai avec un moyeu et un capuchon, bride de servo | non |
-| 1 | `1-outils-montage.3mf` | PETG, 67 g | 2 gabarits de patte (G, D), 2 gabarits de hanche et leur pion, levier de couple, tréteau, étiquette, 2 bouchons | non |
-| 2 | `2-robot-petg-chassis-hanches.3mf` | PETG | 2 plaques, 6 coxas, support et étage puissance, 1 flasque palonnier, 1 cale de batterie, 12 cales de servo | coxas |
-| 3 | `3-robot-petg-pattes.3mf` | PETG | 6 tibias, 5 flasques palonnier, 6 flasques roulement, 18 moyeux, 18 capuchons, 8 colonnes, visière, 2 orbites, scutellum, berceau du porte-fusible, 3 cales de batterie, 24 cales de servo | tibias, scutellum |
-| 4 | `4-robot-pla-coque.3mf` | PLA, 48 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
-| 5 | `5-robot-tpu.3mf` | TPU, 6 g | 6 patins, 2 antennes | non |
+| 0 | `0-a-imprimer-en-premier.3mf` | PETG, 72 g | gabarit des modules, réglette d'essai avec un moyeu et un capuchon, bride de servo | non |
+| 1 | `1-outils-montage.3mf` | PETG, 71 g | 2 gabarits de patte (G, D), 2 gabarits de hanche et leur pion, levier de couple, manche de foret, tréteau, étiquette, 2 bouchons | non |
+| — | `cales/cales-<valeur>.3mf` | PETG, 1 à 7 g | 38 cales de servo. **Une valeur par modèle de servo**, mesurée sur le vôtre (voir plus bas) | non |
+| 2 | `2-robot-petg-chassis-hanches.3mf` | PETG | 2 plaques, 6 coxas, support et étage puissance | coxas |
+| 3 | `3-robot-petg-pattes.3mf` | PETG | 6 tibias, 6 flasques palonnier, 6 flasques roulement | tibias |
+| 4 | `4-robot-petg-petites-pieces.3mf` | PETG | 20 moyeux, 20 capuchons, 9 colonnes (18, 18 et 8 servent), 4 cales de batterie, visière, 2 orbites, scutellum, berceau du porte-fusible | scutellum |
+| 5 | `5-robot-pla-coque.3mf` | PLA, 48 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
+| 6 | `6-robot-tpu.3mf` | TPU 95A, 7 g | 6 patins, 2 antennes | non |
 
-Les plateaux 2 et 3 font 206 g de PETG à eux deux, hors supports. Durées : à lire dans le logiciel de tranche.
+Les plateaux 2, 3 et 4 font 216 g de PETG à eux trois, cales comprises, hors supports. Durées : à lire dans le logiciel de tranche.
+
+**Pourquoi un plateau 4 ?** Les petites pièces hautes (moyeux, capuchons, colonnes) étaient mêlées aux pattes : une seule qui se décolle gâchait tout le plateau. Elles sont maintenant à part, avec une bordure de 4 mm autour des colonnes et des pièces qui tiennent sur peu de surface. **Une pièce ratée ne coûte plus que ce petit plateau.** Il y a des moyeux, des capuchons et une colonne d'avance.
 
 Les coxas, tibias et flasques sont gravés **G** (gauche du robot) ou **D** (droite). Ne pas les mélanger : ils sont en miroir.
 
-## Avant les plateaux 2 et 3
+## Avant les plateaux 2 à 4
 
 1. **Moyeu dans la réglette.** L'enfiler dans les trois trous. Il doit tourner sans forcer et sans ballotter dans celui à **2 points** (Ø 9,70, la cote du robot). Sinon, voir « Compensation des trous ».
-2. **Vis M2 dans la réglette.** Le bloc marqué **M2** a deux trous de Ø 1,65, profonds de 8,5, comme ceux du robot : un debout (dessus, comme les plots des cartes) et un couché (sur le côté, comme les coxas et les tibias). Y visser une M2×8. Elle doit mordre et **entrer jusqu'à la tête**, à la main, sans fendre le bloc. S'arrêter dès que la tête touche. Si elle tourne dans le vide ou si le bloc se fend : ne pas imprimer les plateaux 2 et 3, le diamètre est à corriger dans le modèle.
-3. **Gabarit des modules.** Chaque pièce reçue doit entrer dans son logement. Sinon, ne pas imprimer la pièce concernée.
+2. **Vis M2 dans la réglette.** Le bloc marqué **M2** a deux trous de Ø 1,65, profonds de 8,5, comme ceux du robot : un debout (dessus, comme les plots des cartes) et un couché (sur le côté, comme les coxas et les tibias). Y visser une M2×8. Elle doit mordre et **entrer jusqu'à la tête**, à la main, sans fendre le bloc. S'arrêter dès que la tête touche. Si elle tourne dans le vide ou si le bloc se fend : ne pas imprimer les plateaux 2 à 4, le diamètre est à corriger dans le modèle.
+3. **Gabarit des modules.** Chaque pièce reçue doit entrer dans son logement, porte-fusible compris (fusible posé, capot refermé). Les 4 trous de l'ESP32 tombent sur les picots, à 47 × 23,4 mm : d'autres cartes à 30 broches ont d'autres cotes. Sinon, ne pas imprimer la pièce concernée.
 4. **Câble du servo.** Poser un servo de chaque modèle debout sur le gabarit, contre la marche **FIL 8**. Son câble doit sortir plus bas que le dessus de la marche. Sinon, il ne passera pas dans la coxa ni dans le tibia.
-5. **Épaisseur de cale.** Le même servo contre l'escalier, son oreille au-dessus des marches. La plus haute marche qui passe donne l'épaisseur gravée devant. **1.4** : les cales des plateaux 2 et 3 vont bien. Autre valeur : imprimer `cales/cales-<valeur>.3mf` (38 pièces). **0** : pas de cale.
+5. **Épaisseur de cale.** Le même servo contre l'escalier, son oreille au-dessus des marches. La plus haute marche qui passe donne l'épaisseur gravée devant. **Mesurer un MG90S, puis un MG92B : leurs valeurs peuvent différer.** Imprimer ensuite `cales/cales-<valeur>.3mf` pour chacun : il en faut 24 pour les MG90S, 12 pour les MG92B, le fichier en contient 38. **0** : pas de cale. **2,4 ou 2,9** : vis M2×10 aux servos à la place des M2×8.
 
 6. **Bride de servo et tréteau.** Les 2 trous de la bride sont à Ø 1,65 : les M2×8 y taillent leur filet, comme dans le robot. Le tréteau s'imprime à l'envers, sans supports. Ses 2 trous ronds vont vers l'avant du robot ; l'arrière est court, pour laisser passer la porte de la batterie. Le robot doit s'y poser à plat sur ses 4 patins.
 
@@ -41,10 +45,17 @@ Chaque pièce porte ses propres réglages. Les essais de résistance ont été c
 | Pièces | Parois | Remplissage |
 |---|---|---|
 | Plaques, flasques | 2 | 15 % |
-| Coxas, tibias, support et étage puissance, élytres, pronotum | 3 | 15 % |
-| Colonnes | 4 | 40 % |
-| Moyeux, capuchons | 4 | 100 % |
-| Patins (TPU) | 3 | 60 % |
+| Coxas, tibias, support et étage puissance, berceau, cales de batterie, élytres, pronotum | 3 | 15 % |
+| Colonnes, moyeux, capuchons | 4 | 100 % |
+| Patins (TPU) | 4 | 100 % : la souplesse vient de leur anneau, pas du remplissage |
+| Scutellum, orbites, antennes | 2 à 3 | 100 % |
+| Visière ; porte ; tête et pygidium ; mandibules | 3 ; 3 ; 3 ; 2 | 40 % ; 30 % ; 20 % ; 10 % |
 
-Masse prévue du robot : environ 794 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
+**Les patins sont ajourés exprès** : leur anneau s'écrase d'environ 1 mm sous le robot, ce qui aide les six pieds à porter ensemble. Ne pas boucher cet anneau, ne pas les imprimer en PLA.
 
+Masse prévue du robot : environ 804 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
+
+
+## Si le logiciel affiche une hauteur de couche inattendue
+
+Tout doit être à **0,20 mm**, sauf les cales à **0,10 mm**. Les réglages par pièce se vérifient dans Bambu Studio, onglet « Objets ». Un audit externe craignait un décalage d'une pièce dans les anciens fichiers. Le code de Bambu Studio lit bien ces numéros comme prévu, mais les fichiers de la version 6 sont numérotés de façon que les deux lectures donnent le même résultat.

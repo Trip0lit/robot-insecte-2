@@ -5,11 +5,11 @@ part "Vis de pivot" {
   color "#aeb3bb"
   bought
   designation "Vis M3 × 8 à tête bombée + écrou frein M3"
-  param seat_z: length = 8.4 "Appui de la tête"
+  param seat_z: length = 8.9 "Appui de la tête"
   param length: length = 8 "Longueur sous tête"
   sketch profile on xz { half = polygon([[0, seat_z - length], [1.45, seat_z - length], [1.45, 7.6], [1.45, seat_z], [2.8, seat_z], [2.8, seat_z + 1.2], [1.9, seat_z + 1.9], [0, seat_z + 1.9]]) }
   body = revolve(profile, axis: y)
-  sketch nut_plan on xy(0.35) { outline = ngon(6, d: 6.3) - circle(d: 2.6) }
+  sketch nut_plan on xy(1.2) { outline = ngon(6, d: 6.3) - circle(d: 2.6) }
   nut = extrude(nut_plan, 4)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

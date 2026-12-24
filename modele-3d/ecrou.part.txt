@@ -1,0 +1,11 @@
+partdown 2
+part "Écrou frein M3" {
+  // z=0 à la face d'appui, écrou vers +Z, anneau de nylon au bout
+  material "1018 steel"
+  color "#aeb3bb"
+  bought
+  designation "Écrou frein M3"
+  sketch plan on xy { outline = ngon(6, d: 6.3) - circle(d: 2.6) }
+  body = extrude(plan, 4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

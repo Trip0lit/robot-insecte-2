@@ -1,0 +1,12 @@
+partdown 2
+part "Manche de foret" {
+  // Outil : tient un foret de 1,5 mm entre les doigts, collé au fond, pour agrandir les trous des palonniers en nylon
+  material "PETG"
+  color "#8a8f99"
+  made by print(walls: 4, infill: 100)
+  sketch plan on xy { outline = round(ngon(6, d: 13), 1.5) }
+  body = extrude(plan, 34)
+  tip = chamfer(edges(body.top), 2.5)
+  bore = hole(body.top, at: [0, 0], d: 1.7, depth: 16)
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

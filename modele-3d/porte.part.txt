@@ -3,7 +3,7 @@ part "Porte de batterie" {
   material "PLA"
   color "#98bb3b"
   made by print(walls: 3, infill: 30)
-  sketch plan on xz(-60.6) { outline = rect(43, 27, center: [0, -16], corner: 4) - circle(d: 3.4, center: [9, -26.6]) - circle(d: 3.4, center: [-9, -26.6]) - slot(from: [-9, -11], to: [9, -11], width: 3.4) - slot(from: [-9, -16.4], to: [9, -16.4], width: 3.4) }
+  sketch plan on xz(-60.6) { outline = rect(43, 27, center: [0, -16], corner: 4) - circle(d: 3.4, center: [9, -26.2]) - circle(d: 3.4, center: [-9, -26.2]) - slot(from: [-9, -11], to: [9, -11], width: 3.4) - slot(from: [-9, -16.4], to: [9, -16.4], width: 3.4) }
   body = extrude(plan, 2.4)
   // Avertissement gravé
   sketch label_plan on xz(-60) {
