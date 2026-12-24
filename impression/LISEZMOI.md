@@ -1,4 +1,4 @@
-# Plateaux d'impression, version 6.1
+# Plateaux d'impression, version 6.2
 
 Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm du bord. Rien n'a encore été imprimé.
 
@@ -13,9 +13,9 @@ Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm
 | 3 | `3-robot-petg-pattes.3mf` | PETG | 6 tibias, 6 flasques palonnier, 6 flasques roulement | tibias |
 | 4 | `4-robot-petg-petites-pieces.3mf` | PETG | 20 moyeux, 20 capuchons, 9 colonnes (18, 18 et 8 servent), 4 cales de batterie, visière, 2 orbites, scutellum, berceau du porte-fusible | scutellum |
 | 5 | `5-robot-pla-coque.3mf` | PLA, 48 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
-| 6 | `6-robot-tpu.3mf` | TPU 95A, 7 g | 6 patins, 2 antennes | non |
+| 6 | `6-robot-petg-patins-antennes.3mf` | PETG, 11 g | 6 patins et 2 de rechange, 2 antennes | non |
 
-**Filament à avoir**, supports et outils compris (estimé) : PETG 450 g, PLA 70 g, TPU 95A 10 g. Le TPU se charge depuis une bobine posée à l'extérieur : trop souple pour l'AMS.
+**Filament à avoir**, supports et outils compris (estimé) : PETG 450 g, PLA 70 g. Pas de TPU depuis la version 6.2.
 
 Les plateaux 2, 3 et 4 font 216 g de PETG à eux trois, cales comprises, hors supports. Durées : à lire dans le logiciel de tranche.
 
@@ -51,13 +51,13 @@ Chaque pièce porte ses propres réglages. Les essais de résistance ont été c
 | Plaques, flasques | 2 | 15 % |
 | Coxas, tibias, support et étage puissance, berceau, cales de batterie, élytres, pronotum | 3 | 15 % |
 | Colonnes, moyeux, capuchons | 4 | 100 % |
-| Patins (TPU) | 4 | 100 % : la souplesse vient de leur anneau, pas du remplissage |
+| Patins | 4 | 100 % : la souplesse vient de leur lame, pas du remplissage |
 | Scutellum, orbites, antennes | 2 à 3 | 100 % |
 | Visière ; porte ; tête et pygidium ; mandibules | 3 ; 3 ; 3 ; 2 | 40 % ; 30 % ; 20 % ; 10 % |
 
-**Les patins sont ajourés exprès** : leur anneau s'écrase d'environ 1 mm sous le robot, ce qui aide les six pieds à porter ensemble. Ne pas boucher cet anneau, ne pas les imprimer en PLA.
+**Les patins sont des ressorts.** Leur lame en C, épaisse de 1,3 mm, plie d'environ 1 mm sous le robot, ce qui aide les six pieds à porter ensemble. Les laisser **couchés** comme dans le fichier : debout, la lame casserait entre deux couches. **Jamais en PLA** : trop cassant pour plier à chaque pas. Ne pas changer le nombre de parois ni l'échelle.
 
-Masse prévue du robot : environ 804 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
+Masse prévue du robot : environ 805 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
 
 
 ## Si le logiciel affiche une hauteur de couche inattendue

@@ -77,3 +77,7 @@ VERSION 6 : porte-fusible mini 5 A et nouveau Berceau ; patins TPU ajoures et mi
 RELECTURE V6 (24/12/2026) : 2 bloquants, 5 majeurs, 14 mineurs, tous confirmes. Detail : audits/relecture-v6.md.
 VERSION 6.1 : 330 ohms en travers du 1000 uF ; colliers enchaines par deux (11) ; sangles de batterie serrees par-dessous ; gabarit de bascule a 2 mm (plateau 0 refait) ; horloge avant echelle ; palonniers perces avant l'essai de couple, 172 et 265 g ; firmware v6.1 (motif de veille, alerte gardee, refus dits, GPIO23 relachee pendant l'ecriture).
   Pieces du robot, visserie et resistance inchangees. 31 soudures. 92 etapes. Achats 380,60 euros, TPU 95A a avoir en plus. 604 controles d'etats.
+VERSION 6.2 (24/12/2026) : pas de TPU disponible, en acheter depasse les 382 euros. Patins et antennes refaits en PETG.
+  Patin : lame en C epaisse de 1,3 mm, portee 10, butee apres 1,5 mm, imprimee couchee. Raideur calculee 3,0 N/mm (2,1 a 4,4 selon le PETG). Test de resistance : facteur 5,24 sous 3 N pour 3 vise. Tenon du tibia inchange : colle, 2 joues contre la rotation, 1 vis M2x8 en travers. Semelle en gant de menage ou ballon, collee.
+  Marge la plus basse, pieds regles, 95 % des tirages : 1,62 (1,59 en v6.1). Masse 805 g. M2x8 : 46 au lieu de 40, meme coffret. Achats inchanges : 380,60 euros.
+  Seul le plateau 6 change. Programme inchange (v6.1).

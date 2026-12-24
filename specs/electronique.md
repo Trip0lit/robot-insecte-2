@@ -221,7 +221,7 @@ Tout est fixé sur une planche sèche. Lunettes, visage écarté, main sur la ba
 
 ## 8. Points faibles connus
 
-1. **Aucun couple mesuré.** Pieds parfaitement à niveau, 830 g : 1,84 en marche, 1,67 au lever, pour un critère de 1,5. **Aucun robot imprimé n'a des pieds parfaitement à niveau.** Avec des écarts réalistes (`appuis.py`, 1500 tirages, 6 V) : patins ajourés et mise à niveau faite, 95 % des tirages restent au-dessus de 1,59, le pire à 1,36. **Sans la mise à niveau : 1,25 à 5 %, 1,08 au pire.** Ce réglage n'est donc pas facultatif.
+1. **Aucun couple mesuré.** Pieds parfaitement à niveau, 830 g : 1,84 en marche, 1,67 au lever, pour un critère de 1,5. **Aucun robot imprimé n'a des pieds parfaitement à niveau.** Avec des écarts réalistes (`appuis.py`, 1500 tirages, 6 V) : patins à lame et mise à niveau faite, 95 % des tirages restent au-dessus de 1,62, le pire à 1,41. **Sans la mise à niveau : 1,29 à 5 %, 1,13 au pire.** Ce réglage n'est donc pas facultatif.
 2. **Un pied qui accroche** fait tomber la marge à 0,93 : le servo peut caler. **Sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.**
 3. Un servo bloqué en marche peut chauffer environ 26 s avant d'être vu, si le courant de marche est très au-dessous de son seuil.
 4. **2808** : 6 A annoncés avec 150 °C d'échauffement, 3 A avec 55 °C. Marche en pointe à 5,7 A : le laisser à l'air libre, rien de plastique posé dessus. Après 3 min de marche, moteurs coupés, **approcher le dos de la main, ne pas toucher** : brûlure possible.

@@ -1,47 +1,46 @@
-Masse totale : 804 g (modele CAO + non dessine)
+Masse totale : 805 g (modele CAO + non dessine)
    12 MG90S                                                 161
    6 MG92B                                                   83
    batterie LiFe 2S 1100                                     88
    cartes, bornes, porte-fusible, bascule, bouton, condensateurs    71
    vis, ecrous, palonniers, colliers                         54
-   imprime : PETG                                           216
+   imprime : PETG                                           224
    imprime : PLA (coque)                                     48
-   imprime : TPU (patins, antennes)                           7
    non dessine : fils, faisceau, rallonges, vis de cartes, colle (estime)    76
 
 Marges de couple. Toutes directions + rotations combinees, CdG decale de +-10/+-6 mm, effort lateral 15 %, facteur dynamique 1,3.
 Critere : marge >= 1,5. Couple retenu = couple vendeur - 30 %.
 
-=== NOMINAL : 804 g
+=== NOMINAL : 805 g
 
  tripode (rapide) :
   articulation   couple   F pied  servo   retenu   marge
-  femur  AR      0.80    0.28   MG92B   2.38    2.28
-  femur  AV      0.80    0.28   MG92B   2.38    2.28
+  femur  AR      0.80    0.28   MG92B   2.38    2.27
+  femur  AV      0.80    0.28   MG92B   2.38    2.27
   femur  MI      1.15    0.38   MG92B   2.38    1.59
   genou  AR      0.87    0.33   MG90S   1.54    1.36
   genou  AV      0.87    0.33   MG90S   1.54    1.36
   genou  MI      0.90    0.42   MG90S   1.54    1.32
-  hanche AR      0.39    0.30   MG90S   1.54    3.00
-  hanche AV      0.39    0.30   MG90S   1.54    3.00
+  hanche AR      0.40    0.30   MG90S   1.54    3.00
+  hanche AV      0.40    0.30   MG90S   1.54    3.00
   hanche MI      0.54    0.38   MG90S   1.54    2.20
   minimum 1.32 -> NON TENU
 
  une patte a la fois (lente) :
   articulation   couple   F pied  servo   retenu   marge
-  femur  AR      0.72    0.25   MG92B   2.38    2.56
-  femur  AV      0.71    0.25   MG92B   2.38    2.56
-  femur  MI      0.81    0.28   MG92B   2.38    2.26
+  femur  AR      0.72    0.25   MG92B   2.38    2.55
+  femur  AV      0.72    0.25   MG92B   2.38    2.56
+  femur  MI      0.81    0.28   MG92B   2.38    2.25
   genou  AR      0.56    0.25   MG90S   1.54    2.12
   genou  AV      0.55    0.25   MG90S   1.54    2.14
-  genou  MI      0.62    0.27   MG90S   1.54    1.90
+  genou  MI      0.63    0.28   MG90S   1.54    1.89
   hanche AR      0.36    0.28   MG90S   1.54    3.30
   hanche AV      0.36    0.28   MG90S   1.54    3.30
-  hanche MI      0.39    0.28   MG90S   1.54    3.03
-  minimum 1.90 -> TENU
+  hanche MI      0.39    0.28   MG90S   1.54    3.02
+  minimum 1.89 -> TENU
 
  Se lever / se coucher, corps penche (firmware v3) : marge minimale 1.63
- Se lever / se coucher, corps droit  (firmware v4 et suivants) : marge minimale 1.88
+ Se lever / se coucher, corps droit  (firmware v4 et suivants) : marge minimale 1.87
 
 === CAS LE PLUS SEVERE (critere) : plafond de masse, sans deduire le poids de la patte : 830 g
 
@@ -119,11 +118,11 @@ Encombrement debout :
   largeur 214 mm ; pieds avant/arriere x = +-90
 
 Courants estimes (rail 6 V) :
-  debout 1.13 A ; marche moyenne 2.19 A ; crete de marche ~5.7 A ; 18 servos bloques 16.2 A (fusible 5 A)
-  autonomie sur 80 % de 1100 mAh : marche 24 min, debout 47 min
+  debout 1.14 A ; marche moyenne 2.19 A ; crete de marche ~5.7 A ; 18 servos bloques 16.2 A (fusible 5 A)
+  autonomie sur 80 % de 1100 mAh : marche 24 min, debout 46 min
   chute a 1.1 A : pack 23 mV, fils AWG20 22 mV, fusible+contacts ~51 mV, shunt 11 mV, 2808 ~45 mV -> rail 6.45 V ; 2808 0.05 W
   chute a 2.2 A : pack 44 mV, fils AWG20 43 mV, fusible+contacts ~98 mV, shunt 22 mV, 2808 ~87 mV -> rail 6.31 V ; 2808 0.19 W
-  chute a 5.7 A : pack 114 mV, fils AWG20 112 mV, fusible+contacts ~256 mV, shunt 57 mV, 2808 ~227 mV -> rail 5.83 V ; 2808 1.29 W
+  chute a 5.7 A : pack 114 mV, fils AWG20 113 mV, fusible+contacts ~256 mV, shunt 57 mV, 2808 ~227 mV -> rail 5.83 V ; 2808 1.29 W
   avec les 2 diodes 1N5822 de la v5, le rail perdait en plus 0.41 V en marche, 0.58 V en pointe
   rail a vide, batterie pleine et reposee : 6,6 a 6,8 V. Le MG92B est donne pour 6,6 V, le MG90S pour 6,0 ou 6,6 V selon la fiche : usure plus rapide possible.
   VIN de l'ESP32 au creux : 5.83 - 1N5819 0,45 - RUEF090 0.08 = 5.31 V ; le regulateur demande environ 4,5 V

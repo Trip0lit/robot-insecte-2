@@ -26,7 +26,7 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 
 ## L'ordre
 
-1. **Vérifier que vous avez du TPU 95A**, 10 g, en plus du PETG et du PLA. Sans lui, pas de patins, et le robot ne peut pas marcher comme calculé. Voir `achats/liste-achats.md`.
+1. **Vérifier vos filaments** : 450 g de PETG et 70 g de PLA environ. **Pas besoin de TPU** depuis la version 6.2 : les patins sont des lames en PETG. Voir `achats/liste-achats.md`.
 2. **Acheter l'étape 1** de `achats/liste-achats.md` (environ 374 €). Vérifier chaque prix, chaque stock et chaque longueur dans le panier avant de payer.
 3. **Imprimer le plateau 0** : `impression/0-a-imprimer-en-premier.3mf`. Contrôler avec lui les pièces reçues.
 4. **Câbler sur la table et essayer un servo de chaque modèle.** Un lot trop faible se renvoie. Attendre ce résultat avant d'imprimer le robot.

@@ -63,8 +63,8 @@ Critère 1,5, cas le plus sévère, corps dans la position qui convient à chaqu
 | Balance nécessaire | non | oui |
 | Total probable | **381 €** | **348 €** (333 € sans rechange ni balance) |
 
-- Masse estimée de la version 6 : **804 g**, soit 1,90 en marche et 1,73 au lever avec 6 MG92B, pieds parfaitement à niveau.
-- **Pieds de hauteurs inégales** (un pied imprimé l'est toujours un peu) : avec les patins ajourés et la mise à niveau faite, 95 % des cas calculés tiennent plus de 1,59 ; sans elle, 5 % tombent sous 1,25 et le pire à 1,08. D'où ce réglage, et le sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
+- Masse estimée de la version 6.2 : **805 g**, soit 1,89 en marche et 1,73 au lever avec 6 MG92B, pieds parfaitement à niveau.
+- **Pieds de hauteurs inégales** (un pied imprimé l'est toujours un peu) : avec les patins à lame et la mise à niveau faite, 95 % des cas calculés tiennent plus de 1,62 ; sans elle, 5 % tombent sous 1,29 et le pire à 1,13. D'où ce réglage, et le sol plat et lisse : jamais de tapis, de joint ni de seuil de porte.
 - **Je recommande 6.** Avec 2, le critère ne tient qu'à 2,5 % près sur une masse estimée et un couple jamais mesuré.
 - **Alléger** : baisser le remplissage des pattes et de la coque rendrait peut-être 15 à 20 g (estimé), donc 1,59 / 1,58. Il faudrait environ 720 g pour être à l'aise. Je n'ai pas trouvé 50 g à enlever sans toucher à la batterie ou à la solidité.
 - Passer à 2 demande aussi de remettre l'inclinaison du corps au lever dans `config.h` et de reprendre les 4 fémurs de coin dans la CAO.
@@ -177,7 +177,7 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 5. Mauvais : ne pas monter ce lot, le renvoyer.
 6. Sac ôté, tant que le levier est là : régler l'**horloge** de la carte, **puis** l'**échelle** de chaque modèle (`../firmware/README.md`, §4).
 
-Compter ensuite la masse du robot : grammages du logiciel de tranche + masses des fiches. Prévue : 804 g. Au-dessus de 830 g, le dire avant la première marche.
+Compter ensuite la masse du robot : grammages du logiciel de tranche + masses des fiches. Prévue : 805 g. Au-dessus de 830 g, le dire avant la première marche.
 
 ### Contrôles sur le premier servo reçu, avant les plateaux 2 et 3
 

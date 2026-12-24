@@ -1,14 +1,12 @@
 partdown 2
 part "Antenne gauche" {
-  // Souple, en TPU ; z=0 au milieu de l'épaisseur, origine à la surface de la tête, X vers l'extérieur
-  material "TPU 95A"
+  // En PETG, collée ; z=0 au milieu de l'épaisseur, origine à la surface de la tête, X vers l'extérieur
+  material "PETG"
   color "#5d4852"
   made by print(walls: 2, infill: 100)
   sketch plan on xy(-1.2) {
-    stem = stroke([[-3, 0], [4, 0], [9.5, -3.4], [12.6, -9.5], [14.4, -16]], width: 2.4)
-    // Tête de flèche : se comprime dans le trou Ø3,45, puis bute derrière la paroi
-    barb = polygon([[-1.75, -1.85], [-1.75, 1.85], [-2.2, 1.85], [-3.5, 0.9], [-3.5, -0.9], [-2.2, -1.85]])
-    outline = stem + barb + ellipse(6, 10, center: [15.4, -20.5])
+    stem = stroke([[-3.2, 0], [4, 0], [9.5, -3.4], [12.6, -9.5], [14.4, -16]], width: 2.2)
+    outline = stem + ellipse(6, 10, center: [15.4, -20.5])
   }
   body = extrude(plan, 2.4)
   frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

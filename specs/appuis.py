@@ -53,13 +53,14 @@ def tirage(etat, k, err, volts, n=700, graine=1, rad=RAD):
     M = np.array(M); return np.percentile(M, 50), np.percentile(M, 5), M.min(), 100*F3/n, np.percentile(Fm, 95)
 
 K_PATTE = 7.                        # servos, engrenages et flasques d'une patte, ramenes au pied (hypothese de l'audit : 5 a 10 N/mm)
-K_PATIN = {'souple':1.4, 'moyen':3.7, 'ferme':6.4}   # anneau ovale en TPU, poutres 2D : module 10, 26 ou 45 MPa selon le filament
+# lame en C en PETG, epaisseur 1,3, portee 10, largeur 9 : 2,1 lu dans le test de resistance du modele 3D ; 3,0 et 4,4 par poutres 2D, module 1700 puis 2200 MPa et frottement au sol
+K_PATIN = {'souple':2.1, 'moyen':3.0, 'ferme':4.4}
 def serie(a, b): return a*b/(a+b)
 CAS = [('avant : patin plein, hauteurs non reglees', 7., 1.1), ('avant : patin plein, hauteurs reglees', 7., .4),
-       ('patin ajoure, hauteurs non reglees', serie(K_PATTE, K_PATIN['moyen']), 1.1),
-       ('patin ajoure, reglage moyen', serie(K_PATTE, K_PATIN['moyen']), .7),
-       ('RETENU : patin ajoure, hauteurs reglees', serie(K_PATTE, K_PATIN['moyen']), .4),
-       ('  idem, TPU tres souple', serie(K_PATTE, K_PATIN['souple']), .4), ('  idem, TPU ferme', serie(K_PATTE, K_PATIN['ferme']), .4)]
+       ('patin a lame, hauteurs non reglees', serie(K_PATTE, K_PATIN['moyen']), 1.1),
+       ('patin a lame, reglage moyen', serie(K_PATTE, K_PATIN['moyen']), .7),
+       ('RETENU : patin a lame, hauteurs reglees', serie(K_PATTE, K_PATIN['moyen']), .4),
+       ('  idem, lame souple', serie(K_PATTE, K_PATIN['souple']), .4), ('  idem, lame ferme', serie(K_PATTE, K_PATIN['ferme']), .4)]
 ETATS = {'lever':'se lever, 6 pattes', 'ramene':'ramener les pattes', 'marche':'marcher, 5 pattes', 'debout':'debout, 6 pattes'}
 def main():
     from concurrent.futures import ProcessPoolExecutor

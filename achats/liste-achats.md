@@ -8,7 +8,8 @@
 - **Filament à avoir avant de commencer**, non compté dans le total (quantités estimées, supports compris) :
   - **PETG, environ 450 g** : châssis, pattes, outils ;
   - **PLA, environ 70 g** : la coque ;
-  - **TPU 95A, 10 g** : les 6 patins et les 2 antennes. **Indispensable** : tous les calculs d'appui reposent sur ces patins souples. Pas de TPU chez vous ? 7 g suffisent : une chute d'un ami, d'un club ou d'un fablab, ou un [échantillon Prusament de 25 g](https://www.prusa3d.com/fr/produit/prusament-tpu-95a-jet-black-25g-sample/), environ 4 € plus le port (prix lu dans une recherche). Une bobine entière coûte environ 18 à 20 €, prix lus aussi dans une recherche. **Ces achats dépasseraient les 382 €** : à décider avant de commander. Le TPU se charge depuis une bobine extérieure, pas dans l'AMS.
+  - **Pas de TPU** : depuis la version 6.2, les 6 patins et les 2 antennes sont en PETG, compris dans les 450 g ;
+  - à trouver chez vous, gratuit : un vieux **gant de ménage** ou un **ballon de baudruche**, pour coller une semelle antidérapante de 6 × 8 mm sous chaque patin.
 - Budget : 382 €. Il ne reste que 1,40 € de marge : le moindre prix qui a bougé fait dépasser. Voir la règle ci-dessous.
 - **Version 6** : si vous avez commandé avec la liste d'avant, il manque le lot de porte-fusibles « mini », le RUEF090, les résistances de 330 Ω et le foret de 1,5 mm. Les 1N5822, le RXEF050, le porte-fusible ATO et ses fusibles de 7,5 A ne servent plus.
 - **Fer YIHUA, étain Stannol ou multimètre UT33C+ déjà commandés ? Gardez-les**, ils sont meilleurs, et rayez les lignes marquées ◆.
@@ -79,7 +80,7 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] **1 ×** [MPU6050 GY-521](https://www.amazon.fr/dp/B07NP2WF7J), 6,99 € R
 - [ ] **1 ×** [lot de 5 porte-fusibles « mini » en ligne, 16 AWG](https://www.amazon.fr/dp/B078X89XNL), avec fusibles et pince, 8,99 € R. **Vérifier qu'un fusible 5 A (brun clair) est dans le lot.** Porte-fusible fermé : 44 × 26 × 13 mm au plus.
 - [ ] **1 ×** [interrupteur à bascule KCD1](https://www.amazon.fr/dp/B0FJN9BBGZ), 6,50 € E. **Rouge, 2 cosses, découpe 19,5 × 13, sans voyant.**
-- [ ] **1 ×** [coffret de 1200 vis autotaraudeuses M2, tête ronde](https://www.amazon.fr/dp/B09PG7PBYV), 10,49 € R. Besoin : **48 vis M2×5** (pas M2×6) et **40 vis M2×8**. Des **M2×10** dans le coffret sont un plus : il en faut 36 si vos servos demandent des cales de 2,4 ou 2,9 mm. **Nombre par longueur non lu sur la fiche : avant de payer, vérifier sur la photo au moins 50 M2×5 et 50 M2×8.** Sinon : n'importe quel coffret de vis M2 autotaraudeuses à **tête ronde ou cylindrique** (pas fraisée) qui en annonce autant. Les essais sur table en prennent déjà 6 M2×8 et 4 M2×5, qui resservent dans le robot.
+- [ ] **1 ×** [coffret de 1200 vis autotaraudeuses M2, tête ronde](https://www.amazon.fr/dp/B09PG7PBYV), 10,49 € R. Besoin : **48 vis M2×5** (pas M2×6) et **46 vis M2×8**. Des **M2×10** dans le coffret sont un plus : il en faut 36 si vos servos demandent des cales de 2,4 ou 2,9 mm. **Nombre par longueur non lu sur la fiche : avant de payer, vérifier sur la photo au moins 50 M2×5 et 50 M2×8.** Sinon : n'importe quel coffret de vis M2 autotaraudeuses à **tête ronde ou cylindrique** (pas fraisée) qui en annonce autant. Les essais sur table en prennent déjà 6 M2×8 et 4 M2×5, qui resservent dans le robot.
 - [ ] **1 ×** [coffret de vis M3 à six pans creux](https://www.amazon.fr/dp/B0CJ5JMC1D), 9,98 € R. À tête bombée. Besoin : **36 vis M3×8 et 14 vis M3×12**. La fiche annonce 50 de chaque.
 - [ ] Ports, 3,00 € E. Préférer « expédié par Amazon ».
 

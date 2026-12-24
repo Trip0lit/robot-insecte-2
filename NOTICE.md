@@ -16,7 +16,7 @@ Copie lisible de l'onglet Build it. **Suivre les étapes dans l'ordre.** À gard
 - Clé hexagonale 2 mm, grande branche de 45 mm au moins, livrée avec l'imprimante Bambu Lab
 - Outils imprimés des plateaux 0 et 1
 - Ordinateur et téléphone
-- À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 34 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive
+- À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 34 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive, gant de ménage ou ballon de baudruche
 - Foret HSS de 1,5 mm, dans son manche imprimé (0,60 €)
 
 Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
@@ -381,9 +381,10 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 46. Imprimer le plateau 6
 
-- Fichier impression/6-robot-tpu.3mf, TPU 95A, lentement, sans supports. Bobine posée à l'extérieur : ce filament souple ne passe pas dans l'AMS.
-- 6 Patins et 2 Antennes. Gardez 100 % de remplissage : la souplesse du Patin vient de sa forme, un anneau ovale.
-- Bon : l'anneau s'écrase de 1 mm environ entre deux doigts et reprend sa forme. Sans TPU, le robot glisse et porte sur trois pattes.
+- Fichier impression/6-robot-petg-patins-antennes.3mf, PETG, sans supports. Pas de PLA pour les Patins : il casserait.
+- 6 Patins, 2 de rechange, et 2 Antennes. Ne les tournez pas sur le plateau : couché, le Patin a ses fils dans le sens de sa lame.
+- Bon : entre deux doigts, la semelle du Patin remonte de 1 mm environ, bute, puis revient. Une lame blanchie ou fendue : prenez un rechange.
+- Semelles : 6 morceaux de 6 × 8 mm coupés dans un gant de ménage ou un ballon de baudruche. Lunettes. Une petite goutte de colle cyanoacrylate, seulement sur le bossage rond sous le Patin, puis le morceau à plat. Pas de colle sur la lame : elle durcirait. Sans semelle, le PETG peut glisser.
 
 ## Montage
 
@@ -421,8 +422,10 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - 1 écrou frein M3 dans le Moyeu, Moyeu par l'intérieur, puis la fiche dans son trou, 2 Cales, servo MG90S.
 - 2 vis M2×8 : tournevis PH0 ou PH1.
-- Patin : une goutte de colle dans le trou, enfoncez à la main jusqu'au clic du bourrelet. Pas de colle sur l'anneau.
-- Bon : après 10 min, le Patin ne vient pas en tirant fort.
+- Patin : une goutte de colle dans le trou, enfoncez-le à fond, le dos rond de la lame vers l'arrière du robot. Ses deux joues encadrent le bout carré du Tibia. Pas de colle sur la lame.
+- Aussitôt, 1 vis M2×8 dans son petit trou, tête vers l'extérieur, jusqu'à toucher : elle passe devant le bourrelet et le retient. Ne forcez pas.
+- Bon : après 10 min, le Patin ne vient pas en tirant fort et ne tourne pas.
+- Dessin : [le Patin monté](images/patin.png).
 
 ### 52. Visser les palonniers sur le Flasque
 
@@ -451,8 +454,8 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 55. Assembler les cinq autres pattes
 
-- Mêmes gestes. Droites : pièces en miroir, gabarit D.
-- Par patte : 6 vis M2×8, 4 M2×5, 2 M3×8, 1 M3×12, 3 écrous frein, 2 vis d'axe.
+- Mêmes gestes. Droites : pièces en miroir, gabarit D. Les 6 Patins sont identiques, dos rond toujours vers l'arrière.
+- Par patte : 7 vis M2×8, 4 M2×5, 2 M3×8, 1 M3×12, 3 écrous frein, 2 vis d'axe.
 - Il reste 6 Capuchons et 6 vis M3×8 pour les hanches.
 - Bon : chaque articulation bouge lentement à la main, sans frottement, câble libre.
 
@@ -629,13 +632,13 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Visière devant. Bouton vert à canon fileté : corps derrière la Tête, canon vers l'avant, écrou devant, serré à la main.
 - Bouton à collerette, écrou derrière : bon aussi. Dessoudez ses 2 fils, passez-les par la Visière et la Tête, ressoudez à 5 cm du plastique, serrez l'écrou.
 - Mandibules : tenon dans son logement, 2 vis M3×8 par-dessus, clé hexagonale 2 mm.
-- Orbites enclenchées dans les flancs. LED facultatives, non comptées dans les achats. Antennes : poussez la pointe dans son trou.
+- Orbites enclenchées dans les flancs. LED facultatives, non comptées dans les achats. Antennes : la tige dans son trou, elle sera collée.
 - Bon : rien ne tourne ni ne bouge.
 
 ### 78. Coller, puis tirer sur chaque petite pièce
 
 - Colle cyanoacrylate, une goutte : chaque Antenne, chaque Orbite. Lunettes, pas de colle sur les doigts.
-- Après 10 min, tirez fort à la main sur les 2 Antennes, les 2 Orbites, les 6 Patins et les 18 Capuchons.
+- Après 10 min, tirez doucement sur les 2 Antennes, puis fort sur les 2 Orbites, les 6 Patins et les 18 Capuchons.
 - Une pièce vient : recollez. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.
 - Bon : aucune ne bouge. Un enfant ou un animal pourrait les avaler.
 
@@ -748,4 +751,4 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Après usage : bascule sur arrêt, batterie sortie par la Porte, sangles desserrées par-dessous, prises coiffées, loin du métal et des enfants. Posez le robot à deux mains, jamais de haut, rien dessus.
 - Laissez refroidir, puis chargez : hors du robot, curseur relu sur LiFe, 1 A, sans vous absenter. Lampe verte, avant de débrancher : 7,1 à 7,3 V, comme la première fois.
 - Après une chute : sortez et regardez la batterie. Gonflée, percée ou chaude : ne la chargez plus, point de collecte.
-- Chaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins, les câbles aux articulations.
+- Chaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins (lame blanchie ou fendue : remplacez-le), leurs semelles, les câbles aux articulations.

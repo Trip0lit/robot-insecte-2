@@ -6,7 +6,7 @@
 
 ## Verdict
 
-La version 6 **n'était pas constructible telle qu'écrite** : 2 points bloquants, 5 majeurs, 14 mineurs. Tous sont confirmés. Tous sont corrigés, sauf un, qui dépend d'un achat : le TPU.
+La version 6 **n'était pas constructible telle qu'écrite** : 2 points bloquants, 5 majeurs, 14 mineurs. Tous sont confirmés. Tous sont corrigés, sauf un, qui dépendait d'un achat : le TPU. **La version 6.2, le même jour, s'en passe.**
 Un seul plateau d'impression change, le plateau 0. Aucune pièce du robot n'est modifiée. Le total reste à 380,60 €, TPU non compris.
 
 ## Bloquants
@@ -23,7 +23,7 @@ Un seul plateau d'impression change, le plateau 0. Aucune pièce du robot n'est 
 | **Téléphone en veille** : 10 s plus tard, le robot se couche sans rien dire, peut-être pendant que l'on glisse du papier sous ses pieds | Confirmé en simulation | Le délai reste : c'est une protection. Le motif s'affiche, la page et la notice préviennent |
 | **W3 enclenchée avant d'être câblée**, dans un couloir de 15 mm | Confirmé | Ses deux fils se posent avant, à la même étape que W2 |
 | **Sangles de batterie** impossibles à serrer robot fermé, et la sangle avant passait sous les patins ronds | Confirmé sur le modèle | Bouts vers le bas, sous le ventre ; sangle avant coupée à 7 mm, derrière les patins ; attache-câbles double face |
-| **Le TPU manquait dans la liste d'achats** | Confirmé | Quantités de filament écrites. **Reste ouvert** : si vous n'avez pas de TPU 95A, l'acheter dépasse les 382 € |
+| **Le TPU manquait dans la liste d'achats** | Confirmé | Quantités de filament écrites. **Réglé en version 6.2** : patins et antennes redessinés en PETG, plus de TPU |
 | **Palonniers vissés dans le Levier sans les percer** : le nylon se fend | Confirmé | Perçage à 1,5 mm avant, pour les deux modèles |
 
 ## Mineurs
@@ -62,7 +62,7 @@ L'ancien tableau de lever, sans facteur dynamique, est aussi retiré de `specs/c
 
 ## Ce qui reste ouvert
 
-- **Le TPU 95A.** 7 g suffisent, mais il en faut.
+- **La souplesse des nouveaux patins en PETG** (version 6.2) : calculée, pas mesurée. Le plateau 6 en contient 2 de rechange.
 - **Un pied qui accroche** fait caler son servo : marge calculée 0,93, il faudrait 1,5. D'où le sol plat, lisse et dur.
 - **Pièces achetées jamais tenues en main** : porte-fusible, bascule, palonniers, seuil OFF du 2808. Le gabarit du plateau 0 et les essais sur table sont là pour ça.
 - **Avant toute mise sous tension**, faire vérifier le dessin, le câblage et la batterie par une personne qualifiée.

@@ -25,7 +25,7 @@ LOURD = 2 if DEUX else 6
 # --- masses (g) : relevees sur le modele CAO (filament reel, remplissage compris), plus ce qui n'est pas dessine
 MASSE = {f'{18-LOURD} MG90S':(18-LOURD)*13.4,f'{LOURD} MG92B':LOURD*13.8,'batterie LiFe 2S 1100':88,
  'cartes, bornes, porte-fusible, bascule, bouton, condensateurs':71,'vis, ecrous, palonniers, colliers':54,
- 'imprime : PETG':216,'imprime : PLA (coque)':48,'imprime : TPU (patins, antennes)':7,
+ 'imprime : PETG':224,'imprime : PLA (coque)':48,
  'non dessine : fils, faisceau, rallonges, vis de cartes, colle (estime)':76}
 W = sum(MASSE.values())/1000
 W_SEVERE = .830                     # plafond ; masse du modele 3D v6, filament reel compris, + 76 g estimes

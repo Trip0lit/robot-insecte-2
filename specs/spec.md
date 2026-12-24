@@ -19,14 +19,14 @@ Critère : marge **≥ 1,5** dans le cas le plus sévère : **plafond de 830 g**
 
 **Ce tableau suppose six pieds parfaitement à niveau.** Hauteurs inégales : tableau suivant.
 
-| Articulation (servo, couple retenu) | Marche à 830 g, sévère | Marche à 804 g, nominal |
+| Articulation (servo, couple retenu) | Marche à 830 g, sévère | Marche à 805 g, nominal |
 |---|---|---|
-| Fémur avant/arrière (MG92B, 2,38 kg·cm) | 0,82 kg·cm → 2,22 | 2,56 |
-| Fémur milieu (MG92B) | 0,92 → 1,98 | 2,26 |
+| Fémur avant/arrière (MG92B, 2,38 kg·cm) | 0,82 kg·cm → 2,22 | 2,55 |
+| Fémur milieu (MG92B) | 0,92 → 1,98 | 2,25 |
 | Genou avant/arrière (MG90S, 1,54) | 0,58 → 2,05 | 2,12 |
-| **Genou milieu** (MG90S) | 0,65 → **1,84** | 1,90 |
-| Hanche (MG90S) | 0,40 → 2,93 | 3,03 |
-| Se lever, se coucher (**corps droit**) | **1,67** | 1,88 |
+| **Genou milieu** (MG90S) | 0,65 → **1,84** | 1,89 |
+| Hanche (MG90S) | 0,40 → 2,93 | 3,02 |
+| Se lever, se coucher (**corps droit**) | **1,67** | 1,87 |
 | Allure rapide (tripode) | **1,28 : non tenu** | 1,32 : non tenu |
 | Pied qui accroche, frottement 0,5 | **0,93 : non tenu** (1,21 sans le facteur 1,3) | — |
 
@@ -35,10 +35,10 @@ Critère : marge **≥ 1,5** dans le cas le plus sévère : **plafond de 830 g**
 | État | Se lever | Ramener les pattes | Marcher |
 |---|---|---|---|
 | Version 5 : patin plein, pieds non réglés (±1,1 mm) | 1,37 / 1,14 / 1,05 | 1,57 / 1,13 / 1,07 | 1,71 / 1,37 / 1,11 |
-| Version 6, **réglage des pieds oublié** | 1,83 / 1,34 / 1,09 | 1,89 / 1,25 / 1,08 | 2,15 / 1,61 / 1,24 |
-| **Version 6 : patin ajouré, pieds réglés (±0,4 mm)** | 2,51 / 2,09 / 1,77 | 2,06 / **1,59** / 1,36 | 2,51 / 2,03 / 1,65 |
+| Version 6.2, **réglage des pieds oublié** | 1,91 / 1,42 / 1,14 | 1,93 / 1,29 / 1,13 | 2,22 / 1,66 / 1,31 |
+| **Version 6.2 : patin à lame, pieds réglés (±0,4 mm)** | 2,60 / 2,20 / 1,88 | 2,05 / **1,62** / 1,41 | 2,54 / 2,07 / 1,68 |
 
-Le critère retenu est 95 % des tirages au-dessus de 1,5 : tenu une fois les pieds réglés. L'appui sur 3 pattes seulement passe de 39 % des tirages de marche à 0 %. La raideur du patin (2,4 N/mm) est calculée, pas mesurée ; en TPU plus ferme (3,3 N/mm), la valeur la plus basse à 5 % descend à 1,49.
+Le critère retenu est 95 % des tirages au-dessus de 1,5 : tenu une fois les pieds réglés. L'appui sur 3 pattes seulement passe de 39 % des tirages de marche à 0 %. La raideur du patin (3,0 N/mm ; 2,1 pour la patte entière) est calculée, pas mesurée ; si la lame est plus ferme (4,4 N/mm), la valeur la plus basse à 5 % descend à 1,55.
 
 - **Tolérance de masse** : le critère 1,5 est encore tenu à 920 g (1,66 en marche, 1,51 au lever). Le plafond reste à 830 g.
 - **Une seule allure livrée** : une patte à la fois, **12 mm/s**, foulée avant 25 mm. L'allure rapide est verrouillée dans le firmware ; il faudrait mesurer 1,85 kg·cm sur un MG90S et 2,5 sur un MG92B.
@@ -85,7 +85,7 @@ Origine : dessous du boîtier = 0, axe du servo vers le haut.
 - **Coxa** = une pièce qui tient A et B.
 - **Fémur** = **2 pièces** : flasque palonnier + flasque roulement, assemblées par une entretoise située entre 14 et 19 de l'axe fémur (épaisseur ≤ 5), 2 vis M2,5 ou M3 et écrous. Une pièce fermée ne pourrait pas être montée sur les servos.
 - **Servo D (genou)** dans le tibia : axe au genou, boîtier le long du tibia vers le pied (jusqu'à 21,7). Cage ≤ ±8,2 dans le plan de la patte, puis tibia ≤ ±5.
-- Pied : patin TPU 95A ajouré, même rayon de 5 au sol, qui s'écrase d'environ 1 mm. **Pas de pied rigide** : les calculs d'appui reposent sur cette souplesse.
+- Pied : patin en PETG à lame en C (épaisseur 1,3, portée 10, largeur 9), même rayon de 5 au sol. La lame plie d'environ 1 mm, puis s'appuie sur une butée après 1,5 mm. **Pas de pied rigide** : les calculs d'appui reposent sur cette souplesse. Résistance calculée : facteur 5,2 sous 3 N, le pied le plus chargé en marche. Dos rond vers l'arrière sur les six pattes : la semelle glisse d'environ 0,4 mm par millimètre écrasé, et les six dans le même sens, donc sans forcer sur les hanches.
 - Fixation des servos : 2 vis M2×8 autoformeuses dans **Ø1,6 à 1,7** (1,65 dans le modèle).
 
 ### Implantation et angles
@@ -142,7 +142,7 @@ Lacet : 0° = latéral, positif vers l'avant. Fémur : 0° = horizontal, positif
 ## 7. Matières et masse
 
 - Châssis, coxas, fémurs, tibias : PETG. Coque : PLA. **Parois et remplissage : ceux des fichiers 3mf** (2 à 4 parois, 15 % pour la plupart). Pièces ≤ 175 dans chaque direction.
-- **Masse estimée : 804 g** (modèle 3D v6 et filament réel, dont 76 g estimés de fils et de petites pièces). **Plafond : 830 g.** Sans balance : additionner les grammages du logiciel de tranche et les masses des fiches ; la tolérance de 920 g couvre l'erreur.
+- **Masse estimée : 805 g** (modèle 3D v6.2 et filament réel, dont 76 g estimés de fils et de petites pièces). **Plafond : 830 g.** Sans balance : additionner les grammages du logiciel de tranche et les masses des fiches ; la tolérance de 920 g couvre l'erreur.
 - Centre de gravité à moins de 10 mm du centre du châssis en X (mandibules légères, creuses).
 
 Les hauteurs « sol » sont celles du centre du pied (sphère R5) : le vrai sol est 5 mm plus bas (Z = −45 debout).
