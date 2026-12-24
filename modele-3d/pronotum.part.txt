@@ -5,9 +5,9 @@ part "Pronotum" {
   made by print(walls: 3, infill: 15)
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
-  param ridge: length = 43 "Hauteur de l'arête"
+  param ridge: length = 47 "Hauteur de l'arête"
   param wall: length = 1.2 "Paroi"
-  use wings = part("volume_elytres.part", k: k, base: base)
+  use wings = part("volume_elytres.part", k: k, base: base, ridge: ridge - 4)
   sketch plan on xy(base) {
     side = path([0, -76.9 * k], spline([[-16.2 * k, -70.2 * k], [-26.2 * k, -64.4 * k], [-34.5 * k, -56 * k], [-41.2 * k, -44.4 * k], [-43.3 * k, -33.5 * k], [-39.5 * k, -21 * k], [-27.8 * k, -11 * k], [-16.2 * k, -4.6 * k], [0, -1.4 * k]]), line([0, -76.9 * k]))
     outline = side + mirror(side, across: y)

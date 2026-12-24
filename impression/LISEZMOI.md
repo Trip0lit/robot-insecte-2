@@ -1,4 +1,4 @@
-# Plateaux d'impression, version 6.2
+# Plateaux d'impression, version 6.3
 
 Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm du bord. Rien n'a encore été imprimé.
 
@@ -12,12 +12,14 @@ Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm
 | 2 | `2-robot-petg-chassis-hanches.3mf` | PETG | 2 plaques, 6 coxas, support et étage puissance | coxas |
 | 3 | `3-robot-petg-pattes.3mf` | PETG | 6 tibias, 6 flasques palonnier, 6 flasques roulement | tibias |
 | 4 | `4-robot-petg-petites-pieces.3mf` | PETG | 20 moyeux, 20 capuchons, 9 colonnes (18, 18 et 8 servent), 4 cales de batterie, visière, 2 orbites, scutellum, berceau du porte-fusible | scutellum |
-| 5 | `5-robot-pla-coque.3mf` | PLA, 48 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
-| 6 | `6-robot-petg-patins-antennes.3mf` | PETG, 11 g | 6 patins et 2 de rechange, 2 antennes | non |
+| 5 | `5-robot-pla-coque.3mf` | PLA, 52 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
+| 6 | `6-robot-petg-patins-antennes.3mf` | PETG, 17 g | 6 patins et 2 de rechange, 2 antennes et 2 de rechange | non |
 
-**Filament à avoir**, supports et outils compris (estimé) : PETG 450 g, PLA 70 g. Pas de TPU depuis la version 6.2.
+**Déjà imprimé avec la version 6.2 ?** Les plateaux 0 et 1, le plateau 4 et les cales n'ont pas changé. Les plateaux 2, 3, 5 et 6 sont à refaire, sauf ces pièces, identiques, que vous pouvez garder et retirer du plateau : coxas, support puissance, flasques palonnier, mandibules, porte.
 
-Les plateaux 2, 3 et 4 font 216 g de PETG à eux trois, cales comprises, hors supports. Durées : à lire dans le logiciel de tranche.
+**Filament à avoir**, supports et outils compris (estimé) : PETG 450 g, PLA 75 g. Pas de TPU.
+
+Les plateaux 2, 3 et 4 font 225 g de PETG à eux trois, cales comprises, hors supports. Durées : à lire dans le logiciel de tranche.
 
 **Pourquoi un plateau 4 ?** Les petites pièces hautes (moyeux, capuchons, colonnes) étaient mêlées aux pattes : une seule qui se décolle gâchait tout le plateau. Elles sont maintenant à part, avec une bordure de 4 mm autour des colonnes et des pièces qui tiennent sur peu de surface. **Une pièce ratée ne coûte plus que ce petit plateau.** Il y a des moyeux, des capuchons et une colonne d'avance.
 
@@ -48,16 +50,19 @@ Chaque pièce porte ses propres réglages. Les essais de résistance ont été c
 
 | Pièces | Parois | Remplissage |
 |---|---|---|
-| Plaques, flasques | 2 | 15 % |
-| Coxas, tibias, support et étage puissance, berceau, cales de batterie, élytres, pronotum | 3 | 15 % |
+| Flasques palonnier | 2 | 15 % |
+| **Flasques roulement** | **3** | **30 %** |
+| **Plaques**, coxas, tibias, support et étage puissance, berceau, cales de batterie, élytres, pronotum | 3 | 15 % |
 | Colonnes, moyeux, capuchons | 4 | 100 % |
-| Patins | 4 | 100 % : la souplesse vient de leur lame, pas du remplissage |
+| Patins | 4 | 100 % : la souplesse vient de leur anneau, pas du remplissage |
 | Scutellum, orbites, antennes | 2 à 3 | 100 % |
 | Visière ; porte ; tête et pygidium ; mandibules | 3 ; 3 ; 3 ; 2 | 40 % ; 30 % ; 20 % ; 10 % |
 
-**Les patins sont des ressorts.** Leur lame en C, épaisse de 1,3 mm, plie d'environ 1 mm sous le robot, ce qui aide les six pieds à porter ensemble. Les laisser **couchés** comme dans le fichier : debout, la lame casserait entre deux couches. **Jamais en PLA** : trop cassant pour plier à chaque pas. Ne pas changer le nombre de parois ni l'échelle.
+**Les plots des cartes, sur la plaque haute, sont pleins** : à 3 parois, les parois se touchent autour du trou de la vis M2. Aucun modificateur à ajouter dans Bambu Studio.
 
-Masse prévue du robot : environ 805 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
+**Les patins sont des ressorts.** Leur anneau, épais de 0,84 mm, plie d'environ 0,8 mm sous le robot, ce qui aide les six pieds à porter ensemble. Les laisser **couchés** comme dans le fichier : debout, l'anneau casserait entre deux couches. **Jamais en PLA** : trop cassant pour plier à chaque pas. Ne changer ni le nombre de parois, ni l'échelle, ni la largeur de ligne. À la sortie du plateau, pousser une fois la semelle vers le manchon pour la libérer (notice, étape 46). Le logement du tibia a un toit en pointe, qui ne s'affaisse pas : le côté pointu est en haut sur le plateau.
+
+Masse prévue du robot : environ 825 g, dont 76 g estimés (modèle 3D, rien de pesé). Tout imprimer à 100 % dépasserait le plafond de 830 g.
 
 
 ## Si le logiciel affiche une hauteur de couche inattendue

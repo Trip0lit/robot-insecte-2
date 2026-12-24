@@ -42,8 +42,8 @@ part "Tibia" {
     outline = under + over
   }
   taper = cut(side_plan, depth: 60)
-  // Tenon du patin, avec un bourrelet qui retient le patin en plus de la colle
-  sketch peg_plan on xy { half = polygon([[50, 0], [50, 2.8], [51, 2.8], [51.7, 2.2], [54.1, 2.2], [54.9, 2.6], [55.7, 2.6], [57, 1.5], [57, 0]]) }
+  // Tenon du patin, avec un bourrelet que la vis du patin retient
+  sketch peg_plan on xy { half = polygon([[50, 0], [50, 2.8], [51, 2.8], [51.7, 2.2], [54.1, 2.2], [54.9, 2.8], [55.7, 2.8], [57, 1.6], [57, 0]]) }
   peg = revolve(peg_plan, axis: x)
   // Poche du servo
   sketch pocket_plan on cage.front { outline = rect(pocket_l, pocket_w, center: [mid, 0], corner: 0.4) }

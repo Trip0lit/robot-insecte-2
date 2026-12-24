@@ -30,7 +30,7 @@ part "Tête" {
   }
   openings = cut(face_plan, depth: 9)
   // Yeux (LED 5 mm) et antennes, dans les flancs
-  sketch flank_plan on yz(40) { outline = circle(d: 7, center: [-69, 22]) + circle(d: 3.45, center: [-73.4, 26.6]) }
+  sketch flank_plan on yz(40) { outline = circle(d: 7, center: [-69, 22]) + circle(d: 3.45, center: [-75.2, 26]) }
   flanks = cut(flank_plan, depth: 80)
   // Vis M3×8 des mandibules, par le dessus
   sketch screw_plan on xy(60) { outline = circle(d: 3.3, center: [7.4, -75.6]) + circle(d: 3.3, center: [-7.4, -75.6]) }
@@ -45,8 +45,8 @@ part "Tête" {
   frame eye_r = place(origin: [-14.5, -69, 22], z: [-1, 0, 0], x: [0, 0, 1])
   frame led_l = place(origin: [10.9, -69, 22], z: [1, 0, 0], x: [0, 0, 1])
   frame led_r = place(origin: [-10.9, -69, 22], z: [-1, 0, 0], x: [0, 0, 1])
-  frame antenna_l = place(origin: [14.5, -73.4, 26.6], z: [0, sin(35 deg), cos(35 deg)], x: [1, 0, 0])
-  frame antenna_r = place(origin: [-14.5, -73.4, 26.6], z: [0, sin(35 deg), cos(35 deg)], x: [-1, 0, 0])
+  frame antenna_l = place(origin: [14.5, -75.2, 26], z: [0, sin(35 deg), cos(35 deg)], x: [1, 0, 0])
+  frame antenna_r = place(origin: [-14.5, -75.2, 26], z: [0, sin(35 deg), cos(35 deg)], x: [-1, 0, 0])
   frame horn_screw_l = place(origin: [7.4, -75.6, top], z: [0, 0, -1], x: [1, 0, 0])
   frame horn_screw_r = place(origin: [-7.4, -75.6, top], z: [0, 0, -1], x: [1, 0, 0])
   frame print_bed = place(block.end, at: [0, 0])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dimensionnement de l'hexapode scarabee, VERSION 6 (6 MG92B aux femurs, coupure Pololu 2808, capteur SEN0291, pont W2-W3 sans diode). v3 : archive/calculs_v3.py.
+"""Dimensionnement de l'hexapode scarabee, VERSION 6.3 (6 MG92B aux femurs, coupure Pololu 2808, capteur SEN0291, pont W2-W3 sans diode). v3 : archive/calculs_v3.py.
 Pieds supposes parfaitement a niveau : le cas reel, hauteurs inegales, est dans appuis.py. Unites : mm, g, kg.cm, A, V.
 Repere robot : X avant, Y gauche, Z haut, origine au centre du chassis, Z=0 = axe des femurs."""
 import math, itertools
@@ -24,11 +24,11 @@ FEM = {k:('MG92B' if k[:2]=='MI' or not DEUX else 'MG90S') for k in HIP}
 LOURD = 2 if DEUX else 6
 # --- masses (g) : relevees sur le modele CAO (filament reel, remplissage compris), plus ce qui n'est pas dessine
 MASSE = {f'{18-LOURD} MG90S':(18-LOURD)*13.4,f'{LOURD} MG92B':LOURD*13.8,'batterie LiFe 2S 1100':88,
- 'cartes, bornes, porte-fusible, bascule, bouton, condensateurs':71,'vis, ecrous, palonniers, colliers':54,
- 'imprime : PETG':224,'imprime : PLA (coque)':48,
+ 'cartes, bornes, porte-fusible, bascule, bouton, condensateurs':73,'vis, ecrous, palonniers, colliers':55,
+ 'imprime : PETG':237,'imprime : PLA (coque)':52,
  'non dessine : fils, faisceau, rallonges, vis de cartes, colle (estime)':76}
 W = sum(MASSE.values())/1000
-W_SEVERE = .830                     # plafond ; masse du modele 3D v6, filament reel compris, + 76 g estimes
+W_SEVERE = .830                     # plafond ; masse du modele 3D v6.3, filament reel compris, + 76 g estimes
 M_FEMUR, M_TIBIA = .0085, .0245     # kg portes au-dela de l'axe du femur : flasques ; tibia + servo + pivot + patin
 # --- allures, identiques au firmware : part au sol, dephasages, foulee radiale max (coin, milieu)
 L6 = ['AVG','MIG','ARG','AVD','MID','ARD']
@@ -109,7 +109,7 @@ def main():
     print("Allure rapide : couple a mesurer pour revenir a 1,5 : MG90S %.2f kg.cm, MG92B %.2f kg.cm"%(besoin['MG90S'],besoin['MG92B']))
     W=w0
     print("\nMarge minimale selon la masse (cas le plus severe) :\n   masse   marche   lever (droit)   lever (penche)   rapide")
-    for g in (720,750,803,830,900,920):
+    for g in (720,750,825,830,900,920):
         W=g/1000; f=lambda d:min(v[0] for v in d.values())
         print(f"   {g:4d} g   {f(marche('une patte a la fois (lente)',False)):5.2f}   {f(sequence(False,False)):8.2f}   {f(sequence(True,False)):12.2f}   {f(marche('tripode (rapide)',False)):10.2f}")
     W=w0
@@ -165,6 +165,8 @@ def electrique():
     print("  rail a vide, batterie pleine et reposee : 6,6 a 6,8 V. Le MG92B est donne pour 6,6 V, le MG90S pour 6,0 ou 6,6 V selon la fiche : usure plus rapide possible.")
     i_esp=.35                                                   # pointe Wi-Fi moyennee par les condensateurs de la carte (estime)
     v=6.6-(ri+fil+cont+sh+mos)*creux; print(f"  VIN de l'ESP32 au creux : {v:.2f} - 1N5819 0,45 - RUEF090 {.22*i_esp:.2f} = {v-.45-.22*i_esp:.2f} V ; le regulateur demande environ 4,5 V")
+    for vb in (6.0,5.8): v=vb-(ri+fil+cont+sh+mos)*creux; print(f"    batterie a {vb:.1f} V, meme creux : VIN {v-.45-.22*i_esp:.2f} V"+("" if v-.45-.22*i_esp>=4.5 else "  SOUS 4,5 V : redemarrage possible"))
+    print(f"    condensateur 470 uF sur VIN : 0,5 V de baisse en {470e-6*.5/i_esp*1000:.1f} ms a {i_esp} A, {470e-6*.5/.15*1000:.1f} ms a 0,15 A. Il adoucit les pointes, il ne porte pas l'ESP32 pendant un creux long")
     print(f"  fusible rearmable : 0,9 A tenus a 23 degC, environ 0,65 A a 60 degC (extrait de fiche, a verifier) ; l'ESP32 tire {i_esp} A en pointe, 0,15 A en moyenne")
 def minuterie():
     """Broche OFF du 2808 : 22 k vers VOUT, 470 uF vers la masse. L'ESP32 tient OFF bas ; s'il se tait, le condensateur monte et coupe.
@@ -181,14 +183,14 @@ def minuterie():
     print(f"Rallumage : le condensateur se vide par 22 k, tau = {R1*C:.0f} s ; sous 0,3 V en {R1*C*math.log(3.3/.3):.0f} s -> attendre 30 s")
     print("  L'ESP32 doit mettre GPIO23 a la masse avant ce delai : setup() le fait en premier, vers 0,3 a 0,7 s (estime).")
     print("Tension sur W2 et W3 apres la coupure (1000 uF, seules charges : la 22 k et la resistance soudee sur ses pattes) :")
-    for nom,R in (('sans resistance',None),('avec 330 ohms, 1000 uF',330.),('avec 330 ohms, 1200 uF (+20 %)',330.)):
+    for nom,R in (('sans resistance',None),('avec 2 x 330 ohms, 1000 uF',660.),('avec 2 x 330 ohms, 1200 uF (+20 %)',660.)):
         C1=1200e-6 if '1200' in nom else 1000e-6; w,off,t,s,v=6.6,1.0,0.,None,{}
         while t<60 and s is None or t<6.1:
             i=(w-off)/R1; w-=(i+(w/R if R else 0))*1e-3/C1; off+=i*1e-3/C; t+=1e-3
             for k in (1,6): v.setdefault(k,w) if t>=k else None
             if s is None and w<.3: s=t
         print(f"  {nom:32s} {v[1]:.2f} V apres 1 s, {v[6]:.2f} V apres 6 s ; sous 0,3 V "+(f"en {s:.1f} s" if s else "jamais en 60 s"))
-    print(f"  330 ohms : {6.6/330*1000:.0f} mA en permanence, {6.6**2/330:.2f} W a 6,6 V, {7.3**2/330:.2f} W a 7,3 V, pour 0,25 W admis")
+    print(f"  2 x 330 ohms en serie : {6.6/660*1000:.0f} mA en permanence, {6.6**2/1320:.3f} W par resistance a 6,6 V, {7.3**2/1320:.3f} W a 7,3 V, pour 0,25 W admis (une seule : {6.6**2/330:.2f} W)")
 def colonnes():
     """8 colonnes PETG imprimees debout, vis M3 autotaraudees dans un trou de 2,5. Patte bloquee : 26 N lateraux entre les deux plaques."""
     F,L=26.,34.; print("\nColonnes, flexion entre plaques, 26 N lateraux partages par 8 :")

@@ -3,7 +3,7 @@ part "Flasque roulement" {
   // Repère : axe du fémur à l'origine, X vers le genou, Z en haut ; face interne en y = +face
   material "PETG"
   color "#5d4852"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 3, infill: 30)
   param side: ratio = 1 in -1..1 "1 : patte gauche ; -1 : patte droite"
   param l2: length = 35 "Fémur → genou"
   param t: length = 3.5 "Épaisseur"

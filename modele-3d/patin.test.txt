@@ -1,25 +1,26 @@
 {
- "title": "Patin, lame en charge",
+ "title": "Patin, anneau poussé jusqu’à ses butées",
  "format": "3.154",
  "target": 3,
- "maxDeflection_mm": 2,
+ "maxDeflection_mm": 1.5,
  "body": "g2.foot",
  "inputs": [
-  "battery.grams + (742 g as mass)",
   "g2.foot.t",
-  "g2.foot.reach"
+  "g2.foot.reach",
+  "g2.foot.crush",
+  "g2.foot.play"
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d131mfe42166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,0 2los4,8,0 39vaw,18,0 454db,1,0 4h9r5,12,0 4v9yc,1,0 752c8,1,0 7juqv,1,0 7o315,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,6,1 cer40,2,0 ct4iq,1,0 eqo5k,5,0 i7kml,6,0 i9vpu,1,0 ijevk,1,0 k2ivo,32,0 k68ux,1,0 k6bbb,1,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,0 qixn0,4,0 qyo79,2,0 rakep,6,0 s7qly,18,0 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;blbdd:contact=-5.5,10.65,-5.5,10.65 -4.5,4.5,-4.5,4.5 -5,10,3,10;blbdd:material=PETG;battery.grams + (742 g as mass)=830;g2.foot.t=1.3;g2.foot.reach=10;making=bmnbox;weighed=1sm0igd,qhhciq;#=1t2wnv0",
+  "loads": "source=d3e2fke2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,0 2los4,8,0 39vaw,18,0 454db,1,0 4h9r5,12,0 4v9yc,1,0 752c8,1,0 7juqv,1,0 7o315,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,6,1 cer40,4,0 ct4iq,1,0 eqo5k,5,0 i7kml,6,0 i9vpu,1,0 ijevk,1,0 k2ivo,32,0 k68ux,1,0 k6bbb,2,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,0 qixn0,4,0 qyo79,2,0 rakep,6,0 s7qly,18,0 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;blbdd:contact=-16.42,16.421,-5.69,16.2 -4.5,4.5,-4.5,4.5 -5,13.019,3,13.019;blbdd:material=PETG;g2.foot.t=0.84;g2.foot.reach=16;g2.foot.crush=0.9;g2.foot.play=0.5;#=1lwtp3e",
   "touches": "0=1;0:blbdd=1;1=1;1:blbdd=1;2=0",
   "strength": "formed=",
-  "answer": "source=d131mfe42166136261;axis=z;solid=2003651322;strength=2228295616;up=[0,0.134,0.991];asked=658621941;seconds=48",
-  "edges": "1h7rlta=x 0~0 -2.42~2.37 middle max:2.37 min:-2.42,y 0~0 -3.93~3.93 middle max0:-3.31 min1:3.31,z -5~-5 -5~-4.38 near min:-5 min:-5|edges_cut flat [0,-0.71,-0.71] from [-4,-4.5,-5] to [9.12,-3.31,-3.8] 0t7z-lpm3-81-@vbvj|edges_cut flat [0,0.71,-0.71] from [-4,3.31,-5] to [9.12,4.5,-3.8] 0t7z-lpm3-81-@tb3i"
+  "answer": "source=d3e2fke2166136261;axis=z;solid=3054282477;strength=2228295616;up=[0,0.134,0.991];asked=1095898337;seconds=34",
+  "edges": "pr4gd3=none"
  },
  "partBox": [
-  [-5.5,-4.5,-5],
-  [10.65,4.5,10]
+  [-16.42,-4.5,-5],
+  [16.42,4.5,13.02]
  ],
  "partUp": [0,0.134,0.991],
  "down": [0,0,-1],
@@ -28,24 +29,24 @@
   {
    "name": "Tenon du tibia",
    "faces": [
-    "socket hole [0,0,-1] from [-2.8,-2.8,2.8] to [2.8,2.8,8.5] 0t7z-m3x4-304-j0bz-@6rxa"
+    "socket hole [0,0,-1] from [-3,-2.19,2.8] to [3,3,8.5] 0t7z-lpm3-228-@6rxa"
    ]
   },
   {
    "name": "Fond",
    "faces": [
-    "socket flat [0,0,1] from [-2.8,-2.8,2.8] to [2.8,2.8,2.8] 0t7z-lpm3-78-@bdzz"
+    "socket flat [0,0,1] from [-2.99,-3.44,2.8] to [2.99,3,2.8] 0t7z-lpm3-76-@bdzz"
    ]
   }
  ],
  "forces": [
   {
-   "name": "Pied le plus chargé en marche",
+   "name": "0,9 mm vers le haut et 0,5 mm de côté",
    "faces": [
-    "body convex [0,-1,0] from [-2.42,-3.93,-5] to [2.37,3.93,-4.38] 0t7z-rmna-93-52lq-fdua-@appx"
+    "body flat [0,0,-1] from [-4.2,-1.54,-5] to [4.2,1.54,-5] 0t7z-wipg-100-nfs0-ivvd-@hxpz"
    ],
    "spot": [0,0,-5],
-   "newtons": [0,0,3],
+   "newtons": [0.5,0,3.2],
    "supports": false
   }
  ]

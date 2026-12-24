@@ -30,6 +30,7 @@ assembly "Robot scarabée" {
   use fuse_ties = part("collier.part", w: 28.8, h: 14.2, copies: 2)
   use w1_tie = part("collier.part", w: 30, h: 8.4, head: 6.2)
   use esp = part("esp32.part")
+  use vin_cap = part("condensateur_off.part")
   use pca = part("pca9685.part")
   use capacitor = part("condensateur.part")
   use imu = part("mpu6050.part")
@@ -50,6 +51,7 @@ assembly "Robot scarabée" {
   use scutellum = part("scutellum.part")
   use tail = part("pygidium.part")
   use tail_screws = part("vis.part", length: 12, copies: 2)
+  use tail_nuts = part("ecrou.part", copies: 2)
   use stop_switch = part("interrupteur.part")
   use hip_horns = part("palonnier.part", copies: 6)
   use g1 = assembly("patte.asm")
@@ -96,6 +98,7 @@ assembly "Robot scarabée" {
   joint p9 = fixed(power.off_cap, off_cap.seat, same_way: true)
   // Cartes
   joint e1 = fixed(top.esp, esp.seat, same_way: true)
+  joint e1b = fixed(esp.vin_cap, vin_cap.seat, same_way: true)
   joint e2 = fixed(top.pca, pca.seat, same_way: true)
   joint e3 = fixed(top.imu, imu.seat, same_way: true)
   joint e4 = fixed(pca.capacitor, capacitor.seat, same_way: true)
@@ -126,6 +129,8 @@ assembly "Robot scarabée" {
   joint s8 = fixed(top.o, tail.o, same_way: true)
   joint s9 = fixed(tail.screw_l, tail_screws[0].seat, same_way: true)
   joint s10 = fixed(tail.screw_r, tail_screws[1].seat, same_way: true)
+  joint s12 = fixed(tail.nut_l, tail_nuts[0].seat, same_way: true)
+  joint s13 = fixed(tail.nut_r, tail_nuts[1].seat, same_way: true)
   joint s11 = fixed(tail.switch_seat, stop_switch.seat, same_way: true)
   // Hanches
   joint hanche_g1 = revolute(top.hip_l1, g1.coxa.hip, same_way: true, limit: 22 deg..65 deg, at: 45 deg)

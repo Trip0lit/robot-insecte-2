@@ -1,46 +1,46 @@
-Masse totale : 805 g (modele CAO + non dessine)
+Masse totale : 825 g (modele CAO + non dessine)
    12 MG90S                                                 161
    6 MG92B                                                   83
    batterie LiFe 2S 1100                                     88
-   cartes, bornes, porte-fusible, bascule, bouton, condensateurs    71
-   vis, ecrous, palonniers, colliers                         54
-   imprime : PETG                                           224
-   imprime : PLA (coque)                                     48
+   cartes, bornes, porte-fusible, bascule, bouton, condensateurs    73
+   vis, ecrous, palonniers, colliers                         55
+   imprime : PETG                                           237
+   imprime : PLA (coque)                                     52
    non dessine : fils, faisceau, rallonges, vis de cartes, colle (estime)    76
 
 Marges de couple. Toutes directions + rotations combinees, CdG decale de +-10/+-6 mm, effort lateral 15 %, facteur dynamique 1,3.
 Critere : marge >= 1,5. Couple retenu = couple vendeur - 30 %.
 
-=== NOMINAL : 805 g
+=== NOMINAL : 825 g
 
  tripode (rapide) :
   articulation   couple   F pied  servo   retenu   marge
-  femur  AR      0.80    0.28   MG92B   2.38    2.27
-  femur  AV      0.80    0.28   MG92B   2.38    2.27
-  femur  MI      1.15    0.38   MG92B   2.38    1.59
-  genou  AR      0.87    0.33   MG90S   1.54    1.36
-  genou  AV      0.87    0.33   MG90S   1.54    1.36
-  genou  MI      0.90    0.42   MG90S   1.54    1.32
-  hanche AR      0.40    0.30   MG90S   1.54    3.00
-  hanche AV      0.40    0.30   MG90S   1.54    3.00
-  hanche MI      0.54    0.38   MG90S   1.54    2.20
-  minimum 1.32 -> NON TENU
+  femur  AR      0.83    0.29   MG92B   2.38    2.21
+  femur  AV      0.83    0.29   MG92B   2.38    2.21
+  femur  MI      1.18    0.39   MG92B   2.38    1.55
+  genou  AR      0.89    0.34   MG90S   1.54    1.32
+  genou  AV      0.89    0.34   MG90S   1.54    1.32
+  genou  MI      0.92    0.43   MG90S   1.54    1.28
+  hanche AR      0.41    0.31   MG90S   1.54    2.92
+  hanche AV      0.41    0.31   MG90S   1.54    2.92
+  hanche MI      0.55    0.39   MG90S   1.54    2.14
+  minimum 1.28 -> NON TENU
 
  une patte a la fois (lente) :
   articulation   couple   F pied  servo   retenu   marge
-  femur  AR      0.72    0.25   MG92B   2.38    2.55
-  femur  AV      0.72    0.25   MG92B   2.38    2.56
-  femur  MI      0.81    0.28   MG92B   2.38    2.25
-  genou  AR      0.56    0.25   MG90S   1.54    2.12
-  genou  AV      0.55    0.25   MG90S   1.54    2.14
-  genou  MI      0.63    0.28   MG90S   1.54    1.89
-  hanche AR      0.36    0.28   MG90S   1.54    3.30
-  hanche AV      0.36    0.28   MG90S   1.54    3.30
-  hanche MI      0.39    0.28   MG90S   1.54    3.02
-  minimum 1.89 -> TENU
+  femur  AR      0.74    0.25   MG92B   2.38    2.48
+  femur  AV      0.73    0.25   MG92B   2.38    2.49
+  femur  MI      0.83    0.28   MG92B   2.38    2.19
+  genou  AR      0.57    0.25   MG90S   1.54    2.07
+  genou  AV      0.57    0.25   MG90S   1.54    2.09
+  genou  MI      0.64    0.28   MG90S   1.54    1.85
+  hanche AR      0.37    0.28   MG90S   1.54    3.22
+  hanche AV      0.37    0.28   MG90S   1.54    3.22
+  hanche MI      0.40    0.28   MG90S   1.54    2.95
+  minimum 1.85 -> TENU
 
- Se lever / se coucher, corps penche (firmware v3) : marge minimale 1.63
- Se lever / se coucher, corps droit  (firmware v4 et suivants) : marge minimale 1.87
+ Se lever / se coucher, corps penche (firmware v3) : marge minimale 1.59
+ Se lever / se coucher, corps droit  (firmware v4 et suivants) : marge minimale 1.82
 
 === CAS LE PLUS SEVERE (critere) : plafond de masse, sans deduire le poids de la patte : 830 g
 
@@ -82,7 +82,7 @@ Marge minimale selon la masse (cas le plus severe) :
    masse   marche   lever (droit)   lever (penche)   rapide
     720 g    2.12       1.93           1.69         1.47
     750 g    2.03       1.85           1.62         1.41
-    803 g    1.90       1.73           1.52         1.32
+    825 g    1.85       1.68           1.48         1.28
     830 g    1.84       1.67           1.47         1.28
     900 g    1.69       1.54           1.35         1.18
     920 g    1.66       1.51           1.32         1.15
@@ -118,14 +118,17 @@ Encombrement debout :
   largeur 214 mm ; pieds avant/arriere x = +-90
 
 Courants estimes (rail 6 V) :
-  debout 1.14 A ; marche moyenne 2.19 A ; crete de marche ~5.7 A ; 18 servos bloques 16.2 A (fusible 5 A)
+  debout 1.15 A ; marche moyenne 2.21 A ; crete de marche ~5.8 A ; 18 servos bloques 16.2 A (fusible 5 A)
   autonomie sur 80 % de 1100 mAh : marche 24 min, debout 46 min
-  chute a 1.1 A : pack 23 mV, fils AWG20 22 mV, fusible+contacts ~51 mV, shunt 11 mV, 2808 ~45 mV -> rail 6.45 V ; 2808 0.05 W
-  chute a 2.2 A : pack 44 mV, fils AWG20 43 mV, fusible+contacts ~98 mV, shunt 22 mV, 2808 ~87 mV -> rail 6.31 V ; 2808 0.19 W
-  chute a 5.7 A : pack 114 mV, fils AWG20 113 mV, fusible+contacts ~256 mV, shunt 57 mV, 2808 ~227 mV -> rail 5.83 V ; 2808 1.29 W
-  avec les 2 diodes 1N5822 de la v5, le rail perdait en plus 0.41 V en marche, 0.58 V en pointe
+  chute a 1.2 A : pack 23 mV, fils AWG20 23 mV, fusible+contacts ~52 mV, shunt 12 mV, 2808 ~46 mV -> rail 6.44 V ; 2808 0.05 W
+  chute a 2.2 A : pack 44 mV, fils AWG20 44 mV, fusible+contacts ~100 mV, shunt 22 mV, 2808 ~89 mV -> rail 6.30 V ; 2808 0.20 W
+  chute a 5.8 A : pack 115 mV, fils AWG20 114 mV, fusible+contacts ~259 mV, shunt 58 mV, 2808 ~230 mV -> rail 5.82 V ; 2808 1.32 W
+  avec les 2 diodes 1N5822 de la v5, le rail perdait en plus 0.41 V en marche, 0.59 V en pointe
   rail a vide, batterie pleine et reposee : 6,6 a 6,8 V. Le MG92B est donne pour 6,6 V, le MG90S pour 6,0 ou 6,6 V selon la fiche : usure plus rapide possible.
-  VIN de l'ESP32 au creux : 5.83 - 1N5819 0,45 - RUEF090 0.08 = 5.31 V ; le regulateur demande environ 4,5 V
+  VIN de l'ESP32 au creux : 5.82 - 1N5819 0,45 - RUEF090 0.08 = 5.30 V ; le regulateur demande environ 4,5 V
+    batterie a 6.0 V, meme creux : VIN 4.70 V
+    batterie a 5.8 V, meme creux : VIN 4.50 V  SOUS 4,5 V : redemarrage possible
+    condensateur 470 uF sur VIN : 0,5 V de baisse en 0.7 ms a 0.35 A, 1.6 ms a 0,15 A. Il adoucit les pointes, il ne porte pas l'ESP32 pendant un creux long
   fusible rearmable : 0,9 A tenus a 23 degC, environ 0,65 A a 60 degC (extrait de fiche, a verifier) ; l'ESP32 tire 0.35 A en pointe, 0,15 A en moyenne
 
 Coupure si l'ESP32 est mort (condensateur 470 uF +-20 %, seuil 1,0 a 1,6 V) :
@@ -138,10 +141,32 @@ Rallumage : le condensateur se vide par 22 k, tau = 10 s ; sous 0,3 V en 25 s ->
   L'ESP32 doit mettre GPIO23 a la masse avant ce delai : setup() le fait en premier, vers 0,3 a 0,7 s (estime).
 Tension sur W2 et W3 apres la coupure (1000 uF, seules charges : la 22 k et la resistance soudee sur ses pattes) :
   sans resistance                  6.36 V apres 1 s, 5.57 V apres 6 s ; sous 0,3 V jamais en 60 s
-  avec 330 ohms, 1000 uF           0.32 V apres 1 s, 0.01 V apres 6 s ; sous 0,3 V en 1.0 s
-  avec 330 ohms, 1200 uF (+20 %)   0.52 V apres 1 s, 0.01 V apres 6 s ; sous 0,3 V en 1.2 s
-  330 ohms : 20 mA en permanence, 0.13 W a 6,6 V, 0.16 W a 7,3 V, pour 0,25 W admis
+  avec 2 x 330 ohms, 1000 uF       1.41 V apres 1 s, 0.03 V apres 6 s ; sous 0,3 V en 2.1 s
+  avec 2 x 330 ohms, 1200 uF (+20 %) 1.82 V apres 1 s, 0.03 V apres 6 s ; sous 0,3 V en 2.5 s
+  2 x 330 ohms en serie : 10 mA en permanence, 0.033 W par resistance a 6,6 V, 0.040 W a 7,3 V, pour 0,25 W admis (une seule : 0.13 W)
 
 Colonnes, flexion entre plaques, 26 N lateraux partages par 8 :
   D6 : 2.7 MPa entre couches (PETG debout : 20 a 30 MPa, ordre de grandeur) ; paroi autour de la vis 1.75 mm
   D8 : 1.1 MPa entre couches (PETG debout : 20 a 30 MPa, ordre de grandeur) ; paroi autour de la vis 2.75 mm
+
+===== appuis.py
+Marge de couple du servo le plus charge, au plafond de 830 g. Couple annonce -30 %, facteur dynamique 1,3, effort lateral 15 %.
+1500 tirages par case : hauteur de chaque pied au hasard (+- la valeur indiquee), centre de gravite au hasard (+-8, +-5 mm).
+Lecture : mediane / 5 % des tirages sont pires / le pire. Au-dessous de 1, le servo cale.
+
+--- 6.0 V aux servos (batterie a mi-decharge, en marche)
+                                             raideur  erreur     se lever, 6 pattes   ramener les pattes    marcher, 5 pattes     debout, 6 pattes
+avant : patin plein, hauteurs non reglees      7.0     1.1       1.37 / 1.14 / 1.05   1.57 / 1.13 / 1.07   1.71 / 1.37 / 1.11   1.86 / 1.56 / 1.49
+avant : patin plein, hauteurs reglees          7.0     0.4       1.80 / 1.32 / 1.09   1.87 / 1.24 / 1.08   2.14 / 1.59 / 1.24   2.45 / 1.83 / 1.53
+patin a anneau, hauteurs non reglees           2.4     1.1       1.83 / 1.32 / 1.09   1.89 / 1.24 / 1.08   2.15 / 1.58 / 1.24   2.50 / 1.84 / 1.53
+patin a anneau, reglage moyen                  2.4     0.7       2.11 / 1.64 / 1.33   2.01 / 1.40 / 1.17   2.35 / 1.80 / 1.42   2.90 / 2.25 / 1.74
+RETENU : patin a anneau, hauteurs reglees      2.4     0.4       2.51 / 2.09 / 1.77   2.06 / 1.59 / 1.35   2.51 / 2.03 / 1.65   3.42 / 2.85 / 2.44
+  idem, anneau souple                          1.9     0.4       2.66 / 2.27 / 1.96   2.06 / 1.56 / 1.32   2.53 / 2.00 / 1.57   3.62 / 3.09 / 2.65
+  idem, anneau ferme                           2.8     0.4       2.40 / 1.96 / 1.64   2.05 / 1.54 / 1.30   2.47 / 1.98 / 1.61   3.28 / 2.69 / 2.26
+
+--- 5.7 V aux servos (fin de batterie)
+                                             raideur  erreur     se lever, 6 pattes   ramener les pattes    marcher, 5 pattes     debout, 6 pattes
+RETENU : patin a anneau, hauteurs reglees      2.4     0.4       2.39 / 1.98 / 1.68   1.96 / 1.51 / 1.28   2.38 / 1.93 / 1.57   3.25 / 2.71 / 2.32
+
+En marche, pied le plus charge (95 % des tirages) : 4.2 N avant, 3.0 N retenu ; appui sur 3 pattes ou moins : 39 % des tirages avant, 0 % retenu.
+Critere : 95 % des tirages au-dessus de 1,5 -> 1.59 dans l'etat le plus defavorable : TENU

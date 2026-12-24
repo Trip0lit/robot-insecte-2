@@ -4,7 +4,7 @@ part "Condensateur 470 µF" {
   material "ABS"
   color "#1f2a44"
   bought
-  designation "Condensateur 470 µF 16 V, Ø10 × 13, broche OFF du module de coupure"
+  designation "Condensateur 470 µF 16 V, Ø10 × 13"
   mass 1.5 g
   sketch plan on xy { outline = circle(d: 10) }
   body = extrude(plan, 13)

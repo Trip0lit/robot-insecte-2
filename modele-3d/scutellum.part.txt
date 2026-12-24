@@ -6,7 +6,7 @@ part "Scutellum" {
   made by print(walls: 3, infill: 100)
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
-  param ridge: length = 39 "Hauteur de l'arête"
+  param ridge: length = 43 "Hauteur de l'arête"
   param t: length = 1.4 "Épaisseur"
   use wings = part("volume_elytres.part", k: k, base: base, ridge: ridge, grow: 0.05)
   let grow = t

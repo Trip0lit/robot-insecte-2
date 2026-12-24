@@ -26,7 +26,7 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 
 ## L'ordre
 
-1. **Vérifier vos filaments** : 450 g de PETG et 70 g de PLA environ. **Pas besoin de TPU** depuis la version 6.2 : les patins sont des lames en PETG. Voir `achats/liste-achats.md`.
+1. **Vérifier vos filaments** : 450 g de PETG et 75 g de PLA environ. **Pas besoin de TPU** : les patins sont des ressorts en PETG. Voir `achats/liste-achats.md`.
 2. **Acheter l'étape 1** de `achats/liste-achats.md` (environ 374 €). Vérifier chaque prix, chaque stock et chaque longueur dans le panier avant de payer.
 3. **Imprimer le plateau 0** : `impression/0-a-imprimer-en-premier.3mf`. Contrôler avec lui les pièces reçues.
 4. **Câbler sur la table et essayer un servo de chaque modèle.** Un lot trop faible se renvoie. Attendre ce résultat avant d'imprimer le robot.
@@ -47,9 +47,9 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 |---|---|
 | `achats/` | la liste, avec les liens et les prix relevés |
 | `impression/` | 7 plateaux pour Bambu A1, P1 ou X1, les cales, et leur mode d'emploi |
-| `schemas/` | les 5 schémas de câblage, réunis et expliqués dans [`CABLAGE.md`](CABLAGE.md) |
+| `schemas/` | les 4 schémas de câblage, réunis et expliqués dans [`CABLAGE.md`](CABLAGE.md) |
 | `docs/`, `vue-3d/` | la vue 3D interactive et le fichier d'aperçu |
 | `firmware/` | le programme de l'ESP32 et son mode d'emploi pour débutant |
-| `specs/` | le tableau des 25 fils, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
+| `specs/` | le tableau des 26 fils, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
 | `modele-3d/` | les fichiers source du modèle (format 3D Builds) et de ses essais de résistance |
-| `audits/` | les relectures des versions 1, 4 et 5 ; [la réponse à l'audit externe](audits/reponse-audit-externe.md) (version 6) ; [la relecture de la version 6](audits/relecture-v6.md) et ce qu'elle a changé (version 6.1) |
+| `audits/` | les relectures des versions 1, 4 et 5 ; [la réponse à l'audit externe](audits/reponse-audit-externe.md) (version 6) ; [la relecture de la version 6](audits/relecture-v6.md) et ce qu'elle a changé (version 6.1) ; [la réponse à l'audit de la version 6.2](audits/reponse-audit-v6.2.md) (version 6.3) |

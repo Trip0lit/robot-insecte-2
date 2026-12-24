@@ -2,7 +2,7 @@ partdown 2
 part "Plaque basse" {
   material "PETG"
   color "#5d4852"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 3, infill: 15)
   param hx: length = 38 "Hanches : demi-écart"
   param hy: length = 48 "Hanches : pas"
   param z1: length = -20.5 "Face interne"
@@ -38,7 +38,7 @@ part "Plaque basse" {
     // passage du tournevis pour les vis du pygidium
     driver = circle(d: 6, center: [20, 53])
     // fentes des sangles velcro
-    straps = rect(3.2, 21, center: [25, -40], corner: 1.2) + rect(3.2, 21, center: [25, 32], corner: 1.2) + rect(7.5, 12, center: [30.8, 11.2], corner: 2.5) + rect(7.5, 12, center: [30.8, -11.2], corner: 2.5)
+    straps = rect(3.2, 21, center: [25, -40], corner: 1.2) + rect(3.2, 21, center: [25, 32], corner: 1.2) + rect(7, 12, center: [30.55, 11.2], corner: 2.5) + rect(7, 12, center: [30.55, -11.2], corner: 2.5)
     outline = row + driver + straps + mirror(row + driver + straps, across: y)
   }
   holes = cut(hole_plan, depth: 20)

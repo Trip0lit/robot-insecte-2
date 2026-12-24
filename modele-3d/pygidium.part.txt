@@ -6,7 +6,7 @@ part "Pygidium" {
   made by print(walls: 3, infill: 20)
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
-  param ridge: length = 39 "Hauteur de l'arête"
+  param ridge: length = 43 "Hauteur de l'arête"
   param wall: length = 1.2 "Paroi"
   param deck: length = 38 "Hauteur de la platine"
   let grow = 0
@@ -30,24 +30,33 @@ part "Pygidium" {
   sketch deck_plan on xy(deck - 2) { outline = polygon([[-14.9, 50], [14.9, 50], [14.9, 67], [7, 68.9], [0, 69.8], [-7, 68.9], [-14.9, 67]]) }
   platform = extrude(deck_plan, 2)
   // Cloison : ferme l'intérieur devant l'interrupteur
-  sketch bulkhead_plan on xz(-52.4) { outline = polygon([[-14.4, deck - 2], [14.4, deck - 2], [14.4, base + 34.8], [0, base + 37.2], [-14.4, base + 34.8]]) }
+  sketch bulkhead_plan on xz(-52.4) { outline = polygon([[-14.4, deck - 2], [14.4, deck - 2], [14.4, base + 38.3], [0, base + 40.7], [-14.4, base + 38.3]]) }
   bulkhead = extrude(bulkhead_plan, 2.4)
   sketch switch_plan on xy(deck + 5) { outline = rect(19.6, 13.1, center: [0, 59.8], corner: 0.5) }
   switch_hole = cut(switch_plan, depth: 10)
   // Colonnes vissées par dessous dans la plaque haute, M3×12
-  sketch column_plan on xy(base) { outline = circle(d: 7.4, center: [20, 53.4]) + circle(d: 7.4, center: [-20, 53.4]) }
+  sketch column_plan on xy(base) { outline = rect(9.4, 8.9, center: [20, 52.9], corner: 1.2) + rect(9.4, 8.9, center: [-20, 52.9], corner: 1.2) }
   columns = extrude(column_plan, 24)
   // Nervures entre les colonnes et la paroi
   sketch rib_plan on xy(base) { outline = polygon([[20, 52.6], [36, 52.6], [35, 54.2], [20, 54.2]]) + polygon([[-20, 52.6], [-36, 52.6], [-35, 54.2], [-20, 54.2]]) }
   ribs = extrude(rib_plan, 22)
-  sketch pilot_plan on xy(base + 12) { outline = circle(d: 2.6, center: [20, 53]) + circle(d: 2.6, center: [-20, 53]) }
+  sketch pilot_plan on xy(base + 12) { outline = circle(d: 3.4, center: [20, 53]) + circle(d: 3.4, center: [-20, 53]) }
   pilots = cut(pilot_plan, depth: 20)
+  // Écrous frein M3 prisonniers, glissés par l'avant : aucun filet dans le PLA
+  param nut_z: length = 19.6 "Appui des écrous"
+  sketch nut_plan on xy(nut_z + 4.3) {
+    side = polygon([[17.15, 45], [22.85, 45], [22.85, 54.65], [20, 56.3], [17.15, 54.65]])
+    outline = side + mirror(side, across: y)
+  }
+  nuts = cut(nut_plan, depth: 4.3)
   // Dégagement des têtes de vis des deux colonnes arrière
   sketch head_plan on xy(base + 1.3) { outline = circle(d: 7.4, center: [26.5, 57.4]) + circle(d: 7.4, center: [-26.5, 57.4]) }
   heads = cut(head_plan, depth: 10)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_l = place(origin: [20, 53, 12.5], z: [0, 0, 1], x: [1, 0, 0])
   frame screw_r = place(origin: [-20, 53, 12.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame nut_l = place(origin: [20, 53, nut_z], z: [0, 0, 1], x: [0, 1, 0])
+  frame nut_r = place(origin: [-20, 53, nut_z], z: [0, 0, 1], x: [0, 1, 0])
   frame switch_seat = place(origin: [0, 59.8, deck], z: [0, 0, 1], x: [1, 0, 0])
   frame print_bed = place(origin: [0, 55, base], z: [0, 0, -1], x: [1, 0, 0])
 }

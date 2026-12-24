@@ -10,7 +10,7 @@ part "Étage puissance" {
   param wago_l: length = 30 "Borne : longueur"
   param wago_h: length = 8.4 "Borne : hauteur"
   param air: length = 4 "Air sous le module"
-  param dy4: length = -0.9 "Décalage de W4 vers l'avant, pour passer sous la coque"
+  param dy4: length = 0 "Décalage de W4 vers l'arrière"
   let end = wago_l / 2 + 0.3
   let out = half_gap + wago_w + 0.2
   let mx = -16.9

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nomenclature v6 : ecrit nomenclature.csv. Prix TTC lus dans des extraits de recherche le 23/12/2026 (R),
+"""Nomenclature v6.3 : ecrit nomenclature.csv. Prix TTC lus dans des extraits de recherche le 23/12/2026 (R),
 jamais sur la page du marchand ; E = estime, aucun prix trouve. Trois prix par ligne : bas, probable, haut."""
 import pathlib,sys
 R,E='relevé dans une recherche','estimé'
@@ -20,10 +20,10 @@ L=[ # rubrique, vendeur, article, quantite, bas, probable, haut (unitaires), sta
 ('Robot','Gotronic','Diode 1N5819 (44016)',2,.15,.15,.15,R,GO+'art-1n5819-104.htm','Une de rechange'),
 ('Robot','Gotronic','Fusible réarmable RUEF090, 0,9 A (22730)',1,.35,.35,.70,R,GO+'art-polyswitch-ruef090-11358.htm','Alimente l’ESP32. Rechange : RXEF075 (09754), 0,70 €. Pas de RXEF050'),
 ('Robot','Gotronic','Bouton vert R1829G, perçage 7,3',1,1.20,1.20,1.20,R,GO+'art-bp-vert-r1829g-4253.htm','Bouton « Départ »'),
-('Robot','Gotronic','Condensateur 470 µF 16 V (04947)',1,.20,.20,.20,R,GO+'art-condensateur-radial-470uf-16v-3386.htm','Coupe tout si l’ESP32 est mort'),
-('Robot','Gotronic','Condensateur 1000 µF 16 V (04952)',1,.35,.35,.35,R,GO+'art-condensateur-radial-1000uf-16v-230.htm','Pattes vissées au bornier du PCA9685, une 330 Ω soudée en travers'),
+('Robot','Gotronic','Condensateur 470 µF 16 V (04947)',2,.20,.20,.20,R,GO+'art-condensateur-radial-470uf-16v-3386.htm','Un sur la broche OFF : coupe tout si l’ESP32 est mort. L’autre sur l’entrée de l’ESP32 : adoucit les creux de tension'),
+('Robot','Gotronic','Condensateur 1000 µF 16 V (04952)',1,.35,.35,.35,R,GO+'art-condensateur-radial-1000uf-16v-230.htm','Pattes vissées au bornier du PCA9685, deux 330 Ω bout à bout soudées en travers'),
 ('Robot','Gotronic','Résistances 22 kΩ, sachet de 10 (04052)',1,.20,.20,.20,R,GO+'art-10-resistances-1-4w-22k-8486-2585.htm',''),
-('Robot','Gotronic','Résistances 330 Ω, sachet de 10 (04030)',1,.20,.20,.20,R,GO+'art-10-resistances-1-4w-330-8486-2570.htm','Deux servent : entre GPIO23 et la broche OFF, et en travers du condensateur 1000 µF'),
+('Robot','Gotronic','Résistances 330 Ω, sachet de 10 (04030)',1,.20,.20,.20,R,GO+'art-10-resistances-1-4w-330-8486-2570.htm','Trois servent : une entre GPIO23 et la broche OFF, deux bout à bout en travers du condensateur 1000 µF'),
 ('Robot','Gotronic','Borne à leviers Wago 221-415 (48709)',4,1.20,1.20,1.20,R,GO+'art-borne-a-leviers-wg415-24510.htm',''),
 ('Robot','Gotronic','40 fils Dupont femelle-femelle 20 cm (12322)',1,3.95,3.95,3.95,R,GO+'cat-cables-de-connexion-rapide-1733.htm',''),
 ('Robot','Gotronic','Port Gotronic, point relais',1,4.50,4.50,5.90,R,'',''),
@@ -33,11 +33,11 @@ L=[ # rubrique, vendeur, article, quantite, bas, probable, haut (unitaires), sta
 ('Robot','Amazon.fr','Porte-fusibles « mini » en ligne 16 AWG, lot de 5, avec fusibles 3 à 20 A et pince',1,7.38,8.99,12.00,R,AZ+'B078X89XNL','On monte le 5 A (brun clair). Vérifier sur la fiche qu’il y en a un. Bas : lot Aiqeer'),
 ('Robot','Amazon.fr','Interrupteur à bascule rouge KCD1, 2 cosses, 15 × 21',1,5.00,6.50,9.00,E,AZ+'B0FJN9BBGZ','Vendu par lot. Sans voyant'),
 ('Robot','Amazon.fr','Coffret de vis M3 six pans creux (50 bombées M3×8, 50 M3×12)',1,9.98,9.98,9.98,R,AZ+'B0CJ5JMC1D','Besoin : 36 M3×8 et 14 M3×12 bombées'),
-('Robot','Gotronic','Écrous frein M3 (nylstop), sachets de 10 (11525)',3,.35,.35,2.50,R,GO+'art-10-ecrous-a-blocage-m3-6512.htm','20 nécessaires, 10 de rechange. Autre source : lot de 60, Amazon, 7,49 €'),
+('Robot','Gotronic','Écrous frein M3 (nylstop), sachets de 10 (11525)',3,.35,.35,2.50,R,GO+'art-10-ecrous-a-blocage-m3-6512.htm','22 nécessaires, 8 de rechange. Autre source : lot de 60, Amazon, 7,49 €'),
 ('Robot','Amazon.fr','Coffret de 1200 vis autotaraudeuses M2, tête ronde',1,10.49,10.49,10.49,R,AZ+'B09PG7PBYV','Besoin : 48 M2×5 (pas M2×6) et 46 M2×8. Nombre par longueur non lu sur la fiche : vérifier au moins 50 M2×5 et 50 M2×8 sur la photo'),
 ('Robot','Magasin','Attache-câbles velcro double face ≤ 16 mm, 2 × 20 cm',1,2.00,3.00,5.00,E,'','Mousse de 2 mm : la récupérer dans un emballage'),
 ('Robot','Amazon.fr','Ports Amazon et vendeurs tiers',1,0,3.00,8.00,E,'','Souvent offert dès 35 € si expédié par Amazon'),
-('Robot','','Pièces imprimées PETG, PLA',1,0,0,0,'filament non compté','','À avoir : 450 g de PETG, 70 g de PLA (estimé, supports compris)'),
+('Robot','','Pièces imprimées PETG, PLA',1,0,0,0,'filament non compté','','À avoir : 450 g de PETG, 75 g de PLA (estimé, supports compris)'),
 ('Outils','Gotronic','Station de soudage Velleman VTSS7, 48 W, 160 à 480 °C',1,27.90,27.90,29.95,R,GO+'art-station-vtss7-26014.htm','Remplace un kit sans marque. Panne de 1,2 mm fournie (fiche) ; support de fer et éponge fournis (notice Velleman). Extraits de recherche'),
 ('Outils','Gotronic','Multimètre UNI-T UT131A (bip de continuité : notice)',1,19.90,19.90,24.79,R,GO+'art-multimetre-digital-ut131a-39561.htm','Rechange : UT33C+'),
 ('Outils','Gotronic','Pince à dénuder réglable 0,2 à 3 mm (13808)',1,7.90,7.90,16.84,R,GO+'cat-pinces-a-denuder-178.htm','Couvre l’AWG26 et l’AWG20. Régler la vis sur une chute'),

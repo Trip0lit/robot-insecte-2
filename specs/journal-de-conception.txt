@@ -81,3 +81,13 @@ VERSION 6.2 (24/12/2026) : pas de TPU disponible, en acheter depasse les 382 eur
   Patin : lame en C epaisse de 1,3 mm, portee 10, butee apres 1,5 mm, imprimee couchee. Raideur calculee 3,0 N/mm (2,1 a 4,4 selon le PETG). Test de resistance : facteur 5,24 sous 3 N pour 3 vise. Tenon du tibia inchange : colle, 2 joues contre la rotation, 1 vis M2x8 en travers. Semelle en gant de menage ou ballon, collee.
   Marge la plus basse, pieds regles, 95 % des tirages : 1,62 (1,59 en v6.1). Masse 805 g. M2x8 : 46 au lieu de 40, meme coffret. Achats inchanges : 380,60 euros.
   Seul le plateau 6 change. Programme inchange (v6.1).
+AUDIT DE LA V6.2 (24/12/2026) : 2 bloquants, 9 majeurs, 3 mineurs. Verifies un par un, tous traites. Il cite un audit de la v6 jamais recu. Detail : audits/reponse-audit-v6.2.md.
+ERREUR RECONNUE : la v6.2 affirmait que les six lames en C des patins glissaient dans le meme sens. Faux : pattes d'angle a +-45 degres, et poussee dans le sens de rotation des hanches.
+VERSION 6.3 : patin a anneau symetrique avec T captif (0,84 mm, demi-largeur 16, course 0,9, butees 0,5 mm en ouverture et sur les cotes), une vis M2x8, sans colle. Raideur calculee 3,7 N/mm (2,6 a 4,8). Joint torique ecarte : environ 80 N/mm, trop raide pour +-0,4 mm d'ecart.
+  Pieces : tenon du tibia a bourrelet 5,6 et col 4,4 (un col de 4,0 echouait a 2,76) ; antennes a embase ronde et epaulement, 2 de rechange ; plaques et flasques roulement a 3 parois ; ecrous prisonniers dans le pygidium ; coque +4 mm ; ESP32 +2 mm ; elytres ouverts devant W4 ; collier du porte-fusible hors de l'aplomb de la sangle.
+  Electricite : bouton vert entre A et la masse (allume seulement) ; 2 x 330 ohms sur le 1000 uF ; 470 uF sur VIN ; masse du PCA9685 par W4 seulement ; un seul dessin de l'ESP32, carte retournee, et trois bips obligatoires.
+  Programme v6.3 : 7,3 V coupe en 0,2 s ; mise a niveau affichee et bornee a 3 degres ; un seul ARRET par appui. 650 controles d'etats, 65 de page, 16 fautes injectees sur 16 detectees.
+  Resistance (objectif 3 partout, plaque basse comprise) : coxa 3,66 ; tibia 3,42 ; femur 5,69 ; femur accroche 5,46 ; plaque haute 4,13 et 3,75 ; plaque basse 3,33 et 3,51 ; patin 3,34, 8,46 et 12,6.
+  Mouvements : 115 poses du vrai programme (43 intermediaires sur la geometrie definitive) et 49 poses aux butees, 0 contact. Masse 825 g. 246 corps. 33 soudures. 92 etapes. Achats 380,80 euros.
+  Marge la plus basse, pieds regles, 95 % des tirages : 1,59. Sans reglage : 1,24.
+  Restent ouverts : rien construit ni mesure ; pied qui accroche 0,93 ; fil VIN de l'ESP32 debranche ; MG90S au-dessus de 6,0 V ; seuil OFF du 2808 ; batterie sous 5,9 V et VIN de l'ESP32 en pointe.

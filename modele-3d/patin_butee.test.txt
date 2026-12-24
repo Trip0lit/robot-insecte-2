@@ -1,0 +1,46 @@
+{
+ "title": "Patin, en butée",
+ "format": "3.154",
+ "target": 3,
+ "body": "g2.foot",
+ "inputs": [
+  "battery.grams + (742 g as mass)",
+  "g2.foot.t",
+  "g2.foot.reach",
+  "g2.foot.crush"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d3e2fke2166136261;axis=z;parts=0cklz,18,0 17n0w,1,0 1fdib,1,0 1gqna,4,0 1jej9,36,0 2los4,8,0 39vaw,18,0 454db,1,0 4h9r5,12,0 4v9yc,1,0 752c8,1,0 7juqv,1,0 7o315,1,0 7u457,1,0 991gl,1,0 a0tme,1,0 afa9j,6,0 b14xs,1,0 blbdd,6,1 cer40,4,0 ct4iq,1,0 eqo5k,5,0 i7kml,6,0 i9vpu,1,0 ijevk,1,0 k2ivo,32,0 k68ux,1,0 k6bbb,2,0 kf6hp,1,0 len8v,2,0 ns8mk,1,0 ommh9,2,0 pxyz5,18,0 qixn0,4,0 qyo79,2,0 rakep,6,0 s7qly,18,0 tskbk,5,0 ueq6n,1,0 vdj3m,1,0 vohzq,1,0 vujc9,2,0 wxtzc,6,0 wywn5,1,0 xwn6y,1,0 z3lxr,1,0;blbdd:contact=-16.42,16.421,-5.69,16.2 -4.5,4.5,-4.5,4.5 -5,13.019,3,13.019;battery.grams + (742 g as mass)=830;g2.foot.t=0.84;g2.foot.reach=16;g2.foot.crush=0.9;making=1v1dle9;weighed=1sm0igd,qhhciq;#=f8t5wg",
+  "strength": "formed=",
+  "answer": "source=d3e2fke2166136261;axis=z;solid=3054282477;strength=2228295616;up=[0,0.134,0.991];asked=735777013;seconds=13",
+  "edges": "pr4gd3=none"
+ },
+ "partBox": [
+  [-16.42,-4.5,-5],
+  [16.42,4.5,13.02]
+ ],
+ "partUp": [0,0.134,0.991],
+ "down": [0,0,-1],
+ "seconds": 0,
+ "clamps": [
+  {
+   "name": "Crochets contre le manchon",
+   "faces": [
+    "body flat [0,0,1] from [1.8,-4.5,0.35] to [4.65,4.5,0.35] 0t7z-2s3t-90-vdqx-xhzc-@tc3v",
+    "body flat [0,0,1] from [-4.65,-4.5,0.35] to [-1.8,4.5,0.35] 0t7z-4as2-90-vdqx-16l3-@mq9q"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Deux fois le poids, et 3 N de chaque côté",
+   "faces": [
+    "body flat [0,0,-1] from [-4.2,-1.54,-5] to [4.2,1.54,-5] 0t7z-wipg-100-nfs0-ivvd-@hxpz"
+   ],
+   "spot": [0,0,-5],
+   "newtons": [3,3,16.37],
+   "supports": false
+  }
+ ]
+}

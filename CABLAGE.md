@@ -1,6 +1,6 @@
 # Câblage
 
-Cinq schémas. Les numéros des fils sont ceux du tableau de [`specs/electronique.md`, §3](specs/electronique.md#3-câblage-fil-à-fil), qui donne aussi la section et la couleur de chaque fil.
+Quatre schémas. Les numéros des fils sont ceux du tableau de [`specs/electronique.md`, §3](specs/electronique.md#3-câblage-fil-à-fil), qui donne aussi la section et la couleur de chaque fil.
 
 > **Rien n'a été essayé en vrai.** Batterie débranchée pendant tout le câblage. Faire vérifier le montage par une personne qualifiée (électronicien, club de modélisme, fablab) avant la première mise sous tension.
 
@@ -9,7 +9,9 @@ Cinq schémas. Les numéros des fils sont ceux du tableau de [`specs/electroniqu
 ![Schéma de l'alimentation : batterie, fusible, bascule rouge, wattmètre, interrupteur, bornes W1 à W4](schemas/1-alimentation.svg)
 
 - **La diode et les condensateurs ont un sens.** La bande de la 1N5819 regarde l'ESP32. La bande des condensateurs est le côté −.
-- **Une 330 Ω est soudée en travers des pattes du 1000 µF** : elle le vide en une seconde après la coupure. Sans elle, les essais au multimètre échoueraient, même avec un câblage juste.
+- **Deux 330 Ω, bout à bout, sont soudées en travers des pattes du 1000 µF** : elles le vident en deux à trois secondes après la coupure. Sans elles, les essais au multimètre échoueraient, même avec un câblage juste.
+- **Le bouton vert va entre A et la masse du 2808**, pas entre A et B : il ne fait qu'allumer. B et ON restent libres.
+- **Il y a deux condensateurs de 470 µF** : un sur la broche OFF, un entre VIN et GND de l'ESP32.
 - **W2, W3 et W4 se câblent dans la main**, avant d'être enclenchées : le couloir entre W2 et W3 ne fait que 15 mm.
 - **Le noir du 2808 va dans W4**, jamais sur le SEN0291 : la vis GND du SEN0291 reste libre.
 - Le fusible est un **mini 5 A** (brun clair). Il protège les fils d'un court-circuit, pas les servos.
@@ -24,17 +26,24 @@ Cinq schémas. Les numéros des fils sont ceux du tableau de [`specs/electroniqu
 
 ![Les 18 servos vus de dessus, avec leur voie sur le PCA9685 ou leur broche sur l'ESP32](schemas/3-servos.svg)
 
-## 4. Broches de l'ESP32, pour enficher les fils
+## 4. Broches de l'ESP32
 
-Composants vers vous, prise USB vers vous.
+**Un seul dessin, et c'est ce que vous avez sous les yeux** : carte retournée, broches vers vous, prise USB vers l'arrière du robot. Vissez d'abord la carte, enfichez ensuite.
 
-![Les 30 broches de l'ESP32, composants vers vous, avec les fils à brancher](schemas/4-esp32-a-enficher.svg)
+![Les 30 broches de l'ESP32, carte retournée, broches vers vous, avec les fils à brancher](schemas/4-esp32.svg)
 
-## 5. Broches de l'ESP32, une fois la carte retournée
+**Avant de visser**, comparez ce dessin aux noms imprimés sur votre carte. Un autre ordre : suivez les noms.
 
-Dans le robot, la carte est montée à l'envers : **gauche et droite sont inversées** par rapport au schéma 4. Ce dessin sert à contrôler les fils en place, pas à les enficher.
+**Après avoir enfiché, batterie débranchée, au multimètre. Obligatoire :**
 
-![Les 30 broches de l'ESP32, carte retournée, vues du dessus du robot](schemas/5-esp32-retournee.svg)
+| Entre | Et | Attendu |
+|---|---|---|
+| 3V3 | VCC du PCA9685 | bip |
+| VIN | bande de la diode 1N5819 | bip |
+| 3V3 | VIN | **aucun bip** |
+| 3V3 | GND | aucun bip continu |
+
+VIN reçoit environ 6,4 V, 3V3 en supporte 3,6. Les permuter détruirait l'ESP32 et les trois modules.
 
 ## Dans le robot
 

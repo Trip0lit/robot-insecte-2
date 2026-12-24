@@ -1,10 +1,10 @@
 partdown 2
 part "Condensateur 1000 µF" {
-  // Une résistance de 330 Ω est soudée en travers des deux pattes, sous le corps : elle vide le condensateur après la coupure
+  // Deux résistances de 330 Ω bout à bout sont soudées en travers des deux pattes, sous le corps : elles vident le condensateur après la coupure
   material "ABS"
   color "#1f2a44"
   bought
-  designation "Condensateur 1000 µF 16 V, Ø10 × 20, et résistance 330 Ω 1/4 W sur ses pattes"
+  designation "Condensateur 1000 µF 16 V, Ø10 × 20, et deux résistances 330 Ω bout à bout sur ses pattes"
   mass 3 g
   sketch plan on xy(3) { outline = circle(d: 10) }
   body = extrude(plan, 20)

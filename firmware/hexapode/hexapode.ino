@@ -1,4 +1,4 @@
-// Scarabee hexapode 18 DDL, version 6.1 : ESP32 + PCA9685 + MPU6050 + SEN0291 (INA219) + Pololu 2808.
+// Scarabee hexapode 18 DDL, version 6.3 : ESP32 + PCA9685 + MPU6050 + SEN0291 (INA219) + Pololu 2808.
 // Cablage : specs/electronique.md. Aucune bibliotheque a installer. Carte : "ESP32 Dev Module", coeur esp32 2.0.17.
 // Regles de surete : au demarrage, aucune impulsion n'est envoyee aux servos (/OE haut). Un redemarrage anormal coupe tout.
 // Toute panne (batterie, courant, inclinaison, bus I2C, blocage logiciel) coupe les impulsions et reste verrouillee.
@@ -27,12 +27,13 @@ static portMUX_TYPE verrou = portMUX_INITIALIZER_UNLOCKED;
 static struct { float x = 0, y = 0, w = 0; uint32_t t = 0; Ordre ordre = RIEN; int ordreL = 0, ordreJ = 0; float ordreV = 0; int allure = RIPPLE; int trimL = -1, trimJ = 0; float trimD = 0; } cde;
 // info et vue : copies faites par la tache de commande sous le verrou. La tache web ne lit que ces copies, jamais les originaux.
 static struct { Etat etat = COUPE; float vbat = 0, incl = 0, amp = 0, seuil = 0; bool enLair = false, regle = false; char motif[190] = ""; } info;
-static struct Vue { int8_t sens[NLEG][NJOINT]; float trim[NLEG][NJOINT], ech[2], mhz, ventre, debout, marche; bool garde, sensOk, ventreRegle, deboutRegle, marcheRegle; } vue;
+static struct Vue { int8_t sens[NLEG][NJOINT]; float trim[NLEG][NJOINT], ech[2], mhz, ventre, debout, marche; float niveau[NLEG]; bool garde, sensOk, ventreRegle, deboutRegle, marcheRegle; } vue;
 static volatile bool stopImmediat = false;
 
 static Etat etat = COUPE;
 static const char* motifPanne = "";
 static float trimServo[NLEG][NJOINT], trimGarde[NLEG][NJOINT], angleActuel[NLEG][NJOINT], vbat = 0;   // trimGarde : decalages enregistres, repris a l'ARRET
+static float niveau[NLEG], niveauGarde[NLEG];   // part des decalages de femur venue de la mise a niveau des pieds, en degres : affichee et bornee
 static bool patteActive[NLEG];
 static Marche marche;
 static Preferences prefs;
@@ -146,6 +147,7 @@ static void eteindre(const char* m, bool dabord = false) {
   if (dabord) tenirCoupe(HIGH); else pinMode(PIN_COUPE, INPUT);   // broche relachee pendant l'ecriture : si elle bloque, le 2808 est cense couper seul en 2 a 6 s
   prefs.putString("fin", m); tenirCoupe(HIGH); Serial.printf("EXTINCTION : %s\n", m);
 }
+static const char TENSION_INTERDITE[] = "tension interdite : ce n'est pas un pack LiFePO4 2S";
 static const char* redemarrageAnormal() {             // le programme s'est bloque ou l'alimentation s'est effondree
   switch (esp_reset_reason()) {
     case ESP_RST_PANIC: return "redémarrage anormal : erreur du programme";
@@ -157,6 +159,7 @@ static const char* redemarrageAnormal() {             // le programme s'est bloq
 
 // ---------- sequences lentes
 static const char LIAISON_PERDUE[] = "liaison perdue 10 s (écran du téléphone en veille ?) : moteurs coupés";
+static const char EFFACES[] = "décalages non enregistrés : effacés par l'ARRÊT";
 static const char ATTENTE_COURANT[] = "contrôle du courant, le joystick répond dans 2 s";
 static void seLever(float t) {                        // 1) presse au sol, 2) monte, 3) ramene les pattes une par une
   float z = -(H_VENTRE - DECOLLE) - DECOLLE * borne(t, 0, 1) - (H_DEBOUT - H_VENTRE) * borne((t - 1) / 2.0f, 0, 1);
@@ -172,7 +175,7 @@ static void seCoucher(float t) {                      // meme chemin a l'envers
 // ---------- reglages gardes en memoire
 static bool dans(float v, float lo, float hi) { return isfinite(v) && v >= lo - .001f && v <= hi + .001f; }   // NaN : faux
 static void usine() {
-  memcpy(sens, SENS_USINE, sizeof sens); memset(trimServo, 0, sizeof trimServo); memset(trimGarde, 0, sizeof trimGarde); usParDeg[0] = usParDeg[1] = US_PAR_DEG; pcaMhz = PCA_MHZ;
+  memcpy(sens, SENS_USINE, sizeof sens); memset(trimServo, 0, sizeof trimServo); memset(trimGarde, 0, sizeof trimGarde); memset(niveau, 0, sizeof niveau); memset(niveauGarde, 0, sizeof niveauGarde); usParDeg[0] = usParDeg[1] = US_PAR_DEG; pcaMhz = PCA_MHZ;
   seuilVentre = I_VENTRE_MAX; seuilDebout = I_STATIQUE_MAX; seuilMarche = I_MARCHE_MAX; ventreRegle = seuilRegle = marcheRegle = sensOk = false;
 }
 static bool lisReglage(const char* cle, float lo, float hi, float& v) { float f = prefs.getFloat(cle, NAN); if (!dans(f, lo, hi)) return false; v = f; return true; }
@@ -183,6 +186,9 @@ static void chargeReglages() {                        // toute valeur absente ou
   if (prefs.getBytesLength("trim") == sizeof trimServo) prefs.getBytes("trim", trimServo, sizeof trimServo);
   for (int l = 0; l < NLEG; l++) { bool bon = true; for (float& d : trimServo[l]) bon &= dans(d, -TRIM_MAX, TRIM_MAX); if (!bon || !decalageAdmis(l)) for (float& d : trimServo[l]) d = 0; }
   memcpy(trimGarde, trimServo, sizeof trimGarde);
+  if (prefs.getBytesLength("niveau") == sizeof niveau) prefs.getBytes("niveau", niveau, sizeof niveau);
+  for (float& n : niveau) if (!dans(n, -NIVEAU_MAX, NIVEAU_MAX)) n = 0;
+  memcpy(niveauGarde, niveau, sizeof niveauGarde);
   lisReglage("ech90", US_PAR_DEG_MIN, US_PAR_DEG_MAX, usParDeg[0]); lisReglage("ech92", US_PAR_DEG_MIN, US_PAR_DEG_MAX, usParDeg[1]); lisReglage("mhz", PCA_MHZ_MIN, PCA_MHZ_MAX, pcaMhz);
   ventreRegle = lisReglage("iventre", I_DEBOUT_MIN + I_MARGE, I_VENTRE_LU_MAX + I_MARGE, seuilVentre);
   seuilRegle = lisReglage("idebout", I_DEBOUT_MIN + I_MARGE, I_STATIQUE_MAX, seuilDebout); marcheRegle = lisReglage("imarche", I_MARCHE_MIN, I_MARCHE_MAX, seuilMarche);
@@ -191,6 +197,7 @@ static void inverser(int l, int j) {                  // servos relaches seuleme
   sensOk = false; prefs.putUInt("sens", 0);
   sens[l][j] = -sens[l][j]; trimServo[l][j] = trimGarde[l][j] = 0; prefs.putBytes("tsens", sens, sizeof sens);
   float g[NLEG][NJOINT]; if (prefs.getBytesLength("trim") == sizeof g) { prefs.getBytes("trim", g, sizeof g); g[l][j] = 0; prefs.putBytes("trim", g, sizeof g); }
+  if (j == FEM) { niveau[l] = niveauGarde[l] = 0; prefs.putBytes("niveau", niveauGarde, sizeof niveauGarde); }
   snprintf(texte, sizeof texte, "%s, %s : sens inversé, décalage remis à 0. Refaites l'essai, puis validez les 18 sens", NOM_PATTE[l], NOM_ART[j]); motifPanne = texte;
 }
 // Echelle ou horloge changee : tous les neutres bougent. La validation des 18 sens tombe, le robot refuse d'armer jusqu'a un nouveau controle.
@@ -207,20 +214,24 @@ static void publie() {                                // ce que la tache web a l
   portENTER_CRITICAL(&verrou);
   info.etat = etat; info.vbat = vbat; info.incl = inclinaison; info.amp = ampLisse; info.seuil = seuilDebout; info.enLair = enLair; info.regle = seuilRegle;
   strncpy(info.motif, motifPanne, sizeof info.motif - 1);
-  memcpy(vue.sens, sens, sizeof sens); memcpy(vue.trim, trimServo, sizeof trimServo); vue.ech[0] = usParDeg[0]; vue.ech[1] = usParDeg[1]; vue.mhz = pcaMhz; vue.ventre = seuilVentre; vue.debout = seuilDebout; vue.marche = seuilMarche;
+  memcpy(vue.sens, sens, sizeof sens); memcpy(vue.trim, trimServo, sizeof trimServo); memcpy(vue.niveau, niveau, sizeof niveau); vue.ech[0] = usParDeg[0]; vue.ech[1] = usParDeg[1]; vue.mhz = pcaMhz; vue.ventre = seuilVentre; vue.debout = seuilDebout; vue.marche = seuilMarche;
   vue.garde = !memcmp(trimServo, trimGarde, sizeof trimGarde); vue.sensOk = sensOk; vue.ventreRegle = ventreRegle; vue.deboutRegle = seuilRegle; vue.marcheRegle = marcheRegle;
   portEXIT_CRITICAL(&verrou);
 }
 // ---------- boucle de commande, 50 Hz, surveillee par le chien de garde
 static void tacheCommande(void*) {
   esp_task_wdt_add(NULL);
-  static uint32_t tActif = 0, tBas = 0, tCrit = 0, tIncl = 0, tCourant = 0, tCrete = 0, tRepos = 0, tOrdre = 0, tFaible = 0, tCentre = 0, tMouv = 0, tPose = 0, tInterdit = 0, n = 0; float& incl = inclinaison; TickType_t reveil = xTaskGetTickCount();
+  const uint32_t t0 = millis();                       // toutes les surveillances partent d'ici : a 0, la premiere mesure couperait sans aucun filtre
+  static uint32_t tActif = t0, tBas = t0, tCrit = t0, tIncl = t0, tCourant = t0, tCrete = t0, tRepos = t0, tFaible = t0, tCentre = t0, tMouv = t0, tPose = t0, tInterdit = t0, tOrdre = 0, tStop = 0, n = 0;
+  static bool aCoucher = false; float& incl = inclinaison; TickType_t reveil = xTaskGetTickCount();
   for (;;) {
     vTaskDelayUntil(&reveil, pdMS_TO_TICKS(PERIODE_MS)); esp_task_wdt_reset(); n++;
     portENTER_CRITICAL(&verrou); auto c = cde; cde.ordre = RIEN; cde.trimL = -1; portEXIT_CRITICAL(&verrou);
     const uint32_t t = maintenant = millis();         // lue apres la copie : t >= c.t
     bool actif = etat != COUPE && etat != PANNE;
-    if (stopImmediat || c.ordre == O_STOP) { stopImmediat = false; couper(); if (!averti && !muetRate) motifPanne = memcmp(trimServo, trimGarde, sizeof trimGarde) ? "décalages non enregistrés : effacés par l'ARRÊT" : ""; change(COUPE); actif = false; c.trimL = -1; memcpy(trimServo, trimGarde, sizeof trimServo); }   // un decalage d'essai ne survit pas a l'ARRET ; l'alerte « la coupure n'a pas agi » reste affichee
+    if (stopImmediat || c.ordre == O_STOP) { stopImmediat = false; couper();
+      if (!averti && !muetRate) { if (memcmp(trimServo, trimGarde, sizeof trimGarde)) motifPanne = EFFACES; else if (motifPanne != EFFACES || t - tStop > 1000) motifPanne = ""; }   // un appui envoie plusieurs ordres d'ARRET : les suivants n'effacent pas le message
+      tStop = t; change(COUPE); actif = false; c.trimL = -1; memcpy(trimServo, trimGarde, sizeof trimServo); memcpy(niveau, niveauGarde, sizeof niveau); }   // un decalage d'essai ne survit pas a l'ARRET ; l'alerte « la coupure n'a pas agi » reste affichee
 
     // surveillances
     float volts = vbat; if (inaOk) erreursIna = lireCourant(volts) ? 0 : erreursIna + 1;
@@ -257,8 +268,8 @@ static void tacheCommande(void*) {
     const bool mesuree = inaOk && erreursIna <= 5, surUsb = mesuree && vbat < VBAT_PRESENTE;
     if (actif || ampLisse < I_REPOS_MAX) tRepos = t;
     if (!eteint && t - tRepos > I_REPOS_MS) eteindre("courant malgré l'arrêt des impulsions");
-    if (vbat < VBAT_INTERDITE) tInterdit = t;
-    if (!eteint && t - tInterdit > 3000) eteindre("tension interdite : ce n'est pas un pack LiFePO4 2S");
+    if (!mesuree || volts < VBAT_INTERDITE) tInterdit = t;   // tension brute : la valeur lissee aurait 0,5 s de retard
+    if (!eteint && t - tInterdit >= INTERDITE_MS) eteindre(TENSION_INTERDITE);
     if (actif || vbat > VBAT_EXTINCTION || surUsb || !mesuree) tFaible = t;
     if (actif || c.ordre != RIEN || surUsb || !tOrdre) tOrdre = t;
     if (!eteint && t - tFaible > 30000) eteindre("batterie basse");
@@ -293,11 +304,13 @@ static void tacheCommande(void*) {
       }
     }
     if (c.ordre == O_LEVER && etat == VENTRE) change(MONTE);
-    if (c.ordre == O_COUCHER && etat == DEBOUT) { motifPanne = ""; if (marche.immobile()) change(DESCEND); }
+    if (etat != DEBOUT) aCoucher = false;
+    else if (c.ordre == O_COUCHER) { aCoucher = true; motifPanne = marche.immobile() ? "" : "se couche dès la fin du pas"; }   // retenu : un pas entame se termine d'abord
+    if (aCoucher && marche.immobile()) { aCoucher = false; motifPanne = ""; change(DESCEND); }
     const bool aNiveau = etat == VENTRE || (etat == DEBOUT && marche.immobile());   // mise a niveau des pieds : demi-degres, robot alimente et immobile
-    if (c.ordre == O_SAUVER && (etat == COUPE || etat == CENTRAGE || aNiveau)) { prefs.putBytes("trim", trimServo, sizeof trimServo); memcpy(trimGarde, trimServo, sizeof trimGarde); }
+    if (c.ordre == O_SAUVER && (etat == COUPE || etat == CENTRAGE || aNiveau)) { prefs.putBytes("trim", trimServo, sizeof trimServo); memcpy(trimGarde, trimServo, sizeof trimGarde); prefs.putBytes("niveau", niveau, sizeof niveau); memcpy(niveauGarde, niveau, sizeof niveau); }
     if (c.ordre == O_SENS && (etat == COUPE || etat == CENTRAGE)) { sensOk = true; prefs.putUInt("sens", empreinteSens()); }
-    if ((c.ordre == O_CENTRER || c.ordre == O_SAUVER || c.ordre == O_SENS) && etat == PANNE && !eteint && !muet && !muetRate) {   // ne plus les ignorer en silence
+    if ((c.ordre == O_CENTRER || c.ordre == O_SAUVER || c.ordre == O_SENS || c.ordre == O_ENLAIR) && etat == PANNE && !eteint && !muet && !muetRate) {   // ne plus les ignorer en silence
       static char refusPanne[230]; if (motifPanne != refusPanne) { snprintf(refusPanne, sizeof refusPanne, "refus : ARRÊT d'abord. Panne : %s", motifPanne); motifPanne = refusPanne; }
     }
     const bool vit = etat != COUPE && etat != PANNE;
@@ -325,7 +338,7 @@ static void tacheCommande(void*) {
       else if (c.ordre == O_INVERSER) inverser(c.ordreL, c.ordreJ);
       else if (c.ordre == O_ECHELLE) regleEchelle(c.ordreJ, c.ordreV);
       else if (c.ordre == O_HORLOGE) { const float avant = pcaMhz; pcaMhz = borne(pcaMhz + (c.ordreV > 0 ? PCA_MHZ_PAS : -PCA_MHZ_PAS), PCA_MHZ_MIN, PCA_MHZ_MAX); const char* suite = pcaMhz != avant ? aRevalider() : ""; prefs.putFloat("mhz", pcaMhz); snprintf(texte, sizeof texte, "horloge du PCA9685 : %.2f MHz%s", pcaMhz, suite); motifPanne = texte; }
-      else if (c.ordre == O_USINE) { usine(); for (const char* k : { "sens", "tsens", "trim", "ech90", "ech92", "mhz", "iventre", "idebout", "imarche" }) { prefs.remove(k); esp_task_wdt_reset(); } motifPanne = "réglages d'usine : refaites toute la calibration"; }
+      else if (c.ordre == O_USINE) { usine(); for (const char* k : { "sens", "tsens", "trim", "niveau", "ech90", "ech92", "mhz", "iventre", "idebout", "imarche" }) { prefs.remove(k); esp_task_wdt_reset(); } motifPanne = "réglages d'usine : refaites toute la calibration"; }
       else if (surUsb) motifPanne = "refus : pas de batterie, il n'y a rien à couper";
       else if (c.ordre == O_FIGER) {                  // le programme cesse vraiment de tourner, GPIO23 reste tenue : seul le chien de garde peut agir
         couper(); motifPanne = "essai : programme bloqué exprès. Encore allumé après 8 s : basculez l'interrupteur rouge"; change(PANNE);
@@ -337,7 +350,15 @@ static void tacheCommande(void*) {
     }
     if (c.trimL >= 0 && etat != COUPE && etat != CENTRAGE && !(aNiveau && fabsf(c.trimD) <= TRIM_DEBOUT + .01f)) { c.trimL = -1; if (etat != PANNE) motifPanne = aNiveau ? "refus : robot alimenté, un demi-degré à la fois" : "refus : attendez que le robot soit immobile"; }
     if (c.trimL >= 0) tCentre = tActif = t;
-    if (c.trimL >= 0) { float av = trimServo[c.trimL][c.trimJ]; trimServo[c.trimL][c.trimJ] = c.trimD == TRIM_ZERO ? 0 : borne(av + c.trimD, -TRIM_MAX, TRIM_MAX); if (!decalageAdmis(c.trimL)) trimServo[c.trimL][c.trimJ] = av; }
+    if (c.trimL >= 0) {
+      float& d = trimServo[c.trimL][c.trimJ]; float& nv = niveau[c.trimL]; const float av = d;
+      if (aNiveau && c.trimJ != FEM) motifPanne = "refus : la mise à niveau se fait au fémur";
+      else if (aNiveau && fabsf(nv + c.trimD) > NIVEAU_MAX + .01f) { snprintf(texte, sizeof texte, "refus : %s déjà déplacée de 3°. C'est son neutre qui est faux : ARRÊT, puis reprenez-le au gabarit", NOM_PATTE[c.trimL]); motifPanne = texte; }
+      else {
+        d = c.trimD == TRIM_ZERO ? 0 : borne(av + c.trimD, -TRIM_MAX, TRIM_MAX); if (!decalageAdmis(c.trimL)) d = av;
+        if (aNiveau) nv += d - av; else if (c.trimJ == FEM) nv = 0;   // neutre repris au gabarit : la mise a niveau de cette patte repart de zero
+      }
+    }
 
     if (etat != DEBOUT && etat != VENTRE) tActif = t;
     if (!marche.immobile()) tActif = t;
@@ -361,7 +382,7 @@ static void tacheCommande(void*) {
       case DESCEND: seCoucher(te); if (etat == DESCEND) suivre(marche.pied, 120); break;
       case DEBOUT: {
         marche.allure = ALLURE_RAPIDE && c.allure == TRIPODE ? TRIPODE : RIPPLE;
-        bool ok = lie && courantVu && t - tBas <= 2000 && !controle && chauffe < CHAUFFE_MAX; float k = vbat < VBAT_ALERTE ? 0.5f : 1.0f;
+        bool ok = lie && courantVu && !aCoucher && t - tBas <= 2000 && !controle && chauffe < CHAUFFE_MAX; float k = vbat < VBAT_ALERTE ? 0.5f : 1.0f;
         float vx = ok ? c.x * 60 * k : 0, vy = ok ? c.y * 40 * k : 0, wz = ok ? c.w * 0.6f * k : 0;
         marche.pas(PERIODE_MS / 1000.0f, vx, vy, wz); suivre(marche.pied, VIT_ART_MAX);
         if (!lie && silence > LIAISON_COUCHER_MS && marche.immobile()) { motifPanne = LIAISON_PERDUE; change(DESCEND); }
@@ -397,6 +418,10 @@ static void routeReglages() {                         // ce qui est garde en mem
   ajoute("Seuils : ventre %.2f A%s, debout %.2f A%s, marche %.2f A%s\nDécalages (hanche, fémur, genou)%s :", v.ventre, v.ventreRegle ? "" : " (usine)", v.debout, v.deboutRegle ? "" : " (usine)", v.marche, v.marcheRegle ? "" : " (usine)", v.garde ? "" : ", PAS ENCORE ENREGISTRÉS");
   for (int l = 0; l < NLEG; l++) ajoute("\n%s : %+.1f, %+.1f, %+.1f", NOM_PATTE[l], v.trim[l][0], v.trim[l][1], v.trim[l][2]);
   web.send(200, "text/plain; charset=utf-8", reg.b);
+}
+static void routeNiveau() {                           // mise a niveau : six cumuls en degres, puis la limite et 1 si tout est enregistre
+  portENTER_CRITICAL(&verrou); const Vue v = vue; portEXIT_CRITICAL(&verrou);
+  reg.n = 0; for (float d : v.niveau) ajoute("%.1f,", d); ajoute("%.1f,%d", NIVEAU_MAX, v.garde); web.send(200, "text/plain; charset=utf-8", reg.b);
 }
 static float param(const char* n, float lo, float hi) { float v = web.arg(n).toFloat(); return isfinite(v) ? borne(v, lo, hi) : 0; }
 static void routeVitesse() {
@@ -437,6 +462,10 @@ void setup() {
   else { finPrecedente = prefs.getString("fin", ""); if (finPrecedente.length()) prefs.putString("fin", ""); }
   mpuOk = ecrit1(ADR_MPU, 0x6B, 0x01) && ecrit1(ADR_MPU, 0x1A, 0x04);
   inaOk = inaInit(); erreursI2C = 0; vbat = 0; if (inaOk) lireCourant(vbat);
+  if (inaOk && vbat > VBAT_INTERDITE) {                             // LiPo monte par erreur : confirme en 0,1 s, coupe avant de lancer le Wi-Fi
+    bool haute = true; float v = 0; for (int i = 0; i < 5 && haute; i++) { delay(20); haute = lireCourant(v) && v > VBAT_INTERDITE; }
+    if (haute) { maintenant = millis(); eteindre(TENSION_INTERDITE); }
+  }
   chargeReglages(); publie();
   String mdp = prefs.getString("mdp", "");
   WiFi.mode(WIFI_AP);                                               // la radio active fournit un vrai alea
@@ -444,7 +473,7 @@ void setup() {
   WiFi.softAP("Scarabee", mdp.c_str(), 6, 0, 2);
   Serial.printf("\nScarabee, firmware " VERSION_FIRMWARE "\nWi-Fi : Scarabee   mot de passe : %s   page : http://192.168.4.1\nMPU6050 %s, capteur de courant %s\n", mdp.c_str(), mpuOk ? "ok" : "ABSENT", inaOk ? "ok" : "ABSENT");
   web.on("/", HTTP_GET, [] { web.send_P(200, "text/html; charset=utf-8", PAGE); });
-  web.on("/v", HTTP_GET, routeVitesse); web.on("/r", HTTP_GET, routeReglages); web.on("/o", HTTP_POST, routeOrdre); web.begin(); serveurArret.begin(); serveurArret.setNoDelay(true);
+  web.on("/v", HTTP_GET, routeVitesse); web.on("/r", HTTP_GET, routeReglages); web.on("/n", HTTP_GET, routeNiveau); web.on("/o", HTTP_POST, routeOrdre); web.begin(); serveurArret.begin(); serveurArret.setNoDelay(true);
   // Le coeur Arduino surveille aussi la tache de repos du coeur 0 : un Wi-Fi charge la prive de temps et aurait redemarre le robot en pleine marche.
   // Seule la tache de commande est surveillee. 3 s : plus long que les pires ecritures en memoire flash.
   disableCore0WDT(); esp_task_wdt_init(3, true);

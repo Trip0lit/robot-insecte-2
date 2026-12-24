@@ -1,36 +1,57 @@
 partdown 2
 part "Patin" {
-  // Origine au centre du cylindre de contact, z vers le genou. Lame en C, comme une lame de course : la semelle remonte d'environ 1 mm sous 2,7 N (calculé), puis bute à 1,5 mm.
-  // Elle rattrape les petits écarts de hauteur entre les six pieds. Même pièce à gauche et à droite. S'imprime couchée, sans support : les fils suivent la lame
+  // Origine au centre du pied, sol à z=-5, z vers le genou. Anneau symétrique : la semelle monte tout droit, sans glisser de côté.
+  // Un T sous le manchon, pris dans la semelle, arrête l'écrasement à 0,9 mm, l'ouverture et les côtés à 0,5 mm.
+  // Même pièce à gauche et à droite. S'imprime couchée, sans support : les fils suivent l'anneau. Se fixe par une vis, sans colle
   material "PETG"
   color "#3f3a3f"
   made by print(walls: 4, infill: 100)
   param w: length = 9 "Largeur"
-  param t: length = 1.3 "Épaisseur de la lame, trois fils"
-  param reach: length = 10 "Portée de la lame : plus long, plus souple"
-  let top = 1.9
-  let low = -3.75
-  let bend = (top - low) / 2
-  // Corps qui reçoit le tibia ; ses deux joues tiennent le bout carré du tarse, le patin ne tourne pas
+  param t: length = 0.84 "Épaisseur de l'anneau, deux fils"
+  param reach: length = 16 "Demi-largeur de l'anneau : plus large, plus souple"
+  param crush: length = 0.9 "Course avant la butée"
+  param play: length = 0.5 "Jeu du guide, sur les côtés et en ouverture"
+  param neck: length = 1.3 "Demi-largeur du cou"
+  let base = 1.25
+  let lip = base - crush
+  let head = lip - 0.9 - play
   sketch plan on xz(-w / 2) {
-    sleeve = polygon([[-5.5, 2.4], [-4.4, 1.25], [5.5, 1.25], [5.5, 10], [4, 10], [4, 8.9], [-4, 8.9], [-4, 10], [-5.5, 10]])
-    // Butée : la semelle s'y appuie après 1,5 mm, la lame ne plie pas plus
-    stop = polygon([[-3, 1.6], [2.2, 1.6], [1.3, low + t / 2 + 1.5], [-2, low + t / 2 + 1.5]])
-    blade = stroke([4, top], line([reach - bend, top]), arc([reach - bend, low], through: [reach, (top + low) / 2]), line([-2, low]), arc([-3.8, low + 0.6], radius: 3, way: cw), width: t)
-    // Semelle ronde, rayon 5 autour du centre du pied : la hauteur change peu quand le tibia penche
-    sole = path([-2.5, -4.33], arc([2.5, -4.33], through: [0, -5]), line([2.5, -3.75]), line([-2.5, -3.75]))
-    outline = sleeve + stop + blade + sole
+    // Manchon du tibia ; ses deux joues tiennent le bout carré du tarse, le patin ne tourne pas
+    sleeve = polygon([[0, base], [4.6, base], [5.2, 1.9], [5.2, 10], [4, 10], [4, 8.9], [0, 8.9]])
+    // Semelle et ses deux crochets
+    sole = polygon([[0, -5], [4.2, -5], [5, -4.4], [5, lip - 0.35], [4.65, lip], [neck + play, lip], [neck + play, lip - 0.9], [3.2 + play, lip - 0.9], [3.2 + play, head - 0.8 - crush - 0.15], [0, head - 0.8 - crush - 0.15]])
+    ring = stroke([4.8, 9.1], line([reach - 2.9, 12.55]), arc([reach, 10.2], radius: 2.4, way: cw), line([reach, 0.2]), arc([reach - 2.3, -2.25], radius: 2.4, way: cw), line([4.6, -3.6]), width: t)
+    // Congés aux quatre attaches de l'anneau
+    root = polygon([[5, 7.6], [6.6, 9.5], [5, 10]]) + polygon([[4.8, -4.2], [6.4, -3.6], [6.4, -3.2], [4.8, -1.8]])
+    half = sleeve + sole + ring + root
+    outline = half + mirror(half, across: y)
   }
   body = extrude(plan, w)
+  // Cou du T bombé au milieu, à 45 degrés, dans une fente de même forme : la semelle ne glisse pas non plus en travers de l'anneau
+  sketch slot_plan on xy(lip) {
+    vee = polygon([[0, -1.8], [neck + play, -1.8], [neck + play + 1, -0.8], [neck + play + 1, 0.8], [neck + play, 1.8], [0, 1.8]])
+    outline = vee + mirror(vee, across: y)
+  }
+  slot_cut = cut(slot_plan, depth: 0.9)
+  sketch tee_plan on xz(-w / 2) { outline = rect(2 * neck, base + 0.2 - head, center: [0, (base + 0.2 + head) / 2]) + rect(6.4, 0.8, center: [0, head - 0.4]) }
+  tee = extrude(tee_plan, w)
+  sketch neck_plan on xy(head - 0.2) {
+    bulge = polygon([[0, -1.8], [neck, -1.8], [neck + 1, -0.8], [neck + 1, 0.8], [neck, 1.8], [0, 1.8]])
+    outline = bulge + mirror(bulge, across: y)
+  }
+  collar = extrude(neck_plan, base + 0.4 - head)
   // Logement du tenon du tibia, 0,2 mm de jeu autour de son bourrelet
-  sketch socket_plan on xz { half = polygon([[0, 10.5], [3, 10.5], [3, 8.9], [2.8, 8.5], [2.8, 2.8], [0, 2.8]]) }
+  sketch socket_plan on xz { half = polygon([[0, 10.5], [3.2, 10.5], [3.2, 8.9], [3, 8.5], [3, 2.8], [0, 2.8]]) }
   socket = cut(socket_plan, axis: y)
-  // Vis M2×8 en travers : elle passe dans la gorge du tenon et retient son bourrelet, en plus de la colle
-  sketch pin_plan on xz(w / 2) { outline = circle(d: 1.65, center: [3.25, 6.5]) }
+  // Toit en goutte, du côté qui s'imprime en dernier : rien ne s'affaisse dans le logement
+  sketch roof_plan on xy(2.8) { outline = polygon([[-2.12, -2.12], [-0.8, -3.44], [0.8, -3.44], [2.12, -2.12]]) }
+  roof = cut(roof_plan, depth: 9, from: -9)
+  // Vis M2×8 en travers : elle passe dans la gorge du tenon et retient son bourrelet
+  sketch pin_plan on xz(w / 2) { outline = circle(d: 1.65, center: [3.4, 6.5]) }
   pin = cut(pin_plan, depth: w)
-  // Bords adoucis de la semelle : le pied penche de 8 à 18 degrés
-  sketch edge_plan on yz(20) { outline = polygon([[w / 2 - 1.2, -5.01], [w / 2 + 1, -5.01], [w / 2 + 1, -2.8]]) + polygon([[-w / 2 + 1.2, -5.01], [-w / 2 - 1, -5.01], [-w / 2 - 1, -2.8]]) }
+  // Dessous à deux pentes : le pied penche de 8 à 18 degrés
+  sketch edge_plan on yz(20) { outline = polygon([[1.5, -5.01], [w / 2 + 1, -5.01], [w / 2 + 1, -4.12]]) + polygon([[-1.5, -5.01], [-w / 2 - 1, -5.01], [-w / 2 - 1, -4.12]]) }
   edges_cut = cut(edge_plan, depth: 40)
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(origin: [2, w / 2, 1], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, w / 2, 4], z: [0, 1, 0], x: [1, 0, 0])
 }

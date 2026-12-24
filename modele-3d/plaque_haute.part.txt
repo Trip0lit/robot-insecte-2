@@ -3,7 +3,7 @@ part "Plaque haute" {
   // Repère du robot : -Y vers l'avant, +X à gauche, z=0 sur l'axe des fémurs
   material "PETG"
   color "#5d4852"
-  made by print(walls: 2, infill: 15)
+  made by print(walls: 3, infill: 15)
   param hx: length = 38 "Hanches : demi-écart"
   param hy: length = 48 "Hanches : pas"
   param z0: length = 12.5 "Face interne"
@@ -36,13 +36,13 @@ part "Plaque haute" {
     outline = side + mirror(side, across: y)
   }
   blocks = extrude(block_plan, 11.4)
-  // Entretoises des cartes : 4 mm, 6,5 mm sous l'ESP32 retourné
+  // Entretoises des cartes : 4 mm, 8,5 mm sous l'ESP32 retourné, pour les câbles. Trois parois : pleines, sans remplissage
   sketch post_plan on xy(top - 0.4) {
     outline = circle(d: 5.4, center: [5.5, -13.9]) + circle(d: 5.4, center: [24.5, -13.9]) + circle(d: 5.4, center: [5.5, 42]) + circle(d: 5.4, center: [24.5, 42]) + circle(d: 5.4, center: [-7.6, -35.5]) + circle(d: 5.4, center: [7.6, -35.5])
   }
   posts = extrude(post_plan, 4.4)
   sketch esp_post_plan on xy(top - 0.4) { outline = circle(d: 5.4, center: [-2.6, -5.5]) + circle(d: 5.4, center: [-26, -5.5]) + circle(d: 5.4, center: [-2.6, 41.5]) + circle(d: 5.4, center: [-26, 41.5]) }
-  esp_posts = extrude(esp_post_plan, 6.9)
+  esp_posts = extrude(esp_post_plan, 8.9)
   // Plots du support de puissance, à l'avant, au-dessus du MPU6050
   param power_z: length = 26 "Dessous du support de puissance"
   sketch power_post_plan on xy(top - 0.4) {
@@ -55,10 +55,10 @@ part "Plaque haute" {
     outline = side + mirror(side, across: y)
   }
   power_holes = cut(power_hole_plan, depth: 8)
-  sketch post_holes_plan on xy(top + 8) {
+  sketch post_holes_plan on xy(top + 10) {
     outline = circle(d: 1.65, center: [5.5, -13.9]) + circle(d: 1.65, center: [24.5, -13.9]) + circle(d: 1.65, center: [5.5, 42]) + circle(d: 1.65, center: [24.5, 42]) + circle(d: 1.65, center: [-2.6, -5.5]) + circle(d: 1.65, center: [-26, -5.5]) + circle(d: 1.65, center: [-2.6, 41.5]) + circle(d: 1.65, center: [-26, 41.5]) + circle(d: 1.65, center: [-7.6, -35.5]) + circle(d: 1.65, center: [7.6, -35.5])
   }
-  post_holes = cut(post_holes_plan, depth: 15)
+  post_holes = cut(post_holes_plan, depth: 17)
   // Avant-trous latéraux des vis de coque M3×8
   sketch side_holes_plan on yz(60) { outline = circle(d: 2.6, center: [35.8, 22]) + circle(d: 2.6, center: [-39, 22]) }
   side_holes = cut(side_holes_plan, depth: 36)
@@ -119,10 +119,10 @@ part "Plaque haute" {
   frame tie_w = place(origin: [0, -0.9, z0], z: [0, 0, -1], x: [1, 0, 0])
   frame tie_a = place(origin: [0, -46.5, z0], z: [0, 0, -1], x: [1, 0, 0])
   frame tie_b = place(origin: [0, -30.8, z0], z: [0, 0, -1], x: [1, 0, 0])
-  frame tie_c = place(origin: [0, 27, z0], z: [0, 0, -1], x: [1, 0, 0])
+  frame tie_c = place(origin: [0, 14.5, z0], z: [0, 0, -1], x: [1, 0, 0])
   frame tie_d = place(origin: [0, 47.3, z0], z: [0, 0, -1], x: [1, 0, 0])
   frame pca = place(origin: [15, 14, top + 4], z: [0, 0, 1], x: [0, 1, 0])
-  frame esp = place(origin: [-14.3, 18, top + 6.5], z: [0, 0, 1], x: [0, 1, 0])
+  frame esp = place(origin: [-14.3, 18, top + 8.5], z: [0, 0, 1], x: [0, 1, 0])
   frame imu = place(origin: [0, -30, top + 4], z: [0, 0, 1], x: [1, 0, 0])
   frame hood_l = place(origin: [41.05, 35.8, 22], z: [-1, 0, 0], x: [0, 1, 0])
   frame hood_r = place(origin: [-41.05, 35.8, 22], z: [1, 0, 0], x: [0, 1, 0])

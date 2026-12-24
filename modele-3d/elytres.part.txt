@@ -6,7 +6,7 @@ part "Élytres" {
   made by print(walls: 3, infill: 15)
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
-  param ridge: length = 39 "Hauteur de l'arête"
+  param ridge: length = 43 "Hauteur de l'arête"
   param wall: length = 1.2 "Paroi"
   let grow = 0
   let wf = 43.6
@@ -23,8 +23,8 @@ part "Élytres" {
   sketch tail_plan on xy(100) { outline = rect(120, 40, center: [0, 69.6]) }
   tail = cut(tail_plan, depth: 100)
   hollow = shell(open: body.bottom + tail.walls, wall: wall)
-  // Le devant reste ouvert sous le pronotum
-  sketch front_plan on xz(30) { outline = round(polygon([[-31, base - 3], [31, base - 3], [31, base + 19], [29, base + 24.5], [18.5, base + 24.5], [18.5, base + 32.5], [-18.5, base + 32.5], [-18.5, base + 24.5], [-29, base + 24.5], [-31, base + 19]]), 1.5) }
+  // Le devant reste ouvert sous le pronotum, sur toute la largeur de la borne W4
+  sketch front_plan on xz(30) { outline = round(polygon([[-31, base - 3], [31, base - 3], [31, base + 19], [29, base + 24.5], [27.5, base + 31.8], [18.5, base + 32.5], [-18.5, base + 32.5], [-27.5, base + 31.8], [-29, base + 24.5], [-31, base + 19]]), 1.5) }
   front = cut(front_plan, depth: 14)
   // Ouïes d'aération
   sketch vent_plan on yz(60) { outline = slot(from: [-11, base + 12], to: [-2, base + 16], width: 2.6) + slot(from: [3, base + 12], to: [12, base + 16], width: 2.6) + slot(from: [17, base + 12], to: [26, base + 16], width: 2.6) }

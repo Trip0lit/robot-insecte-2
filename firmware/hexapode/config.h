@@ -7,7 +7,7 @@
 // en memoire : decalages, sens, echelle, horloge du PCA9685, seuils de courant. Ici : les valeurs d'usine et leurs bornes.
 #pragma once
 #include <stdint.h>
-#define VERSION_FIRMWARE "v6.1"
+#define VERSION_FIRMWARE "v6.3"
 
 // ---------- Geometrie (mm). X avant, Y gauche, Z haut, Z = 0 sur l'axe des femurs
 constexpr float COXA = 31.0f, FEMUR = 35.0f, TIBIA = 60.0f;
@@ -57,6 +57,7 @@ constexpr float PCA_MHZ = 25.0f, PCA_MHZ_MIN = 23.0f, PCA_MHZ_MAX = 27.0f, PCA_M
 constexpr uint16_t US_MIN = 700, US_MAX = 2300;
 constexpr float TRIM_MAX = 15.0f, TRIM_ZERO = 99.0f;           // degres ; 99 : ordre « remettre ce decalage a 0 »
 constexpr float TRIM_DEBOUT = 0.5f;                            // robot debout : mise a niveau des pieds, par demi-degre au plus (0,2 mm au pied)
+constexpr float NIVEAU_MAX = 3.0f;                             // cumul par patte : 6 appuis, 1,1 mm. Au-dela, c'est le neutre qui est faux
 constexpr float DEMI_CRAN = 8.6f;                              // demi-cran d'un palonnier a 21 dents, degres
 constexpr float MONTAGE_FEM = 25.0f, MONTAGE_GENOU = -111.0f;  // angle articulaire a 1500 us
 // Les 6 femurs sont des MG92B, les 12 autres des MG90S : meme commande.
@@ -84,7 +85,8 @@ constexpr uint8_t ADR_PCA = 0x40, ADR_MPU = 0x68, ADR_INA = 0x41;   // SEN0291 :
 
 // ---------- Batterie LiFePO4 2S (V, mesures sous charge)
 constexpr float VBAT_ARMER_MIN = 6.30f, VBAT_ARMER_MAX = 6.80f;   // au-dela : charge de surface (les servos sont relies directement a la batterie), ou pack LiPo monte par erreur
-constexpr float VBAT_INTERDITE = 7.30f;          // plus de 3 s : aucun pack LiFePO4 2S au repos, tout est coupe
+constexpr float VBAT_INTERDITE = 7.30f;          // plus de 0,2 s : aucun pack LiFePO4 2S au repos, tout est coupe
+constexpr uint32_t INTERDITE_MS = 200;           // filtre contre les parasites : dix mesures de suite, sur la tension brute et non lissee
 constexpr float VBAT_PRESENTE = 3.0f;            // en dessous : bascule rouge sur arret, l'ESP32 vit sur l'USB
 constexpr float VBAT_EXTINCTION = 6.00f;         // moteurs coupes : en dessous, on eteint tout pour epargner la batterie
 constexpr float VBAT_ALERTE = 6.10f, VBAT_COUPURE = 5.80f, VBAT_CRITIQUE = 5.50f;

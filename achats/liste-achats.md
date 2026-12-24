@@ -1,17 +1,17 @@
 # Liste d'achats du scarabée
 
-24/12/2026. **Total : 380,60 € au plus probable, soit 381 €** (338 € au plus bas, 558 € au plus haut), ports, outils et consommables compris. **Filament non compté : voir juste en dessous.**
+24/12/2026. **Total : 380,80 € au plus probable, soit 381 €** (338 € au plus bas, 559 € au plus haut), ports, outils et consommables compris. **Filament non compté : voir juste en dessous.**
 
 - **R** : prix relevé dans une recherche, pas sur la page du marchand. **E** : prix estimé. **Vérifier chaque prix et chaque stock dans le panier.**
 - Hors filament (ci-dessous), rien d'autre à acheter : la clé hexagonale de 2,0 mm est livrée avec l'imprimante Bambu Lab. **Mesurer sa grande branche : 45 mm au moins.** Plus courte, le montage se fait quand même dans l'ordre de la notice ; seul le démontage du pygidium devient plus long.
 - Le kit fer à souder sans marque est remplacé par une **station Velleman** : des kits comparables ont fait l'objet d'alertes officielles pour choc électrique (audit de sécurité). Les lunettes, écrous et colliers pris chez Gotronic la financent.
 - **Filament à avoir avant de commencer**, non compté dans le total (quantités estimées, supports compris) :
   - **PETG, environ 450 g** : châssis, pattes, outils ;
-  - **PLA, environ 70 g** : la coque ;
-  - **Pas de TPU** : depuis la version 6.2, les 6 patins et les 2 antennes sont en PETG, compris dans les 450 g ;
-  - à trouver chez vous, gratuit : un vieux **gant de ménage** ou un **ballon de baudruche**, pour coller une semelle antidérapante de 6 × 8 mm sous chaque patin.
-- Budget : 382 €. Il ne reste que 1,40 € de marge : le moindre prix qui a bougé fait dépasser. Voir la règle ci-dessous.
-- **Version 6** : si vous avez commandé avec la liste d'avant, il manque le lot de porte-fusibles « mini », le RUEF090, les résistances de 330 Ω et le foret de 1,5 mm. Les 1N5822, le RXEF050, le porte-fusible ATO et ses fusibles de 7,5 A ne servent plus.
+  - **PLA, environ 75 g** : la coque ;
+  - **Pas de TPU** : les 6 patins et les 2 antennes sont en PETG, compris dans les 450 g ;
+  - facultatif, si les pieds glissent : de petits **élastiques fins** (1 à 1,5 mm), passés autour des patins. Aucune semelle collée.
+- Budget : 382 €. Il ne reste que 1,20 € de marge : le moindre prix qui a bougé fait dépasser. Voir la règle ci-dessous.
+- **Version 6.3** : si vous avez commandé avec la liste d'avant, il manque **un second condensateur 470 µF 16 V** (0,20 €). Avec une liste d'avant la version 6, il manque aussi le lot de porte-fusibles « mini », le RUEF090, les résistances de 330 Ω et le foret de 1,5 mm ; les 1N5822, le RXEF050, le porte-fusible ATO et ses fusibles de 7,5 A ne servent plus.
 - **Fer YIHUA, étain Stannol ou multimètre UT33C+ déjà commandés ? Gardez-les**, ils sont meilleurs, et rayez les lignes marquées ◆.
 
 **Si le panier dépasse 382 €**, dans cet ordre, en s'arrêtant dès que ça passe :
@@ -22,7 +22,7 @@ Ne jamais retirer : les 6 MG92B, le fusible, le chargeur e430, la station de sou
 
 ## Étape 1 : tout commander, câbler sur la table, essayer les servos (374 €)
 
-Tout ce que demande l'essai sur table est dans cette étape : électronique, vis M2, colliers, ruban. Les vis M3 et les écrous partent avec, pour éviter une seconde livraison. Quantités de vis, d'écrous et de colliers comptées dans le modèle 3D v6. Commander dans cet ordre.
+Tout ce que demande l'essai sur table est dans cette étape : électronique, vis M2, colliers, ruban. Les vis M3 et les écrous partent avec, pour éviter une seconde livraison. Quantités de vis, d'écrous et de colliers comptées dans le modèle 3D v6.3. Commander dans cet ordre.
 
 ### 1. Servos forts : FlashRC ou Guixmodel (79 €)
 
@@ -53,10 +53,10 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] **2 ×** [diode 1N5819](https://www.gotronic.fr/art-1n5819-104.htm) (44016), 0,30 € R. Une de rechange.
 - [ ] **1 ×** [fusible réarmable RUEF090](https://www.gotronic.fr/art-polyswitch-ruef090-11358.htm) (22730), 0,35 € R. 0,9 A. Épuisé : [RXEF075](https://www.gotronic.fr/art-polyswitch-rxef075-5821.htm) (09754), 0,70 € R. Pas de RXEF050 : trop faible à chaud.
 - [ ] **1 ×** [bouton vert R1829G](https://www.gotronic.fr/art-bp-vert-r1829g-4253.htm), 1,20 € R
-- [ ] **1 ×** [condensateur 470 µF 16 V](https://www.gotronic.fr/art-condensateur-radial-470uf-16v-3386.htm) (04947), 0,20 € R
+- [ ] **2 ×** [condensateur 470 µF 16 V](https://www.gotronic.fr/art-condensateur-radial-470uf-16v-3386.htm) (04947), 0,20 € R pièce = 0,40 €. Un pour la coupure, un pour l'ESP32 (nouveau en version 6.3).
 - [ ] **1 ×** [condensateur 1000 µF 16 V](https://www.gotronic.fr/art-condensateur-radial-1000uf-16v-230.htm) (04952), 0,35 € R
 - [ ] **1 ×** [sachet de 10 résistances 22 kΩ](https://www.gotronic.fr/art-10-resistances-1-4w-22k-8486-2585.htm) (04052), 0,20 € R
-- [ ] **1 ×** [sachet de 10 résistances 330 Ω](https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm) (04030), 0,20 € R. Deux servent : la coupure, et la décharge du condensateur de 1000 µF.
+- [ ] **1 ×** [sachet de 10 résistances 330 Ω](https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm) (04030), 0,20 € R. Trois servent : la coupure, et deux pour vider le condensateur de 1000 µF.
 - [ ] **1 ×** [foret HSS de 1,5 mm](https://www.gotronic.fr/art-foret-hss-1-5-mm-7173.htm) (13269 ou 30385), 0,60 € R. Pour agrandir à la main les trous des palonniers.
 - [ ] **4 ×** [borne à leviers Wago 221-415](https://www.gotronic.fr/art-borne-a-leviers-wg415-24510.htm) (48709), 4,80 € R
 - [ ] **1 ×** [40 fils Dupont femelle-femelle 20 cm](https://www.gotronic.fr/cat-cables-de-connexion-rapide-1733.htm) (12322, page de rayon), 3,95 € R
@@ -67,7 +67,7 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] **1 ×** [jeu de 6 tournevis JT02](https://www.gotronic.fr/art-jeu-de-6-tournevis-jt02-7561.htm) (13816), 6,90 € R
 - [ ] ◆ **1 ×** [station de soudage Velleman VTSS7](https://www.gotronic.fr/art-station-vtss7-26014.htm), 27,90 € R. 48 W, 160 à 480 °C, panne de 1,2 mm. Support de fer et éponge fournis d'après la notice : le vérifier sur la fiche.
 - [ ] **1 ×** [lunettes de protection B302, EN166](https://www.gotronic.fr/art-lunettes-de-securite-48036.htm) (30357), 2,90 € R
-- [ ] **3 ×** [sachet de 10 écrous à blocage M3](https://www.gotronic.fr/art-10-ecrous-a-blocage-m3-6512.htm) (11525), 1,05 € R. Besoin : **20**. 10 de rechange.
+- [ ] **3 ×** [sachet de 10 écrous à blocage M3](https://www.gotronic.fr/art-10-ecrous-a-blocage-m3-6512.htm) (11525), 1,05 € R. Besoin : **22**. 8 de rechange.
 - [ ] **1 ×** [100 colliers nylon 2,5 × 100](https://www.gotronic.fr/art-100-colliers-tf3-100-6656.htm) (11800), 1,20 € R. Besoin : **11** dans le robot, une dizaine sur la planche d'essai. Un seul ne fait pas le tour des modules : ils se posent par paires, bout à bout.
 - [ ] Port en point relais, 4,50 € R
 
@@ -112,8 +112,8 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 | Choix | Total | Ce que ça coûte |
 |---|---|---|
 | FlashRC a les 6 MG92B | **361 €** | rien |
-| 2 MG92B au lieu de 6 | 348 € | marge de couple juste suffisante, balance obligatoire, programme et pièces à modifier. **Déconseillé** |
+| 2 MG92B au lieu de 6 | 349 € | **Non** : à 825 g, la marge de couple tombe à 1,44, sous le critère de 1,5 |
 
 **En option, non compté** : [panne plate de 3 mm DS7](https://www.gotronic.fr/art-panne-de-rechange-ds7-25968.htm), 2,20 € R. Plus facile pour les cosses de la bascule et le fil AWG20, trop large pour les petits trous.
 
-**Si un article manque** : lunettes [Goodway EN166](https://www.amazon.fr/dp/B07YNR39D4), 9,24 € R ; [60 écrous frein M3](https://www.amazon.fr/dp/B0CG8JM84S), 7,49 € R ; [100 colliers](https://www.amazon.fr/dp/B09YCY5HG1), 3,30 € R. [Intermodel](https://www.intermodel.fr/) affiche la [batterie EGOBATT 1100 mAh 2S](https://www.intermodel.fr/accus-batteries/9311-accu-life-1100mah-2s-25c-egobatt-pichler-batterie-2s-25c-life-egobatt-1100mah.html) à 16,90 € R (dimensions à vérifier : 108 × 46 × 18 mm au plus), le e430 à 28,90 € R, le MG92B à 11,90 € R et le [cordon MPX](https://www.intermodel.fr/cordons-et-prises-de-charge/3284-cordon-de-charge-mpx-intermodel-banane-charge-mpx-cordon.html) à 4,30 € R. Stocks contradictoires selon les pages.
+**Si un article manque** : lunettes [Goodway EN166](https://www.amazon.fr/dp/B07YNR39D4), 9,24 € R ; [60 écrous frein M3](https://www.amazon.fr/dp/B0CG8JM84S), 7,49 € R ; [100 colliers](https://www.amazon.fr/dp/B09YCY5HG1), 3,30 € R. [Intermodel](https://www.intermodel.fr/) affiche la [batterie EGOBATT 1100 mAh 2S](https://www.intermodel.fr/accus-batteries/9311-accu-life-1100mah-2s-25c-egobatt-pichler-batterie-2s-25c-life-egobatt-1100mah.html) à 16,90 € R (dimensions à vérifier : 108 × 46 × **16 mm** au plus ; plus épaisse, elle toucherait le collier du porte-fusible), le e430 à 28,90 € R, le MG92B à 11,90 € R et le [cordon MPX](https://www.intermodel.fr/cordons-et-prises-de-charge/3284-cordon-de-charge-mpx-intermodel-banane-charge-mpx-cordon.html) à 4,30 € R. Stocks contradictoires selon les pages.

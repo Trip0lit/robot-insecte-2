@@ -18,16 +18,20 @@ def ik(r, z):
     x = r-COXA; d2 = x*x+z*z; d = math.sqrt(d2)
     f = math.atan2(z, x)+math.acos((FEMUR**2+d2-TIBIA**2)/(2*FEMUR*d)); return FEMUR*math.cos(f), FEMUR*math.sin(f)
 def forces(P, com, e, k):
-    """Efforts verticaux : minimum de l'energie elastique, contacts unilateraux (Newton amorti)."""
+    """Efforts verticaux : minimum de l'energie elastique, contacts unilateraux (Newton amorti).
+    Le patin s'ecrase de COURSE puis bute : au-dela, seule la souplesse de la patte reste."""
+    dc = COURSE*K_PATTE/(K_PATTE-k) if k < K_PATTE else 1e9          # enfoncement total quand le patin bute
+    f = lambda d: np.where(d <= 0, 0, np.where(d < dc, k*d, k*dc+K_PATTE*(d-dc)))
+    U = lambda d: np.where(d <= 0, 0, np.where(d < dc, k*d*d/2, k*dc*dc/2+k*dc*(d-dc)+K_PATTE*(d-dc)**2/2))
     A = np.column_stack([np.ones(len(P)), P[:,0]/50, P[:,1]/50]); b = W*np.array([1, com[0]/50, com[1]/50]); q = np.array([W/len(P)/k+2, 0, 0])
-    J = lambda q: k/2*(np.maximum(0, A@q+e)**2).sum()-b@q
+    J = lambda q: U(A@q+e).sum()-b@q
     for _ in range(200):
-        g = np.maximum(0, A@q+e); G = k*A.T@g-b
+        d = A@q+e; G = A.T@f(d)-b; K = np.where(d <= 0, 0, np.where(d < dc, k, K_PATTE))
         if np.abs(G).max() < 1e-7*W: break
-        d = -np.linalg.solve(k*A[g>0].T@A[g>0]+1e-6*np.eye(3), G); t, j = 1., J(q)
-        while J(q+t*d) > j+1e-4*t*(G@d) and t > 1e-9: t /= 2
-        q = q+t*d
-    return k*np.maximum(0, A@q+e)
+        s = -np.linalg.solve(A.T@(K[:,None]*A)+1e-6*np.eye(3), G); t, j = 1., J(q)
+        while J(q+t*s) > j+1e-4*t*(G@s) and t > 1e-9: t /= 2
+        q = q+t*s
+    return f(A@q+e)
 def marge(F, r, h, volts):
     kx, kz = ik(r, -h); e = r-COXA; Fh = COEF*F
     f = (F*e+Fh*(h+RP))*FD/98.1; g = (F*abs(e-kx)+Fh*(h+RP+kz))*FD/98.1
@@ -52,15 +56,15 @@ def tirage(etat, k, err, volts, n=700, graine=1, rad=RAD):
         M.append(min(marge(f, np.hypot(*(p-np.array(HIP[l]))), h, volts) for f, p, l in zip(F, P, S))); F3 += (F > .1).sum() <= 3; Fm.append(F.max())
     M = np.array(M); return np.percentile(M, 50), np.percentile(M, 5), M.min(), 100*F3/n, np.percentile(Fm, 95)
 
-K_PATTE = 7.                        # servos, engrenages et flasques d'une patte, ramenes au pied (hypothese de l'audit : 5 a 10 N/mm)
-# lame en C en PETG, epaisseur 1,3, portee 10, largeur 9 : 2,1 lu dans le test de resistance du modele 3D ; 3,0 et 4,4 par poutres 2D, module 1700 puis 2200 MPa et frottement au sol
-K_PATIN = {'souple':2.1, 'moyen':3.0, 'ferme':4.4}
+K_PATTE, COURSE = 7., .9            # course du patin avant sa butee, mm ; servos, engrenages et flasques d'une patte, ramenes au pied (hypothese de l'audit : 5 a 10 N/mm)
+# anneau symetrique en PETG, epaisseur 0,84, demi-largeur 16, largeur 9 : 3,8 lu dans le test de resistance du modele 3D ; par poutres 2D : 2,6, 3,7 et 4,8 pour un module de 1200, 1700 et 2200 MPa
+K_PATIN = {'souple':2.6, 'moyen':3.7, 'ferme':4.8}
 def serie(a, b): return a*b/(a+b)
 CAS = [('avant : patin plein, hauteurs non reglees', 7., 1.1), ('avant : patin plein, hauteurs reglees', 7., .4),
-       ('patin a lame, hauteurs non reglees', serie(K_PATTE, K_PATIN['moyen']), 1.1),
-       ('patin a lame, reglage moyen', serie(K_PATTE, K_PATIN['moyen']), .7),
-       ('RETENU : patin a lame, hauteurs reglees', serie(K_PATTE, K_PATIN['moyen']), .4),
-       ('  idem, lame souple', serie(K_PATTE, K_PATIN['souple']), .4), ('  idem, lame ferme', serie(K_PATTE, K_PATIN['ferme']), .4)]
+       ('patin a anneau, hauteurs non reglees', serie(K_PATTE, K_PATIN['moyen']), 1.1),
+       ('patin a anneau, reglage moyen', serie(K_PATTE, K_PATIN['moyen']), .7),
+       ('RETENU : patin a anneau, hauteurs reglees', serie(K_PATTE, K_PATIN['moyen']), .4),
+       ('  idem, anneau souple', serie(K_PATTE, K_PATIN['souple']), .4), ('  idem, anneau ferme', serie(K_PATTE, K_PATIN['ferme']), .4)]
 ETATS = {'lever':'se lever, 6 pattes', 'ramene':'ramener les pattes', 'marche':'marcher, 5 pattes', 'debout':'debout, 6 pattes'}
 def main():
     from concurrent.futures import ProcessPoolExecutor

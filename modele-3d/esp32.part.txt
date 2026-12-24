@@ -13,5 +13,7 @@ part "Carte ESP32" {
   // rough: broches, et fiches Dupont avec le coude des fils
   sketch pins_plan on xy(1.6) { outline = rect(38.1, 2.5, center: [0, 12.2]) + rect(38.1, 2.5, center: [0, -12.2]) }
   pins = extrude(pins_plan, 23)
+  // Condensateur de 470 µF couché au dos, entre les deux rangées de fiches ; pattes vers l'avant du robot
+  frame vin_cap = place(origin: [2, 0, 7.2], z: [-1, 0, 0], x: [0, 1, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

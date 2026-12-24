@@ -1,14 +1,23 @@
 partdown 2
 part "Antenne gauche" {
-  // En PETG, collée ; z=0 au milieu de l'épaisseur, origine à la surface de la tête, X vers l'extérieur
+  // En PETG, collée ; origine à la surface de la tête, sur l'axe du trou, X vers l'extérieur
   material "PETG"
   color "#5d4852"
   made by print(walls: 2, infill: 100)
-  sketch plan on xy(-1.2) {
-    stem = stroke([[-3.2, 0], [4, 0], [9.5, -3.4], [12.6, -9.5], [14.4, -16]], width: 2.2)
+  param bed: length = -1.4 "Dessous plat, posé sur le plateau"
+  sketch plan on xy(bed) {
+    stem = stroke([[0.6, 0], [4, 0], [9.5, -3.4], [12.6, -9.5], [14.4, -16]], width: 2.4)
     outline = stem + ellipse(6, 10, center: [15.4, -20.5])
   }
   body = extrude(plan, 2.4)
+  // Embase ronde : 0,1 mm de jeu dans le trou de 3,45, la colle fluide le remplit. L'épaulement fixe la profondeur
+  sketch pin_plan on yz(-3.2) { outline = circle(d: 3.25) }
+  pin = extrude(pin_plan, 3.6)
+  sketch collar_plan on yz { outline = circle(d: 4.8) }
+  collar = extrude(collar_plan, 1.4)
+  tip = chamfer(edges(pin.start), 0.4)
+  sketch under_plan on xy(bed) { outline = rect(12, 12) }
+  under = cut(under_plan, depth: 3)
   frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame print_bed = place(body.bottom, at: [0, 0])
+  frame print_bed = place(body.bottom, at: [6, -4])
 }

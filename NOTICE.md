@@ -16,7 +16,7 @@ Copie lisible de l'onglet Build it. **Suivre les étapes dans l'ordre.** À gard
 - Clé hexagonale 2 mm, grande branche de 45 mm au moins, livrée avec l'imprimante Bambu Lab
 - Outils imprimés des plateaux 0 et 1
 - Ordinateur et téléphone
-- À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 34 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive, gant de ménage ou ballon de baudruche
+- À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 34 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive, petits élastiques fins (facultatif)
 - Foret HSS de 1,5 mm, dans son manche imprimé (0,60 €)
 
 Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
@@ -27,7 +27,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - Ce n'est pas un jouet. Petites pièces : hors de portée des enfants de moins de 3 ans et des animaux. Jamais sans la présence d'un adulte.
 - Prototype : rien n'a encore été construit ni essayé en vrai.
-- Seul arrêt d'urgence : la bascule rouge du dos. Le bouton vert allume ; un second appui peut éteindre.
+- Seul arrêt d'urgence : la bascule rouge du dos. Le bouton vert ne fait qu'allumer.
 - Les autres coupures sont censées agir. Seuls les essais plus loin le montreront.
 - Batterie débranchée pour souder, visser ou déplacer un fil. Jamais sans surveillance.
 - Avant la première mise sous tension : relecture du câblage par une personne qualifiée.
@@ -107,7 +107,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Rien d'autre sur la carte, batterie loin de la table. Câble USB livré avec l'ESP32.
 - Ouvrez firmware/hexapode/hexapode.ino. Carte « ESP32 Dev Module », port apparu au branchement, puis →.
 - « Connecting… » dure : tenez le bouton BOOT.
-- Moniteur série à 115200, bouton EN : « Scarabee, firmware v6.1 ». « ABSENT » est normal.
+- Moniteur série à 115200, bouton EN : « Scarabee, firmware v6.3 ». « ABSENT » est normal.
 - Notez le mot de passe Wi-Fi sur papier : robot fermé, il ne s'affiche plus.
 - Bon : le téléphone, sur le Wi-Fi « Scarabee », ouvre http://192.168.4.1. Sinon : firmware/README.md, §2.
 - Réglez la mise en veille du téléphone sur 10 min ou « jamais ». Écran éteint, la page se tait : après 10 s, le robot se couche et coupe ses servos.
@@ -134,7 +134,8 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - AWG20 rouge : bascule vers IN+ 20 cm, VIN 12, VOUT 8, W3 vers PCA 12, pont PCA 8, queue des genoux 7, pont W2–W3 4.
 - AWG20 noir : masse du 2808 vers W4 8 cm, W4 vers PCA 12, pont PCA 8, queue des genoux 7.
 - Dupont : 5 coupés au milieu (faisceau, signaux des 2 genoux droits), 3 coupés à 15 cm d'une fiche (VIN, GND, GPIO23 de l'ESP32).
-- Dupont sans fiche : A et B 12 cm, OFF 6 cm, 4 bouts de 6 cm.
+- Un des 5 donne une moitié de rechange. Le fil GND de l'ESP32 et le fil VIN : recoupez-les à 5 cm de la fiche, gardez le reste.
+- Dupont sans fiche : 2 fils du bouton vert 12 cm, OFF 6 cm, 4 bouts de 6 cm.
 - Écrivez W1, W2, W3 et W4 sur les bornes.
 
 ### 15. Soudures 1 à 4 : genoux droits
@@ -147,11 +148,11 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 16. Soudures 5 à 8 : le faisceau
 
-- 350, 3 s chacune. 4 torsades de 4 fils : 3V3, GND, SDA, SCL. Gaine 4,8.
-- Dans chacune : un demi-fil Dupont pour l'ESP32, un pour le PCA9685, un bout de 6 cm pour le MPU6050, un fil du câble du SEN0291.
+- 350, 3 s chacune. 4 torsades : 3V3, GND, SDA, SCL. Gaine 4,8.
+- Dans chacune : un demi-fil Dupont pour l'ESP32, un bout de 6 cm pour le MPU6050, un fil du câble du SEN0291. Et un demi-fil pour le PCA9685, sauf dans GND : cette carte prend sa masse à W4 seulement.
 - Câble du SEN0291 : gardez le bout au connecteur blanc. Suivez les lettres du module, pas les couleurs.
 - Étiquetez chaque fiche.
-- Bon : bip entre les 4 bouts d'une torsade, aucun bip entre deux torsades.
+- Bon : bip entre tous les bouts d'une torsade, aucun bip entre deux torsades.
 
 ### 17. Soudures 9 à 12 : le MPU6050
 
@@ -162,9 +163,9 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 18. Soudures 13 et 14 : le bouton vert
 
-- 350, 2 s chacune. Gaine 2,4 sur les fils A et B.
+- 350, 2 s chacune. Gaine 2,4 sur les 2 fils.
 - Passez chaque fil dans l'œil d'une cosse, repliez, soudez. Pas de sens.
-- Bon : bip entre A et B bouton appuyé, rien bouton relâché.
+- Bon : bip entre les 2 fils bouton appuyé, rien bouton relâché.
 
 ### 19. Soudures 15 et 16 : la bascule rouge
 
@@ -173,22 +174,22 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Bon : bip entre les cosses sur marche, rien sur arrêt. Marquez l'arrêt d'un O.
 - La cosse 1 sera refaite au montage : son fil doit traverser le Pygidium.
 
-### 20. Soudures 17 et 18 : l'alimentation de l'ESP32
+### 20. Soudures 17 à 19 : l'alimentation de l'ESP32
 
-- 350, 3 s chacune. À la suite : diode 1N5819, fusible réarmable, fil Dupont « VIN ».
-- La bande de la diode regarde le fusible réarmable.
-- Gaine partout, sauf les 11 derniers millimètres de l'autre patte de la diode.
-- Bon : bip du fusible réarmable à la fiche Dupont.
+- 350, 3 s chacune. À la suite : diode 1N5819, fusible réarmable, bout de 5 cm du fil « VIN ». La bande de la diode regarde le fusible réarmable.
+- Le second condensateur 470 µF : sa patte + dans la soudure du fil VIN. Sa patte côté bande (−) réunit les deux morceaux du fil « GND ».
+- Gaine partout, pattes du condensateur comprises, sauf les 11 derniers millimètres de l'autre patte de la diode.
+- Bon : bip de la bande de la diode à la fiche VIN ; aucun bip continu entre les fiches VIN et GND. À l'envers, ce condensateur peut éclater : bande vers GND, relisez.
 
-### 21. Soudures 19 à 25 : le Pololu 2808
+### 21. Soudures 20 à 26 : le Pololu 2808
 
 - 380, 3 s chacune. Fil dans trou. Lisez les noms imprimés.
 - AWG20 : rouge 12 cm dans VIN, rouge 8 cm dans VOUT, noir 8 cm dans GND.
-- Fins : A et B du bouton vert dans A et B, fil de 6 cm dans OFF.
-- Condensateur 470 µF : patte côté bande (−) dans le second trou GND, gainée.
-- Bon : aucun bip entre VIN et GND, VOUT et GND, OFF et GND. Un bip bref du condensateur est normal.
+- Fins : un fil du bouton vert dans A, le fil de 6 cm dans OFF. Rien dans B ni dans ON.
+- Condensateur 470 µF : patte côté bande (−) dans le second trou GND. L'autre fil du bouton : deux tours sur cette patte, à 5 mm de la carte, soudé, puis gaine. Entre A et la masse, le bouton ne fait qu'allumer.
+- Bon : bip entre A et GND bouton appuyé, rien relâché. Aucun bip entre VIN et GND, VOUT et GND, OFF et GND. Un bip bref du condensateur est normal.
 
-### 22. Soudures 26 et 27 : l'épissure OFF
+### 22. Soudures 27 et 28 : l'épissure OFF
 
 - 350, 4 s. D'abord la 330 Ω (orange, orange, marron) au bout du fil « GPIO23 » : 3 s, gaine 2,4.
 - Puis quatre brins torsadés : fil OFF, patte + du 470 µF, une patte de la 22 kΩ, l'autre patte de la 330 Ω. Gaine 4,8.
@@ -196,13 +197,13 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Bon : environ 22 kΩ entre cette patte et le fil OFF, environ 330 Ω entre OFF et la fiche GPIO23.
 - La coupure automatique repose sur cette épissure : tirez dessus deux fois.
 
-### 23. Soudures 28 à 31 : le PCA9685 et son condensateur
+### 23. Soudures 29 à 33 : le PCA9685 et son condensateur
 
 - 380, 3 s chacune. Au bout de la carte opposé au bornier : fil rouge de 8 cm dans V+, noir de 8 cm dans GND. L'autre bout ira dans le bornier.
 - Bon : aucun bip entre V+ et GND, ni entre V+ et VCC.
-- Condensateur 1000 µF : une 330 Ω (orange, orange, marron) en travers de ses deux pattes, juste sous le corps. 350, 3 s par patte. Coupez ce qui dépasse de la résistance.
-- Gaine 2,4 sur chaque patte, jusqu'à 8 mm du bout. Un tour de ruban isolant autour de la résistance.
-- Bon : environ 330 Ω entre les deux pattes. Sans elle, le condensateur garde sa tension après la coupure.
+- Condensateur 1000 µF : deux 330 Ω (orange, orange, marron) soudées bout à bout, puis en travers de ses deux pattes, juste sous le corps. 350, 3 s par soudure. Coupez ce qui dépasse.
+- Gaine 2,4 sur chaque patte, jusqu'à 8 mm du bout. Un tour de ruban isolant autour des résistances.
+- Bon : environ 660 Ω entre les deux pattes. Sans elles, le condensateur garde sa tension après la coupure.
 
 ### 24. Fixer le montage sur sa planche
 
@@ -247,19 +248,19 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - L'Étage : 2 vis M2×5, le 2808 enclenché.
 - W4, dans la main : noir MPX, noir du PCA9685, noir du 2808, queue noire des genoux, fil GND de l'ESP32 replié en deux. Enclenchez-la.
-- Bornier du PCA9685, petit tournevis plat. V+ : W3, pont rouge, + du 1000 µF avec sa résistance. GND : W4, pont noir, bande du 1000 µF.
+- Bornier du PCA9685, petit tournevis plat, brins torsadés, jamais étamés. V+ : W3, pont rouge, + du 1000 µF avec ses résistances. GND : W4, pont noir, bande du 1000 µF. Tirez sur chaque fil : celui de W4 est la seule masse de cette carte.
 - ESP32 : 3V3, GND, 21 vers SDA, 22 vers SCL, 23 vers l'épissure OFF, 27 vers OE, 25 genou avant droit, 26 genou arrière droit, VIN, GND. Ruban isolant sur VIN et GND.
-- PCA9685 : 3V3 sur VCC, jamais sur V+. SEN0291 : interrupteurs A0 sur 1, A1 sur 0.
-- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes), [schéma 4, ESP32 à enficher](CABLAGE.md#4-broches-de-lesp32-pour-enficher-les-fils).
+- PCA9685 : 3V3 sur VCC, jamais sur V+ ; rien sur sa broche GND avant. SEN0291 : interrupteurs A0 sur 1, A1 sur 0.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes), [schéma 4, ESP32](CABLAGE.md#4-broches-de-lesp32).
 
 ### 30. Contrôler sans batterie
 
 - Multimètre. Batterie débranchée, fusible retiré, aucun servo. Jamais le calibre 10 A.
 - Bornes W : pointe dans la petite fente d'essai.
 - Aucun bip : SDA et SCL, 3V3 et GND, VCC et V+. Entre W2 ou W3 et W4 : pas de bip continu. Bip franc entre W2 et W3.
-- Résistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. De W2 à W4, pointe rouge sur W2 : 250 à 350 Ω, c'est la résistance du 1000 µF.
+- Résistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. De W2 à W4, pointe rouge sur W2 : 500 à 700 Ω une fois la valeur stable, ce sont les résistances du 1000 µF.
 - De OFF à W2 : la valeur monte lentement. Après 30 s, environ 22 kΩ.
-- À l'œil, car aucune mesure ne le dit : bande des 2 condensateurs vers GND, bande de la 1N5819 vers l'ESP32.
+- À l'œil, car aucune mesure ne le dit : bande des 3 condensateurs vers GND, bande de la 1N5819 vers l'ESP32.
 - Une valeur anormale : arrêtez-vous et cherchez.
 - Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes).
 
@@ -267,7 +268,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - Obligatoire avant la première mise sous tension.
 - Montrez à une personne qualifiée le schéma et le tableau de specs/electronique.md, §1 et §3.
-- À regarder ensemble : polarités, fusible 5 A brun clair, diode 1N5819, noir du 2808 dans W4, bandes des condensateurs, brins qui dépassent, fils fins repliés.
+- À regarder ensemble : polarités, fusible 5 A brun clair, diode 1N5819, noir du 2808 dans W4, bouton vert entre A et la masse, bandes des 3 condensateurs, brins qui dépassent, fils fins repliés.
 - Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes).
 
 ### 32. Mesurer la polarité côté robot
@@ -281,15 +282,15 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - Lunettes, visage écarté, main sur la bascule. Fiches de l'ESP32 débranchées. Pointes sur W2 et W4.
 - Branchez la batterie, bascule sur marche : moins de 0,3 V.
-- Bouton vert : tension de la batterie pendant 1 à 6 s, puis chute seule sous 0,3 V en moins de 2 s. Immédiate : rebond ou second appui, attendez 30 s et recommencez.
-- Elle chute lentement : la 330 Ω du 1000 µF est coupée ou mal soudée.
+- Bouton vert : tension de la batterie pendant 1 à 6 s, puis chute seule sous 0,3 V en moins de 4 s. Elle chute aussitôt : attendez 30 s et recommencez.
+- Elle met plus de 4 s : une 330 Ω du 1000 µF est coupée ou mal soudée.
 - Elle ne chute pas : bascule sur arrêt, vérifiez la 22 kΩ et le fil OFF. Ne continuez pas.
 - Odeur, fumée ou chaleur : bascule rouge, puis débranchez la batterie.
 
 ### 34. Essai avec l'ESP32, sans servo
 
 - Bascule sur arrêt, batterie et USB débranchés. Rebranchez l'ESP32, relisez chaque nom, ruban isolant sur VIN et GND.
-- Multimètre : bip de 3V3 à VCC du PCA9685 et de GND à W4. Aucun bip continu de VIN à 3V3, de VIN à GND, de 3V3 à GND.
+- Multimètre : bip de 3V3 à VCC du PCA9685, de VIN à la bande de la 1N5819, de GND à W4. Aucun bip continu de VIN à 3V3, de VIN à GND, de 3V3 à GND.
 - Alors seulement : batterie, attendez 30 s, marche, bouton vert.
 - W2–W4 et W3–W4 restent à la tension de la batterie, à 0,1 V près.
 - ESP32 : 5,9 à 6,6 V sur VIN, 3,2 à 3,4 V sur 3V3.
@@ -298,16 +299,16 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 ### 35. Essayer toutes les coupures
 
 - Aucun servo. Pointes sur W2 et W4. Attendez 30 s avant chaque rallumage.
-- 1. Tenez le bouton EN de l'ESP32 : sous 0,3 V en moins de 8 s. Sur la planche seulement.
-- 2. Page, « Essais de coupure », « Couper toute l'alimentation » : moins de 2 s.
-- 3. « Essai carte muette », puis « Essai programme bloqué » : moins de 8 s chacun.
+- 1. Tenez le bouton EN de l'ESP32 : sous 0,3 V en moins de 10 s. Sur la planche seulement.
+- 2. Page, « Essais de coupure », « Couper toute l'alimentation » : moins de 4 s.
+- 3. « Essai carte muette », puis « Essai programme bloqué » : moins de 10 s chacun.
 - 4. Bascule rouge : aussitôt. Puis, bascule sur arrêt et câble USB branché : moins de 0,5 V dans la première minute.
 - Une seule échoue : bascule rouge, n'allez pas plus loin.
 
 ### 36. Essayer le fil VIN débranché
 
 - Aucun servo, tous les modules branchés. Bascule sur arrêt, ôtez le ruban de VIN, rallumez, puis retirez la seule fiche VIN.
-- Bon : W2–W4 sous 0,3 V en moins de 10 s.
+- Bon : W2–W4 sous 0,3 V en moins de 12 s.
 - Sinon : bascule rouge. C'est possible avec un câblage juste.
 - Le robot reste utilisable si vous basculez dès que la page ou la lampe de l'ESP32 s'éteint.
 - Bascule sur arrêt, remettez la fiche et son ruban isolant. La bascule rouge reste le seul arrêt d'urgence.
@@ -358,7 +359,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 ### 42. Imprimer le plateau 3
 
 - Fichier impression/3-robot-petg-pattes.3mf, PETG. Supports : Tibias seulement.
-- « XY hole compensation » : votre valeur sur les 6 Flasques roulement, 0 sur les autres.
+- « XY hole compensation » : votre valeur sur les 6 Flasques roulement, 0 sur les autres. Gardez leurs 3 parois : ils portent les pivots.
 - Bon : 6 Tibias, 6 Flasques palonnier, 6 Flasques roulement.
 
 ### 43. Imprimer le plateau 4
@@ -382,9 +383,10 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 ### 46. Imprimer le plateau 6
 
 - Fichier impression/6-robot-petg-patins-antennes.3mf, PETG, sans supports. Pas de PLA pour les Patins : il casserait.
-- 6 Patins, 2 de rechange, et 2 Antennes. Ne les tournez pas sur le plateau : couché, le Patin a ses fils dans le sens de sa lame.
-- Bon : entre deux doigts, la semelle du Patin remonte de 1 mm environ, bute, puis revient. Une lame blanchie ou fendue : prenez un rechange.
-- Semelles : 6 morceaux de 6 × 8 mm coupés dans un gant de ménage ou un ballon de baudruche. Lunettes. Une petite goutte de colle cyanoacrylate, seulement sur le bossage rond sous le Patin, puis le morceau à plat. Pas de colle sur la lame : elle durcirait. Sans semelle, le PETG peut glisser.
+- 6 Patins, 2 de rechange, 2 Antennes, 2 de rechange. Ne les tournez pas sur le plateau : couché, le Patin a ses fils dans le sens de son anneau.
+- Libérez la semelle : poussez-la une fois vers le manchon, sans forcer. Collée par un fil : cutter dans la fente, lunettes.
+- Bon : entre deux doigts, elle remonte tout droit de 0,9 mm, bute, revient, et ne sort pas quand on tire. Anneau blanchi ou fendu : prenez un rechange.
+- Facultatif, s'il glisse : un élastique fin (1 à 1,5 mm), un tour serré autour de l'anneau de chaque côté de la semelle, sur les 6 pieds. Pas de colle : elle bloquerait l'anneau.
 
 ## Montage
 
@@ -422,9 +424,9 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 - 1 écrou frein M3 dans le Moyeu, Moyeu par l'intérieur, puis la fiche dans son trou, 2 Cales, servo MG90S.
 - 2 vis M2×8 : tournevis PH0 ou PH1.
-- Patin : une goutte de colle dans le trou, enfoncez-le à fond, le dos rond de la lame vers l'arrière du robot. Ses deux joues encadrent le bout carré du Tibia. Pas de colle sur la lame.
-- Aussitôt, 1 vis M2×8 dans son petit trou, tête vers l'extérieur, jusqu'à toucher : elle passe devant le bourrelet et le retient. Ne forcez pas.
-- Bon : après 10 min, le Patin ne vient pas en tirant fort et ne tourne pas.
+- Patin : enfoncez-le à fond, sans colle, ses deux joues autour du bout carré du Tibia. Il est symétrique : les deux sens sont bons. Il n'entre pas : grattez son logement au cutter.
+- 1 vis M2×8 dans son petit trou, tête vers l'extérieur, jusqu'à toucher : elle passe devant le bourrelet et le retient. Ne forcez pas. Pour le changer, il suffira de l'ôter.
+- Bon : le manchon du Patin ne vient pas en tirant fort et ne tourne pas ; la semelle remonte et revient.
 - Dessin : [le Patin monté](images/patin.png).
 
 ### 52. Visser les palonniers sur le Flasque
@@ -454,7 +456,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 55. Assembler les cinq autres pattes
 
-- Mêmes gestes. Droites : pièces en miroir, gabarit D. Les 6 Patins sont identiques, dos rond toujours vers l'arrière.
+- Mêmes gestes. Droites : pièces en miroir, gabarit D. Les 6 Patins sont identiques.
 - Par patte : 7 vis M2×8, 4 M2×5, 2 M3×8, 1 M3×12, 3 écrous frein, 2 vis d'axe.
 - Il reste 6 Capuchons et 6 vis M3×8 pour les hanches.
 - Bon : chaque articulation bouge lentement à la main, sans frottement, câble libre.
@@ -517,9 +519,9 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 
 ### 63. Poser le Pygidium
 
-- Plaque toujours à l'envers. Pygidium par-dessous, ses 2 creux sur les têtes des vis des Colonnes.
-- 2 vis M3×12 par l'intérieur : clé hexagonale 2 mm.
-- Elles taillent leur filet dans le plastique : arrêtez dès que ça serre.
+- Plaque toujours à l'envers. 2 écrous frein M3 d'abord : glissez-les à la main dans les 2 fentes du Pygidium, nylon vers le haut du robot, jusqu'au fond.
+- Pygidium par-dessous, ses 2 creux sur les têtes des vis des Colonnes.
+- 2 vis M3×12 par l'intérieur : clé hexagonale 2 mm. Elles prennent dans les écrous, puis forcent un peu dans le nylon : c'est normal. Arrêtez dès que ça serre.
 - Bon : aucun jour entre le Pygidium et la plaque.
 
 ### 64. Attacher SEN0291 et porte-fusible
@@ -606,22 +608,24 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 ### 74. Visser le PCA9685 et son condensateur
 
 - Fiches des servos vers l'extérieur gauche, connecteur à 6 broches vers l'avant. 4 vis M2×5 : tournevis PH0 ou PH1.
-- Les 18 fiches restent dehors, étiquettes visibles. Bornier, petit tournevis plat. V+ : fil de W3, pont rouge, + du 1000 µF. GND : fil de W4, pont noir, bande du 1000 µF.
-- À l'envers, ce condensateur peut éclater : comparez à votre photo de la planche.
+- Les 18 fiches restent dehors, étiquettes visibles. Bornier, petit tournevis plat. V+ : fil de W3, pont rouge, + du 1000 µF. GND : fil de W4, pont noir, bande du 1000 µF. Brins torsadés, jamais étamés.
+- Condensateur debout à côté du bornier, pattes pliées, jamais au-dessus : il gênerait la coque. À l'envers, il peut éclater : comparez à votre photo.
+- Tirez sur chaque fil. Celui de W4 est la seule masse des servos : bip de W4 à une broche GND de servo.
 - Bon : aucun câble écrasé dessous, les deux pattes ne se touchent pas.
 - Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
-### 75. Brancher, puis retourner l'ESP32
+### 75. Visser, puis brancher l'ESP32
 
-- Noms cachés une fois la carte retournée : dessin dans specs/electronique.md, §3. Composants vers vous, enfichez : VIN, GND, 3V3, GND, 21, 22, 23, 25, 26, 27.
-- Relisez deux fois : 3V3 et VIN sont voisins des GND. Ruban isolant sur les fiches VIN et GND.
-- Retournez la carte, broches en haut, prise USB vers l'arrière. 4 vis M2×5 : tournevis PH0 ou PH1.
-- Bon : aucune fiche ne s'est soulevée.
-- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 4, ESP32 à enficher](CABLAGE.md#4-broches-de-lesp32-pour-enficher-les-fils) composants vers vous, puis [schéma 5, ESP32 retourné](CABLAGE.md#5-broches-de-lesp32-une-fois-la-carte-retournée) pour contrôler.
+- Carte retournée : composants dessous, broches vers vous, prise USB vers l'arrière. 4 vis M2×5 : tournevis PH0 ou PH1.
+- Un seul dessin, la carte vue exactement ainsi : CABLAGE.md, §4. D'abord, comparez-le aux noms imprimés sur votre carte.
+- Pâte adhésive au dos de la carte, entre les deux rangées : couchez-y le 470 µF de VIN, pattes gainées vers l'avant.
+- Enfichez dans l'ordre : 3V3, GND, 21, 22, 23, puis VIN, GND, 27, 26, 25. Ruban isolant sur les fiches VIN et GND.
+- Bon : 3V3 et VIN sont voisins des GND. Contrôlez au multimètre avant toute batterie : bip de 3V3 à VCC du PCA9685 et de VIN à la bande de la 1N5819, aucun bip de 3V3 à VIN ni de 3V3 à GND.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 4, ESP32](CABLAGE.md#4-broches-de-lesp32).
 
 ### 76. Relier le faisceau et OE
 
-- PCA9685, connecteur avant : GND, SCL, SDA, et 3V3 sur VCC. Rien sur V+.
+- PCA9685, connecteur avant : SCL, SDA, et 3V3 sur VCC. Rien sur V+ ni sur GND : sa masse vient de W4.
 - GPIO27 de l'ESP32 vers OE : un fil Dupont entier.
 - Rangez les 4 torsades entre les cartes, sans les coincer sous une vis.
 - Bon : bip de VCC à 3V3, aucun bip de VCC à V+.
@@ -632,26 +636,27 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Visière devant. Bouton vert à canon fileté : corps derrière la Tête, canon vers l'avant, écrou devant, serré à la main.
 - Bouton à collerette, écrou derrière : bon aussi. Dessoudez ses 2 fils, passez-les par la Visière et la Tête, ressoudez à 5 cm du plastique, serrez l'écrou.
 - Mandibules : tenon dans son logement, 2 vis M3×8 par-dessus, clé hexagonale 2 mm.
-- Orbites enclenchées dans les flancs. LED facultatives, non comptées dans les achats. Antennes : la tige dans son trou, elle sera collée.
+- Orbites enclenchées dans les flancs. LED facultatives, non comptées dans les achats. Antennes : la tige ronde dans son trou, jusqu'à l'épaulement. Elle sera collée.
 - Bon : rien ne tourne ni ne bouge.
 
 ### 78. Coller, puis tirer sur chaque petite pièce
 
 - Colle cyanoacrylate, une goutte : chaque Antenne, chaque Orbite. Lunettes, pas de colle sur les doigts.
-- Après 10 min, tirez doucement sur les 2 Antennes, puis fort sur les 2 Orbites, les 6 Patins et les 18 Capuchons.
-- Une pièce vient : recollez. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.
+- Après 10 min, tirez doucement sur les 2 Antennes et les 6 Patins, puis fort sur les 2 Orbites et les 18 Capuchons.
+- Une pièce vient : recollez, ou resserrez la vis du Patin. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.
 - Bon : aucune ne bouge. Un enfant ou un animal pourrait les avaler.
 
 ### 79. Visser la Tête
 
-- Rangez les fils A et B derrière la Tête, au-dessus de la plaque.
+- Rangez les 2 fils du bouton derrière la Tête, au-dessus de la plaque.
 - 2 vis M3×12 à travers ses pattes, dans les Colonnes avant : clé hexagonale 2 mm.
 - Bon : la Tête ne bascule pas, le bouton clique.
 
 ### 80. Refaire les contrôles sans batterie
 
 - Batterie loin, bascule sur arrêt, aucun servo branché. Le fusible reste en place. Reprenez « Contrôler sans batterie », ligne par ligne.
-- En plus : bip du − de la prise verte à W4, aucun bip entre son + et son −.
+- Obligatoire, sur l'ESP32 retourné : bip de 3V3 à VCC du PCA9685, bip de VIN à la bande de la 1N5819, aucun bip de 3V3 à VIN.
+- En plus : bip de W4 à une broche GND de servo et au − de la prise verte, aucun bip entre son + et son −.
 - Puis nouvelle relecture par une personne qualifiée.
 
 ### 81. Refaire les essais électriques
@@ -659,7 +664,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Robot sur le Tréteau, servos débranchés, batterie à côté, bascule sur arrêt. Lunettes, visage écarté.
 - Batterie seule : +6,4 à +6,8 V à sa prise verte, pointe rouge sur le +. Bascule sur arrêt, branchez-la : W2–W4 sous 0,3 V.
 - Bascule sur marche, bouton vert. Page : tension juste, capteurs présents.
-- Page, « Essais de coupure », les trois : tout s'éteint, lampe comprise, en moins de 8 s. Attendez 30 s entre deux. Puis la bascule.
+- Page, « Essais de coupure », les trois : tout s'éteint, lampe comprise, en moins de 10 s. Attendez 30 s entre deux. Puis la bascule.
 - Une seule échoue : bascule rouge, ne branchez aucun servo. Notez-le : rallumé, le robot accepterait quand même de marcher.
 - Bascule sur arrêt, batterie débranchée.
 
@@ -686,7 +691,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Rallonges coupées : rouges et noirs déjà réunis dans W3 et W4. Signal du genou avant : GPIO25. Genou arrière : GPIO26.
 - Fil marron côté GND.
 - Bon : aucun câble tendu, rien ne dépasse du bord de la plaque.
-- Dessin : [schéma 3, servos](CABLAGE.md#3-où-brancher-les-18-servos), [schéma 5, ESP32 retourné](CABLAGE.md#5-broches-de-lesp32-une-fois-la-carte-retournée).
+- Dessin : [schéma 3, servos](CABLAGE.md#3-où-brancher-les-18-servos), [schéma 4, ESP32](CABLAGE.md#4-broches-de-lesp32).
 
 ### 85. Loger la batterie
 
@@ -720,8 +725,8 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - « Alimenter » : ventre posé, les pieds restent à 2 mm du sol. Glissez une bande sous chacun, dans l'axe de la patte. Retirez les mains, puis « Se lever ».
 - Robot immobile : tirez chaque bande de 1 cm, doucement, doigts à plat, loin des pattes.
 - Elle file sans frotter : page, « Mise à niveau des pieds », « descendre » cette patte. Elle est coincée bien plus fort que les autres : « monter ».
-- Un appui = 0,2 mm. Faites deux tours, jusqu'à six frottements semblables, puis « Enregistrer » avant l'ARRÊT. Deux minutes sans appui, ou 10 s d'écran éteint : il se couche, relevez-le, rien n'est perdu.
-- Un pied 1 mm trop court ne porte rien, et ses voisins calent. Plus de 10 appuis sur une patte : reprenez ses neutres au gabarit.
+- Un appui = 0,2 mm, la page fait le compte. Faites deux tours, jusqu'à six frottements semblables, puis « Enregistrer » avant l'ARRÊT. Deux minutes sans appui, ou écran éteint : il se couche, relevez-le.
+- Un pied 1 mm trop court ne porte rien, et ses voisins calent. Six appuis au plus dans un sens : au bout, reprenez les neutres de cette patte au gabarit.
 
 ### 89. Régler les seuils au sol
 
@@ -751,4 +756,4 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Après usage : bascule sur arrêt, batterie sortie par la Porte, sangles desserrées par-dessous, prises coiffées, loin du métal et des enfants. Posez le robot à deux mains, jamais de haut, rien dessus.
 - Laissez refroidir, puis chargez : hors du robot, curseur relu sur LiFe, 1 A, sans vous absenter. Lampe verte, avant de débrancher : 7,1 à 7,3 V, comme la première fois.
 - Après une chute : sortez et regardez la batterie. Gonflée, percée ou chaude : ne la chargez plus, point de collecte.
-- Chaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins (lame blanchie ou fendue : remplacez-le), leurs semelles, les câbles aux articulations.
+- Chaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins (anneau blanchi ou fendu, semelle usée : une vis à ôter, un rechange), les câbles aux articulations.

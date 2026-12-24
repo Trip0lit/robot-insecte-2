@@ -4,7 +4,7 @@ part "Volume des élytres" {
   material "PLA"
   param k: ratio = 0.888 "Échelle (mm par pixel de l'image)"
   param base: length = 17 "Bas de la coque"
-  param ridge: length = 39 "Hauteur de l'arête"
+  param ridge: length = 43 "Hauteur de l'arête"
   param grow: length = 0.4 "Jeu"
   let wf = 43.6 + grow / k
   let wide = 46.2 * k + grow
