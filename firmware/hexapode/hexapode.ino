@@ -1,4 +1,4 @@
-// Scarabee hexapode 18 DDL, version 6 : ESP32 + PCA9685 + MPU6050 + SEN0291 (INA219) + Pololu 2808.
+// Scarabee hexapode 18 DDL, version 6.1 : ESP32 + PCA9685 + MPU6050 + SEN0291 (INA219) + Pololu 2808.
 // Cablage : specs/electronique.md. Aucune bibliotheque a installer. Carte : "ESP32 Dev Module", coeur esp32 2.0.17.
 // Regles de surete : au demarrage, aucune impulsion n'est envoyee aux servos (/OE haut). Un redemarrage anormal coupe tout.
 // Toute panne (batterie, courant, inclinaison, bus I2C, blocage logiciel) coupe les impulsions et reste verrouillee.
@@ -143,7 +143,7 @@ static void tenirCoupe(int niveau) {                  // commande affaiblie avan
 // Seule la surintensite coupe d'abord : le motif est alors ecrit pendant que la carte vit encore, sans garantie.
 static void eteindre(const char* m, bool dabord = false) {
   couper(); eteint = true; muet = false; tEteint = maintenant; motifPanne = m; change(PANNE);
-  if (dabord) tenirCoupe(HIGH);
+  if (dabord) tenirCoupe(HIGH); else pinMode(PIN_COUPE, INPUT);   // broche relachee pendant l'ecriture : si elle bloque, le 2808 est cense couper seul en 2 a 6 s
   prefs.putString("fin", m); tenirCoupe(HIGH); Serial.printf("EXTINCTION : %s\n", m);
 }
 static const char* redemarrageAnormal() {             // le programme s'est bloque ou l'alimentation s'est effondree
@@ -156,6 +156,7 @@ static const char* redemarrageAnormal() {             // le programme s'est bloq
 }
 
 // ---------- sequences lentes
+static const char LIAISON_PERDUE[] = "liaison perdue 10 s (écran du téléphone en veille ?) : moteurs coupés";
 static const char ATTENTE_COURANT[] = "contrôle du courant, le joystick répond dans 2 s";
 static void seLever(float t) {                        // 1) presse au sol, 2) monte, 3) ramene les pattes une par une
   float z = -(H_VENTRE - DECOLLE) - DECOLLE * borne(t, 0, 1) - (H_DEBOUT - H_VENTRE) * borne((t - 1) / 2.0f, 0, 1);
@@ -219,7 +220,7 @@ static void tacheCommande(void*) {
     portENTER_CRITICAL(&verrou); auto c = cde; cde.ordre = RIEN; cde.trimL = -1; portEXIT_CRITICAL(&verrou);
     const uint32_t t = maintenant = millis();         // lue apres la copie : t >= c.t
     bool actif = etat != COUPE && etat != PANNE;
-    if (stopImmediat || c.ordre == O_STOP) { stopImmediat = false; couper(); motifPanne = memcmp(trimServo, trimGarde, sizeof trimGarde) ? "décalages non enregistrés : effacés par l'ARRÊT" : ""; change(COUPE); actif = false; c.trimL = -1; memcpy(trimServo, trimGarde, sizeof trimServo); }   // un decalage d'essai ne survit pas a l'ARRET
+    if (stopImmediat || c.ordre == O_STOP) { stopImmediat = false; couper(); if (!averti && !muetRate) motifPanne = memcmp(trimServo, trimGarde, sizeof trimGarde) ? "décalages non enregistrés : effacés par l'ARRÊT" : ""; change(COUPE); actif = false; c.trimL = -1; memcpy(trimServo, trimGarde, sizeof trimServo); }   // un decalage d'essai ne survit pas a l'ARRET ; l'alerte « la coupure n'a pas agi » reste affichee
 
     // surveillances
     float volts = vbat; if (inaOk) erreursIna = lireCourant(volts) ? 0 : erreursIna + 1;
@@ -296,6 +297,9 @@ static void tacheCommande(void*) {
     const bool aNiveau = etat == VENTRE || (etat == DEBOUT && marche.immobile());   // mise a niveau des pieds : demi-degres, robot alimente et immobile
     if (c.ordre == O_SAUVER && (etat == COUPE || etat == CENTRAGE || aNiveau)) { prefs.putBytes("trim", trimServo, sizeof trimServo); memcpy(trimGarde, trimServo, sizeof trimGarde); }
     if (c.ordre == O_SENS && (etat == COUPE || etat == CENTRAGE)) { sensOk = true; prefs.putUInt("sens", empreinteSens()); }
+    if ((c.ordre == O_CENTRER || c.ordre == O_SAUVER || c.ordre == O_SENS) && etat == PANNE && !eteint && !muet && !muetRate) {   // ne plus les ignorer en silence
+      static char refusPanne[230]; if (motifPanne != refusPanne) { snprintf(refusPanne, sizeof refusPanne, "refus : ARRÊT d'abord. Panne : %s", motifPanne); motifPanne = refusPanne; }
+    }
     const bool vit = etat != COUPE && etat != PANNE;
     if (c.ordre == O_ENLAIR) { if (vit) motifPanne = "refus : moteurs coupés d'abord"; else if (etat == COUPE) { enLair = true; motifPanne = "essai pattes en l'air : robot sur son support, puis Alimenter"; } }
     if (c.ordre == O_COURANT) {                       // reglage guide : ventre au sol ou debout, selon la position du robot. Borne des deux cotes
@@ -324,11 +328,11 @@ static void tacheCommande(void*) {
       else if (c.ordre == O_USINE) { usine(); for (const char* k : { "sens", "tsens", "trim", "ech90", "ech92", "mhz", "iventre", "idebout", "imarche" }) { prefs.remove(k); esp_task_wdt_reset(); } motifPanne = "réglages d'usine : refaites toute la calibration"; }
       else if (surUsb) motifPanne = "refus : pas de batterie, il n'y a rien à couper";
       else if (c.ordre == O_FIGER) {                  // le programme cesse vraiment de tourner, GPIO23 reste tenue : seul le chien de garde peut agir
-        couper(); motifPanne = "essai : programme bloqué exprès. Encore allumé après 6 s : basculez l'interrupteur rouge"; change(PANNE);
+        couper(); motifPanne = "essai : programme bloqué exprès. Encore allumé après 8 s : basculez l'interrupteur rouge"; change(PANNE);
         publie();
         BOUCLE_MORTE();
       } else {                                        // O_MUET : plus personne ne tient la broche OFF, comme une carte figee ou maintenue en remise a zero
-        couper(); prefs.putString("fin", "essai carte muette"); muet = true; tMuet = t; pinMode(PIN_COUPE, INPUT); motifPanne = "essai : broche OFF relâchée. Tout doit s'éteindre en moins de 6 s"; change(PANNE);
+        couper(); prefs.putString("fin", "essai carte muette"); muet = true; tMuet = t; pinMode(PIN_COUPE, INPUT); motifPanne = "essai : broche OFF relâchée. Tout doit s'éteindre en moins de 8 s"; change(PANNE);
       }
     }
     if (c.trimL >= 0 && etat != COUPE && etat != CENTRAGE && !(aNiveau && fabsf(c.trimD) <= TRIM_DEBOUT + .01f)) { c.trimL = -1; if (etat != PANNE) motifPanne = aNiveau ? "refus : robot alimenté, un demi-degré à la fois" : "refus : attendez que le robot soit immobile"; }
@@ -352,7 +356,7 @@ static void tacheCommande(void*) {
       case AMORCE:                                    // une patte toutes les 250 ms : limite l'appel de courant
         for (int l = 0; l < NLEG; l++) if (te > 0.25f * l) patteActive[l] = true;
         suivre(marche.pied, 60); if (te > 0.25f * NLEG + 0.5f) change(VENTRE); break;
-      case VENTRE: suivre(marche.pied, 60); if (!lie && silence > LIAISON_COUCHER_MS) { couper(); change(COUPE); } break;
+      case VENTRE: suivre(marche.pied, 60); if (!lie && silence > LIAISON_COUCHER_MS) { couper(); change(COUPE); motifPanne = LIAISON_PERDUE; } break;
       case MONTE: seLever(te); suivre(marche.pied, 120); break;
       case DESCEND: seCoucher(te); if (etat == DESCEND) suivre(marche.pied, 120); break;
       case DEBOUT: {
@@ -360,10 +364,10 @@ static void tacheCommande(void*) {
         bool ok = lie && courantVu && t - tBas <= 2000 && !controle && chauffe < CHAUFFE_MAX; float k = vbat < VBAT_ALERTE ? 0.5f : 1.0f;
         float vx = ok ? c.x * 60 * k : 0, vy = ok ? c.y * 40 * k : 0, wz = ok ? c.w * 0.6f * k : 0;
         marche.pas(PERIODE_MS / 1000.0f, vx, vy, wz); suivre(marche.pied, VIT_ART_MAX);
-        if (!lie && silence > LIAISON_COUCHER_MS && marche.immobile()) change(DESCEND);
+        if (!lie && silence > LIAISON_COUCHER_MS && marche.immobile()) { motifPanne = LIAISON_PERDUE; change(DESCEND); }
         break; }
       case CENTRAGE: {                                // servo par servo, a 1500 us + decalage
-        if (!lie && silence > LIAISON_COUCHER_MS) { couper(); change(COUPE); break; }
+        if (!lie && silence > LIAISON_COUCHER_MS) { couper(); change(COUPE); motifPanne = LIAISON_PERDUE; break; }
         if (t - tCentre > CENTRAGE_MS || t - tEtat > CENTRAGE_MAX_MS) { couper(); motifPanne = "centrage coupé : temps écoulé"; change(COUPE); break; }
         int k = min((int)(te / 0.15f), NLEG * NJOINT); for (int i = 0; i < k; i++) envoie(i / NJOINT, i % NJOINT, montage(i / NJOINT, i % NJOINT)); break; }
       default: break;

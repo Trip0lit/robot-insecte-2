@@ -11,6 +11,7 @@ Les mêmes liaisons, dessinées : [`CABLAGE.md`](../CABLAGE.md).
 ```
 Batterie LiFe 2S ─ prise MPX ─[W1]─ fusible 5 A ─ bascule rouge ─ IN+ [SEN0291] IN− ─ VIN [Pololu 2808] VOUT ─[W2]
 [W2] ─ pont de fil rouge ─[W3] ─ PCA9685 V+  (et queue rouge des 2 genoux droits)
+PCA9685 V+ ─ 1000 µF ─ masse, avec 330 Ω en travers de ses pattes : vide la tension après la coupure
 [W2] ─ 1N5819 ─ RUEF090 (0,9 A) ─ fiche Dupont ─ ESP32 VIN
 [W2] ─ 22 kΩ ─ broche OFF du 2808 ─ 330 Ω ─ GPIO23          OFF ─ 470 µF ─ masse
 [W4] masse : batterie −, PCA9685, 2808, ESP32, queue noire des 2 genoux droits.  Vis GND du SEN0291 : libre
@@ -29,6 +30,7 @@ Batterie LiFe 2S ─ prise MPX ─[W1]─ fusible 5 A ─ bascule rouge ─ IN+ 
   - Courant renvoyé par les servos : la batterie l'absorbe. La 1N5819 isole toujours l'ESP32.
   - Repli si des MG90S chauffent ou lâchent : une diode Schottky de 8 A au moins à la place du pont, bande vers W3. Pas deux petites en parallèle.
 - **RUEF090** : fusible réarmable de l'ESP32, 0,9 A à 23 °C, environ 0,65 A à 60 °C (extrait de fiche). Le RXEF050 de la v5 tombait vers 0,3 A à chaud, moins que les pointes Wi-Fi.
+- **330 Ω en travers du 1000 µF** : quand le 2808 coupe, rien d'autre ne vide ce condensateur. Sans elle, W2 garderait plusieurs volts pendant des minutes (calculé), et la 22 kΩ rechargerait OFF : le bouton vert pourrait ne plus tenir. Avec elle : sous 0,3 V en 1,0 à 1,3 s. Elle tire 20 mA et chauffe de 0,13 W, 0,16 W au plus, pour une résistance de 0,25 W.
 - **330 Ω entre GPIO23 et OFF** : limite à 10 mA ce que la broche reçoit du condensateur de 470 µF, au lieu de plus de 100 mA sans elle.
 - **Seuils (sous charge)** : armement de 6,3 à 6,8 V ; vitesse réduite < 6,1 V ; se couche < 5,8 V pendant 2 s ; coupe net < 5,5 V ; moteurs coupés et < 6,0 V pendant 30 s : tout s'éteint.
 
@@ -58,7 +60,7 @@ W1 à W4 = bornes à leviers Wago 221-415. Dénuder à 11 mm, un fil par trou, t
 | 10 | Prise MPX, − | **W4** | noir du cordon |
 | 11 | W4 | PCA9685, bornier **GND** | AWG20 noir |
 | 12 | PCA9685, bornier V+ et GND | PCA9685, trous V+ et GND **du bout opposé** | AWG20 rouge et noir |
-| 13 | Condensateur 1000 µF, + et − (**bande = − = GND**, à vérifier à l'œil) | PCA9685, bornier V+ et GND, avec les fils 9 et 11 | pattes gainées |
+| 13 | Condensateur 1000 µF, + et − (**bande = − = GND**, à vérifier à l'œil) | PCA9685, bornier V+ et GND, avec les fils 9 et 11 | pattes gainées ; **330 Ω soudée en travers des deux pattes**, sous le corps |
 | 14 | W2 | ESP32 **VIN** | 1N5819 (bande côté ESP32, patte gainée jusqu'à 11 mm du bout), RUEF090, fil Dupont |
 | 15 | W4 | ESP32 **GND** | fil Dupont, un bout dénudé |
 | 16 | 2808, **A** et **B** | Bouton vert, 2 cosses | AWG26, sans polarité |
@@ -171,7 +173,7 @@ Volumes libres calculés pour une jonction de 9 × 7 × 34 mm, coque fermée. C�
 | Programme bloqué | chien de garde (3 s), redémarrage, puis coupure totale | 3,6 s simulé pour l'essai de la page ; démarrage réel non mesuré |
 | Bouton ARRÊT de la page | impulsions coupées dès que la connexion arrive, sur un port séparé | 40 ms au plus après réception ; Wi-Fi en plus, non mesuré ; **aucun effet si la liaison est tombée** |
 | Doigt levé, appel, onglet caché | vitesse nulle envoyée aussitôt | 0,2 s (simulé) |
-| Liaison perdue | la marche s'arrête ; après 10 s il se couche et coupe | 1 s |
+| Liaison perdue, **écran du téléphone en veille** | la marche s'arrête ; après 10 s il se couche et coupe, et la page dit pourquoi | 1 s |
 | 1 servo bloqué, au centrage, ventre au sol ou debout immobile | impulsions coupées | 2,2 à 2,7 s (simulé) ; 5 s s'il l'est dès l'armement |
 | 1 servo bloqué en marche | courant à moins de 0,25 A du seuil pendant 2 s : pose de contrôle aussitôt. Sinon à la pose suivante, toutes les 20 s de marche | 8 s (simulé), environ 26 s au pire (calculé) |
 | 1 servo bloqué pendant « Se lever » | vu une fois debout ; impulsions coupées | environ 11 s (calculé) |
@@ -209,11 +211,11 @@ D'autres valeurs de 22 kΩ et de 470 µF ne suffisent pas : la résistance du 3,
 Tout est fixé sur une planche sèche. Lunettes, visage écarté, main sur la bascule rouge.
 
 1. **Batterie débranchée** : toutes les mesures de continuité de `sans_outils_v4.md`, §5, et le sens des condensateurs **à l'œil**. Puis, sur la planche, cordon branché, **fusible retiré** : +6,4 à +6,8 V entre W1 et W4. Dans le robot, W1 et le fusible sont hors d'atteinte : fusible posé avant d'attacher son Berceau, polarité contrôlée au bip pendant le câblage, puis batterie seule à sa prise et W2–W4 sous 0,3 V, bascule sur arrêt.
-2. **Sans ESP32 ni servo** : bouton vert, W2 monte à la tension de la batterie puis **retombe seul en 1 à 6 s**. Chute immédiate : rebond ou second appui, attendre 30 s et recommencer. S'il reste allumé : 22 kΩ ou fil OFF mal branché. Ne pas continuer.
-3. **Avec l'ESP32 programmé**. Avant d'allumer, batterie et USB débranchés : bip de 3V3 à VCC du PCA9685 et de GND à W4 ; aucun bip continu de VIN à 3V3, de VIN à GND, de 3V3 à GND. Puis W2 reste. Tenir le bouton **EN/RST** : tout s'éteint en moins de 6 s. **Sur la planche seulement** : dans le robot, ce bouton est sous la carte.
-4. **Page, « Essais de coupure », les trois** : « Couper toute l'alimentation » (moins de 1 s) ; « Essai carte muette », qui relâche GPIO23 (moins de 6 s) ; « Essai programme bloqué », qui fige vraiment le programme jusqu'au chien de garde (moins de 6 s). **À refaire robot monté, puis une fois par mois** : ils remplacent l'essai EN. Attendre 30 s entre deux. Encore allumé après 10 s : bascule rouge, ne plus utiliser le robot. **Seulement sur batterie** : USB branché, ou capteur de courant absent, la page refuse ces essais.
+2. **Sans ESP32 ni servo** : bouton vert, W2 monte à la tension de la batterie, coupe seul **après 1 à 6 s**, puis passe sous 0,3 V en moins de 2 s. Chute lente : la 330 Ω du 1000 µF est coupée ou mal soudée. Chute immédiate : rebond ou second appui, attendre 30 s et recommencer. S'il reste allumé : 22 kΩ ou fil OFF mal branché. Ne pas continuer.
+3. **Avec l'ESP32 programmé**. Avant d'allumer, batterie et USB débranchés : bip de 3V3 à VCC du PCA9685 et de GND à W4 ; aucun bip continu de VIN à 3V3, de VIN à GND, de 3V3 à GND. Puis W2 reste. Tenir le bouton **EN/RST** : W2 sous 0,3 V en moins de 8 s. **Sur la planche seulement** : dans le robot, ce bouton est sous la carte.
+4. **Page, « Essais de coupure », les trois** : « Couper toute l'alimentation » (W2 sous 0,3 V en moins de 2 s) ; « Essai carte muette », qui relâche GPIO23 (moins de 8 s) ; « Essai programme bloqué », qui fige vraiment le programme jusqu'au chien de garde (moins de 8 s). **À refaire robot monté, puis une fois par mois** : ils remplacent l'essai EN. Attendre 30 s entre deux. Encore allumé après 10 s : bascule rouge, ne plus utiliser le robot. **Seulement sur batterie** : bascule sur arrêt et USB branché, la page les refuse. Capteur de courant absent, elle ne peut pas le savoir : débrancher l'USB soi-même.
    Puis, sur la planche, tous modules branchés, ruban ôté bascule sur arrêt, **retirer la seule fiche VIN** : W2–W4 sous 0,3 V en moins de 10 s. Échec possible : bascule rouge, puis conduite à tenir dans `sans_outils_v4.md`, §5.
-5. **Couple d'un servo de chaque type**, sur la table : 155 g à 10 cm pour un MG90S, 240 g pour un MG92B (`sans_outils_v4.md`, §6). En dessous, renvoyer le lot.
+5. **Couple d'un servo de chaque type**, sur la table : 172 g à 10 cm pour un MG90S, 265 g pour un MG92B (`sans_outils_v4.md`, §6). En dessous, renvoyer le lot.
 6. **Servo retenu à la main** par le levier, centrage en cours : les impulsions sont censées être coupées en 3 s environ. **Lâcher après 5 s.** Un seul servo branché tire peu : si rien ne coupe, n'en rien conclure.
 7. Pattes en l'air, puis au sol, coque ôtée : **mettre les six pieds à niveau** (`../firmware/README.md`, §6), régler les trois seuils, marcher. Refaire le tout coque posée.
 

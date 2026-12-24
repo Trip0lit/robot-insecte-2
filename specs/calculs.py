@@ -113,11 +113,7 @@ def main():
         W=g/1000; f=lambda d:min(v[0] for v in d.values())
         print(f"   {g:4d} g   {f(marche('une patte a la fois (lente)',False)):5.2f}   {f(sequence(False,False)):8.2f}   {f(sequence(True,False)):12.2f}   {f(marche('tripode (rapide)',False)):10.2f}")
     W=w0
-    print("\nLever du corps depuis le ventre au sol (Z femur = 26) :")
-    for r in (R1,):
-        s=ik(r,-26.)
-        for n,part,srv in (('6 pattes',W/6,FEM['AVG']),('3 pattes, avant/arriere',.30*W,FEM['AVG']),('3 pattes, milieu',.55*W,'MG92B')):
-            e=(r-COXA)/10; print(f"  rayon {r} femur {s[0]:5.1f} deg {n:24s} couple {part*e:5.2f} marge {SERVO[srv]['ret']/(part*e):5.2f}")
+    print("\nLever du corps depuis le ventre au sol, pieds inegaux et facteur dynamique compris : appuis.py.")
     print("\nAngles articulaires :")
     for nom,r,z in (('debout',R0,-H),('pied leve 13',R0+12,-H+13),('ventre au sol',R1,-26),('foulee ext.',R0+9,-H),('foulee int.',R0-9,-H),('corps haut',R0,-56),('corps bas',R0,-32)):
         f,t,kx,kz=ik(r,z); print(f"  {nom:14s} femur {f:6.1f}  tibia absolu {t:7.1f}  genou relatif {t-f:7.1f}  genou a r={COXA+kx:.0f} z={kz:.0f}")
@@ -184,6 +180,15 @@ def minuterie():
     print(f"  si la broche passe a la masse condensateur charge a 3,3 V : {3.3/330*1000:.0f} mA au lieu de plus de 100 mA sans la resistance")
     print(f"Rallumage : le condensateur se vide par 22 k, tau = {R1*C:.0f} s ; sous 0,3 V en {R1*C*math.log(3.3/.3):.0f} s -> attendre 30 s")
     print("  L'ESP32 doit mettre GPIO23 a la masse avant ce delai : setup() le fait en premier, vers 0,3 a 0,7 s (estime).")
+    print("Tension sur W2 et W3 apres la coupure (1000 uF, seules charges : la 22 k et la resistance soudee sur ses pattes) :")
+    for nom,R in (('sans resistance',None),('avec 330 ohms, 1000 uF',330.),('avec 330 ohms, 1200 uF (+20 %)',330.)):
+        C1=1200e-6 if '1200' in nom else 1000e-6; w,off,t,s,v=6.6,1.0,0.,None,{}
+        while t<60 and s is None or t<6.1:
+            i=(w-off)/R1; w-=(i+(w/R if R else 0))*1e-3/C1; off+=i*1e-3/C; t+=1e-3
+            for k in (1,6): v.setdefault(k,w) if t>=k else None
+            if s is None and w<.3: s=t
+        print(f"  {nom:32s} {v[1]:.2f} V apres 1 s, {v[6]:.2f} V apres 6 s ; sous 0,3 V "+(f"en {s:.1f} s" if s else "jamais en 60 s"))
+    print(f"  330 ohms : {6.6/330*1000:.0f} mA en permanence, {6.6**2/330:.2f} W a 6,6 V, {7.3**2/330:.2f} W a 7,3 V, pour 0,25 W admis")
 def colonnes():
     """8 colonnes PETG imprimees debout, vis M3 autotaraudees dans un trou de 2,5. Patte bloquee : 26 N lateraux entre les deux plaques."""
     F,L=26.,34.; print("\nColonnes, flexion entre plaques, 26 N lateraux partages par 8 :")

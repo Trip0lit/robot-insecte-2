@@ -20,9 +20,9 @@
    "note": "36 aux servos, 4 au Support puissance. Même coffret. Cales de 2,4 ou 2,9 : 36 vis M2×10 à la place."
   },
   {
-   "name": "Collier nylon 2,5 × 100 pour le 470 µF",
-   "count": 1,
-   "note": "6 dans le robot avec les 5 de l'image. Lot de 100, Gotronic, 1,20 €."
+   "name": "Collier nylon 2,5 × 100, en plus de l'image",
+   "count": 6,
+   "note": "11 dans le robot : 5 paires bout à bout, et 1 pour le 470 µF. Lot de 100, Gotronic, 1,20 €."
   },
   {
    "name": "Fusible lame mini 5 A, brun clair",
@@ -90,9 +90,9 @@
    "note": "Position LiFe. FlashRC, 31,70 €."
   },
   {
-   "name": "Bande velcro de 16 mm au plus, 20 cm",
+   "name": "Attache-câble velcro double face, 20 cm, 16 mm de large au plus",
    "count": 2,
-   "note": "Magasin, 3,00 €."
+   "note": "Crochets d'un côté, boucles de l'autre. Magasin, 3,00 €."
   },
   {
    "name": "Colle cyanoacrylate",
@@ -148,7 +148,7 @@
     "patin.part",
     "antenne.part"
    ],
-   "note": "Environ {grams as mass}, sans les supports ni les outils imprimés (145 g de PETG). Non compté dans les 381 €.",
+   "note": "Environ {grams as mass}, sans les supports ni les outils imprimés (145 g de PETG). Non compté dans les 381 €. À avoir : 450 g de PETG, 70 g de PLA, 10 g de TPU 95A.",
    "inputs": [
     "material = PETG or PLA or TPU 95A"
    ]
@@ -165,7 +165,7 @@
   "Clé hexagonale 2 mm, grande branche de 45 mm au moins, livrée avec l'imprimante Bambu Lab",
   "Outils imprimés des plateaux 0 et 1",
   "Ordinateur et téléphone",
-  "À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 31 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive"
+  "À la maison : planche en bois sèche, carreau de carrelage pour souder, 2 kg de livres, 34 pièces de 50 centimes, sachet, pince à épiler, règle graduée, ruban de papier et stylo pour les étiquettes, pâte adhésive"
  ],
  "before": [
   {
@@ -210,7 +210,7 @@
   },
   {
    "title": "Programmer l'ESP32 seul",
-   "note": "Rien d'autre sur la carte, batterie loin de la table. Câble USB livré avec l'ESP32.\nOuvrez firmware/hexapode/hexapode.ino. Carte « ESP32 Dev Module », port apparu au branchement, puis →.\n« Connecting… » dure : tenez le bouton BOOT.\nMoniteur série à 115200, bouton EN : « Scarabee, firmware v6 ». « ABSENT » est normal.\nNotez le mot de passe Wi-Fi sur papier : robot fermé, il ne s'affiche plus.\nBon : le téléphone, sur le Wi-Fi « Scarabee », ouvre http://192.168.4.1. Sinon : firmware/README.md, §2."
+   "note": "Rien d'autre sur la carte, batterie loin de la table. Câble USB livré avec l'ESP32.\nOuvrez firmware/hexapode/hexapode.ino. Carte « ESP32 Dev Module », port apparu au branchement, puis →.\n« Connecting… » dure : tenez le bouton BOOT.\nMoniteur série à 115200, bouton EN : « Scarabee, firmware v6.1 ». « ABSENT » est normal.\nNotez le mot de passe Wi-Fi sur papier : robot fermé, il ne s'affiche plus.\nBon : le téléphone, sur le Wi-Fi « Scarabee », ouvre http://192.168.4.1. Sinon : firmware/README.md, §2.\nRéglez la mise en veille du téléphone sur 10 min ou « jamais ». Écran éteint, la page se tait : après 10 s, le robot se couche et coupe ses servos."
   },
   {
    "title": "Préparer le poste de soudure",
@@ -273,12 +273,12 @@
    "note": "350, 4 s. D'abord la 330 Ω (orange, orange, marron) au bout du fil « GPIO23 » : 3 s, gaine 2,4.\nPuis quatre brins torsadés : fil OFF, patte + du 470 µF, une patte de la 22 kΩ, l'autre patte de la 330 Ω. Gaine 4,8.\nAutre patte de la 22 kΩ (rouge, rouge, orange) : repliez-la en deux, gainez jusqu'à 11 mm du bout.\nBon : environ 22 kΩ entre cette patte et le fil OFF, environ 330 Ω entre OFF et la fiche GPIO23.\nLa coupure automatique repose sur cette épissure : tirez dessus deux fois."
   },
   {
-   "title": "Soudures 28 et 29 : le pont du PCA9685",
-   "note": "380, 3 s chacune. Au bout de la carte opposé au bornier : fil rouge de 8 cm dans V+, noir de 8 cm dans GND.\nL'autre bout ira dans le bornier.\nBon : aucun bip entre V+ et GND, ni entre V+ et VCC."
+   "title": "Soudures 28 à 31 : le PCA9685 et son condensateur",
+   "note": "380, 3 s chacune. Au bout de la carte opposé au bornier : fil rouge de 8 cm dans V+, noir de 8 cm dans GND. L'autre bout ira dans le bornier.\nBon : aucun bip entre V+ et GND, ni entre V+ et VCC.\nCondensateur 1000 µF : une 330 Ω (orange, orange, marron) en travers de ses deux pattes, juste sous le corps. 350, 3 s par patte. Coupez ce qui dépasse de la résistance.\nGaine 2,4 sur chaque patte, jusqu'à 8 mm du bout. Un tour de ruban isolant autour de la résistance.\nBon : environ 330 Ω entre les deux pattes. Sans elle, le condensateur garde sa tension après la coupure."
   },
   {
    "title": "Fixer le montage sur sa planche",
-   "note": "Planche en bois sèche, sinon carton rigide. Ni eau ni objet métallique sur la table.\nSupport puissance : 4 vis M2×8 dans le bois, tournevis PH0 ou PH1. Sur du carton : ruban. Ces vis resserviront.\nLes bornes et l'Étage attendent : elles se câblent dans la main, à l'étape suivante.\nPorte-fusible et cartes : colliers ou ruban isolant. Bascule et bouton vert au bord, faciles à atteindre.\nBon : planche penchée, rien ne glisse ni ne se touche."
+   "note": "Planche en bois sèche, sinon carton rigide. Ni eau ni objet métallique sur la table.\nSupport puissance : 4 vis M2×8 dans le bois, tournevis PH0 ou PH1. Sur du carton : ruban. Ces vis resserviront.\nLes bornes et l'Étage attendent : elles se câblent dans la main, à l'étape « Câbler la puissance ».\nPorte-fusible et cartes : colliers ou ruban isolant. MPU6050 bien à plat, composants dessus : penché, la page refuse « Centrer ». Bascule et bouton vert au bord, faciles à atteindre.\nBon : planche penchée, rien ne glisse ni ne se touche."
   },
   {
    "title": "Préparer la batterie et le cordon",
@@ -294,15 +294,15 @@
   },
   {
    "title": "Câbler la puissance sur la planche",
-   "note": "Batterie débranchée, fusible retiré. Bornes W : dénudez 11 mm, levier levé, un fil par trou, levier baissé, tirez.\nCordon MPX : dénudez le rouge à 12 cm, mettez-le dans W1 avec le porte-fusible. Seulement ensuite le noir à 25 cm, dans W4. Jamais deux bouts nus à la fois.\nBascule : fil de 20 cm sur la vis IN+ du SEN0291. 2808 : VIN sur la vis IN−. Vis GND : libre.\nW2 et W3 dans la main : le pont de 4 cm, 11 mm nus à chaque bout, dans le trou du milieu des deux.\nW2 reçoit aussi VOUT, passé par la fenêtre de l'Étage, la 22 kΩ et la 1N5819.\nEnclenchez-les ensemble : W2 à droite, W3 à gauche."
+   "note": "Batterie débranchée, fusible retiré. Bornes W : dénudez 11 mm, levier levé, un fil par trou, levier baissé, tirez.\nCordon MPX : dénudez le rouge à 12 cm, mettez-le dans W1 avec le porte-fusible. Seulement ensuite le noir à 25 cm, dans W4. Jamais deux bouts nus à la fois.\nBascule : fil de 20 cm sur la vis IN+ du SEN0291. 2808 : VIN sur la vis IN−. Vis GND : libre.\nW2 et W3 dans la main : le pont de 4 cm, 11 mm nus à chaque bout, dans le trou du milieu des deux.\nW2 reçoit aussi VOUT, passé par la fenêtre de l'Étage, la 22 kΩ et la 1N5819. W3 : le fil rouge du PCA9685 et la queue rouge des genoux.\nTout est branché, chaque fil tient ? Enclenchez-les ensemble : W2 à droite, W3 à gauche."
   },
   {
    "title": "Câbler les masses et les signaux",
-   "note": "W3 : fil rouge du PCA9685, queue rouge des genoux. Puis l'Étage : 2 vis M2×5, le 2808 enclenché.\nW4, dans la main : noir MPX, noir du PCA9685, noir du 2808, queue noire des genoux, fil GND de l'ESP32 replié en deux. Enclenchez-la.\nBornier du PCA9685, petit tournevis plat. V+ : W3, pont rouge, + du 1000 µF. GND : W4, pont noir, bande du 1000 µF.\nESP32 : 3V3, GND, 21 vers SDA, 22 vers SCL, 23 vers l'épissure OFF, 27 vers OE, 25 genou avant droit, 26 genou arrière droit, VIN, GND. Ruban isolant sur VIN et GND.\nPCA9685 : 3V3 sur VCC, jamais sur V+. SEN0291 : interrupteurs A0 sur 1, A1 sur 0."
+   "note": "L'Étage : 2 vis M2×5, le 2808 enclenché.\nW4, dans la main : noir MPX, noir du PCA9685, noir du 2808, queue noire des genoux, fil GND de l'ESP32 replié en deux. Enclenchez-la.\nBornier du PCA9685, petit tournevis plat. V+ : W3, pont rouge, + du 1000 µF avec sa résistance. GND : W4, pont noir, bande du 1000 µF.\nESP32 : 3V3, GND, 21 vers SDA, 22 vers SCL, 23 vers l'épissure OFF, 27 vers OE, 25 genou avant droit, 26 genou arrière droit, VIN, GND. Ruban isolant sur VIN et GND.\nPCA9685 : 3V3 sur VCC, jamais sur V+. SEN0291 : interrupteurs A0 sur 1, A1 sur 0."
   },
   {
    "title": "Contrôler sans batterie",
-   "note": "Multimètre. Batterie débranchée, fusible retiré, aucun servo. Jamais le calibre 10 A.\nBornes W : pointe dans la petite fente d'essai.\nAucun bip : SDA et SCL, 3V3 et GND, VCC et V+. Entre W2 ou W3 et W4 : une seconde au plus. Bip franc entre W2 et W3.\nRésistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. Environ 22 kΩ de OFF à W2.\nÀ l'œil, car aucune mesure ne le dit : bande des 2 condensateurs vers GND, bande de la 1N5819 vers l'ESP32.\nUne valeur anormale : arrêtez-vous et cherchez."
+   "note": "Multimètre. Batterie débranchée, fusible retiré, aucun servo. Jamais le calibre 10 A.\nBornes W : pointe dans la petite fente d'essai.\nAucun bip : SDA et SCL, 3V3 et GND, VCC et V+. Entre W2 ou W3 et W4 : pas de bip continu. Bip franc entre W2 et W3.\nRésistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. De W2 à W4, pointe rouge sur W2 : 250 à 350 Ω, c'est la résistance du 1000 µF.\nDe OFF à W2 : la valeur monte lentement. Après 30 s, environ 22 kΩ.\nÀ l'œil, car aucune mesure ne le dit : bande des 2 condensateurs vers GND, bande de la 1N5819 vers l'ESP32.\nUne valeur anormale : arrêtez-vous et cherchez."
   },
   {
    "title": "Faire relire le câblage",
@@ -314,7 +314,7 @@
   },
   {
    "title": "Premier essai, sans ESP32 ni servo",
-   "note": "Lunettes, visage écarté, main sur la bascule. Fiches de l'ESP32 débranchées. Pointes sur W2 et W4.\nBranchez la batterie, bascule sur marche : moins de 0,3 V.\nBouton vert : tension de la batterie, puis chute seule sous 0,3 V en 1 à 6 s. Immédiate : rebond ou second appui, attendez 30 s et recommencez.\nElle ne chute pas : bascule sur arrêt, vérifiez la 22 kΩ et le fil OFF. Ne continuez pas.\nOdeur, fumée ou chaleur : bascule rouge, puis débranchez la batterie."
+   "note": "Lunettes, visage écarté, main sur la bascule. Fiches de l'ESP32 débranchées. Pointes sur W2 et W4.\nBranchez la batterie, bascule sur marche : moins de 0,3 V.\nBouton vert : tension de la batterie pendant 1 à 6 s, puis chute seule sous 0,3 V en moins de 2 s. Immédiate : rebond ou second appui, attendez 30 s et recommencez.\nElle chute lentement : la 330 Ω du 1000 µF est coupée ou mal soudée.\nElle ne chute pas : bascule sur arrêt, vérifiez la 22 kΩ et le fil OFF. Ne continuez pas.\nOdeur, fumée ou chaleur : bascule rouge, puis débranchez la batterie."
   },
   {
    "title": "Essai avec l'ESP32, sans servo",
@@ -322,7 +322,7 @@
   },
   {
    "title": "Essayer toutes les coupures",
-   "note": "Aucun servo. Pointes sur W2 et W4. Attendez 30 s avant chaque rallumage.\n1. Tenez le bouton EN de l'ESP32 : sous 0,3 V en moins de 6 s. Sur la planche seulement.\n2. Page, « Essais de coupure », « Couper toute l'alimentation » : moins de 1 s.\n3. « Essai carte muette », puis « Essai programme bloqué » : moins de 6 s chacun.\n4. Bascule rouge : aussitôt. Puis, bascule sur arrêt et câble USB branché : moins de 0,5 V dans la première minute.\nUne seule échoue : bascule rouge, n'allez pas plus loin."
+   "note": "Aucun servo. Pointes sur W2 et W4. Attendez 30 s avant chaque rallumage.\n1. Tenez le bouton EN de l'ESP32 : sous 0,3 V en moins de 8 s. Sur la planche seulement.\n2. Page, « Essais de coupure », « Couper toute l'alimentation » : moins de 2 s.\n3. « Essai carte muette », puis « Essai programme bloqué » : moins de 8 s chacun.\n4. Bascule rouge : aussitôt. Puis, bascule sur arrêt et câble USB branché : moins de 0,5 V dans la première minute.\nUne seule échoue : bascule rouge, n'allez pas plus loin."
   },
   {
    "title": "Essayer le fil VIN débranché",
@@ -330,15 +330,15 @@
   },
   {
    "title": "Installer l'essai de couple",
-   "note": "Bascule sur arrêt. Un MG90S sur la voie 0, fil marron côté GND.\nServo dans la Bride : 2 vis M2×8, tournevis PH0 ou PH1. Bride au bord de la table, 2 kg de livres posés dessus. Rien à serrer.\nMarche, bouton vert. Page, Calibration, « Centrer » (appui de 2 s).\nIl tourne sans s'arrêter : version 360°, ne le montez pas.\nARRÊT, bascule sur arrêt. Palonnier simple dans le Levier : 2 vis M2×5. Posez-le horizontal sur l'axe, puis la vis d'axe du sachet.\nMains et visage hors du cercle du levier."
+   "note": "Bascule sur arrêt. Un MG90S sur la voie 0, fil marron côté GND.\nServo dans la Bride : 2 vis M2×8, tournevis PH0 ou PH1. Bride au bord de la table, 2 kg de livres posés dessus. Rien à serrer.\nMarche, bouton vert. Téléphone : l'écran ne doit pas s'éteindre. Page, Calibration, « Centrer » (appui de 2 s).\nIl tourne sans s'arrêter : version 360°, ne le montez pas.\nARRÊT, bascule sur arrêt. Palonnier simple à plat sur du bois, lunettes : agrandissez au foret de 1,5 mm ses trous à 9 et 14 mm de l'axe. Sans cela, la vis M2 le fend.\nPuis dans le Levier : 2 vis M2×5. Posez-le horizontal sur l'axe, puis la vis d'axe du sachet.\nMains et visage hors du cercle du levier."
   },
   {
-   "title": "Lever 156 g, puis 242 g",
-   "note": "Pièces de 50 centimes dans un sachet, au crochet du Levier. Pas d'eau près du montage.\nMG90S, voie 0 : 20 pièces. MG92B, voie 1 : 31 pièces, avec le palonnier de son propre sachet vissé dans le Levier. Bascule sur arrêt à chaque changement.\nPage : « Avant droite », puis « Hanche » (voie 0) ou « Fémur » (voie 1). « Centrer », puis +1° (ou −1°) plusieurs fois. Bon : le levier monte et tient 1 à 2 s. Soulagez-le.\nLevier retenu à la main : lâchez après 5 s. Si rien ne coupe, n'en concluez rien : un servo seul tire peu.\nN'enregistrez pas ces réglages : l'ARRÊT les efface.\nMauvais : renvoyez ce lot. N'imprimez pas les plateaux 2 à 6."
+   "title": "Lever 172 g, puis 265 g",
+   "note": "Pièces de 50 centimes dans un sachet, au crochet du Levier. Pas d'eau près du montage.\nMG90S, voie 0 : 22 pièces. MG92B, voie 1 : 34 pièces, avec le palonnier de son propre sachet, percé de même, vissé dans le Levier. Bascule sur arrêt à chaque changement.\nPage : « Avant droite », puis « Hanche » (voie 0) ou « Fémur » (voie 1). « Centrer », puis +1° (ou −1°) plusieurs fois. Bon : le levier monte et tient 1 à 2 s. Soulagez-le.\nLevier retenu à la main : lâchez après 5 s. Si rien ne coupe, n'en concluez rien : un servo seul tire peu.\nN'enregistrez pas ces réglages : l'ARRÊT les efface.\nMauvais : renvoyez ce lot. N'imprimez pas les plateaux 2 à 6."
   },
   {
-   "title": "Régler l'échelle et l'horloge",
-   "note": "Sac ôté, règle debout près du crochet. « Centrer », 0, puis −5° trois fois : notez la hauteur.\n+5° six fois : notez de nouveau. ARRÊT. Choisissez l'écart, « Enregistrer l'échelle ». Environ 52 mm.\nUne fois avec le MG90S (voie 0), une fois avec le MG92B (voie 1). Bascule sur arrêt à chaque changement.\nHorloge : bascule sur arrêt, MG90S sur GPIO25, « Centrer », notez la hauteur. Bascule sur arrêt, voie 0, « Centrer ». Plus de 2 mm d'écart : ARRÊT, « Horloge + » ou « − », recommencez.\nTout reste en mémoire. Changer l'échelle ou l'horloge plus tard oblige à refaire neutres et sens."
+   "title": "Régler l'horloge, puis l'échelle",
+   "note": "Sac ôté, règle debout près du crochet.\nHorloge d'abord : bascule sur arrêt, MG90S sur GPIO25, « Centrer », notez la hauteur. Bascule sur arrêt, voie 0, « Centrer ». Plus de 2 mm d'écart : ARRÊT, « Horloge + » ou « − », recommencez.\nÉchelle ensuite : « Centrer », 0, puis −5° trois fois, notez la hauteur. +5° six fois, notez de nouveau. ARRÊT. Choisissez l'écart, « Enregistrer l'échelle ». Environ 52 mm.\nUne fois avec le MG90S (voie 0), une fois avec le MG92B (voie 1). Bascule sur arrêt à chaque changement.\nTout reste en mémoire. Changer l'horloge ou l'échelle plus tard oblige à refaire neutres et sens."
   },
   {
    "title": "Acheter l'étape 2 : 7 €",
@@ -460,7 +460,7 @@
    "steps": [
     {
      "title": "Imprimer le plateau 6",
-     "note": "Fichier impression/6-robot-tpu.3mf, TPU, lentement, sans supports.\n6 Patins et 2 Antennes. Gardez 100 % de remplissage : la souplesse du Patin vient de sa forme, un anneau ovale.\nBon : l'anneau s'écrase de 1 mm environ entre deux doigts et reprend sa forme. Sans TPU, le robot glisse et porte sur trois pattes.",
+     "note": "Fichier impression/6-robot-tpu.3mf, TPU 95A, lentement, sans supports. Bobine posée à l'extérieur : ce filament souple ne passe pas dans l'AMS.\n6 Patins et 2 Antennes. Gardez 100 % de remplissage : la souplesse du Patin vient de sa forme, un anneau ovale.\nBon : l'anneau s'écrase de 1 mm environ entre deux doigts et reprend sa forme. Sans TPU, le robot glisse et porte sur trois pattes.",
      "do": {
       "tool": "printer_3d"
      }
@@ -1424,7 +1424,7 @@
   },
   {
    "title": "Régler les 18 neutres au gabarit",
-   "note": "Une patte branchée à la fois. Bascule sur arrêt à chaque changement. Gabarit retiré, puis « Centrer ». La coupure arrive après 1 min : relancez.\nD'abord le gabarit G ou D contre les pivots : réglez le fémur et le genou. Ensuite seulement le gabarit de hanche avec son Pion : réglez la hanche.\nIl ne glisse pas : retirez-le, puis +1° ou −1°. Recommencez jusqu'à ce qu'il glisse sans forcer. Jamais de gabarit en place pendant un appui.\nLe Pion reste 1 à 2 mm plus haut qu'au montage : posé sur la vis d'axe, c'est normal.\nPlus de 9° : bascule sur arrêt, ôtez vis d'axe et palonnier, reprenez d'une dent.\n« Enregistrer les décalages » après chaque patte : couper ou ARRÊT efface le reste. À la fin, photographiez « En mémoire ».",
+   "note": "Écran du téléphone toujours allumé. Une patte branchée à la fois. Bascule sur arrêt à chaque changement. Gabarit retiré, puis « Centrer ». La coupure arrive après 1 min : relancez.\nD'abord le gabarit G ou D contre les pivots : réglez le fémur et le genou. Ensuite seulement le gabarit de hanche avec son Pion : réglez la hanche.\nIl ne glisse pas : retirez-le, puis +1° ou −1°. Recommencez jusqu'à ce qu'il glisse sans forcer. Jamais de gabarit en place pendant un appui.\nLe Pion reste 1 à 2 mm plus haut qu'au montage : posé sur la vis d'axe, c'est normal.\nPlus de 9° : bascule sur arrêt, ôtez vis d'axe et palonnier, reprenez d'une dent.\n« Enregistrer les décalages » après chaque patte : couper ou ARRÊT efface le reste. À la fin, photographiez « En mémoire ».",
    "show": [
     "g1.coxa",
     "g2.coxa",
@@ -1433,7 +1433,7 @@
   },
   {
    "title": "Visser le MPU6050",
-   "note": "Batterie débranchée. Démontez la planche d'essai, sans défaire les soudures. Les 18 fiches sont étiquetées.\nEnfilez d'abord, sans le serrer, le collier arrière du SEN0291 dans ses fentes : ensuite, le MPU6050 le gênerait.\nMPU6050 sur ses 2 plots à l'avant, composants dessus, fils vers l'arrière. 2 vis M2×5 : tournevis PH0 ou PH1.\nDescendez le connecteur blanc du SEN0291 par la fenêtre avant gauche.\nBon : la carte est bien à plat. Elle mesure l'inclinaison.",
+   "note": "Batterie débranchée. Démontez la planche d'essai, sans défaire les soudures. Les 18 fiches sont étiquetées.\nUn collier de 100 mm est trop court pour le SEN0291 : enchaînez-en deux, la queue de l'un dans la tête de l'autre.\nEnfilez d'abord cette paire, sans la serrer, dans les fentes arrière du SEN0291 : ensuite, le MPU6050 le gênerait.\nMPU6050 sur ses 2 plots à l'avant, composants dessus, fils vers l'arrière. 2 vis M2×5 : tournevis PH0 ou PH1.\nDescendez le connecteur blanc du SEN0291 par la fenêtre avant gauche.\nBon : la carte est bien à plat. Elle mesure l'inclinaison.",
    "moves": [
     {
      "add": "imu",
@@ -1493,7 +1493,7 @@
   },
   {
    "title": "Attacher SEN0291 et porte-fusible",
-   "note": "SEN0291 à l'avant, ses vis vers l'arrière : 2 colliers dans les fentes et la fenêtre avant. Celui de l'arrière est déjà enfilé.\nPorte-fusible à l'arrière, capot vers l'arrière, fils vers l'avant. Batterie loin : posez le fusible 5 A maintenant, refermez.\nPuis son Berceau par-dessus : 2 colliers. Il sépare le porte-fusible de la batterie : ne l'oubliez pas.\nSerrez à la main, coupez les queues à ras : pince coupante.\nOuvrez et refermez le capot une fois : robot fermé, un fusible se changera par l'arrière, au-dessus de la Porte, batterie sortie. Il ne s'ouvre pas : coupez le collier arrière et remettez-le moins serré.",
+   "note": "SEN0291 à l'avant, ses vis vers l'arrière : une paire de colliers dans les fentes, déjà enfilée, une autre dans la fenêtre avant.\nPorte-fusible à l'arrière, capot vers l'arrière, fils vers l'avant. Batterie loin : posez le fusible 5 A maintenant, refermez.\nPuis son Berceau par-dessus : 2 paires de colliers. Il sépare le porte-fusible de la batterie : ne l'oubliez pas.\nTêtes sur les côtés, tout contre la plaque, jamais dessous : la batterie passe là. Serrez à la main, coupez les queues à ras : pince coupante.\nOuvrez et refermez le capot une fois : robot fermé, un fusible se changera par l'arrière, au-dessus de la Porte, batterie sortie. Il ne s'ouvre pas : coupez la paire arrière et remettez-en une moins serrée.",
    "moves": [
     {
      "add": "current",
@@ -1573,7 +1573,7 @@
   },
   {
    "title": "Refaire les liaisons sous la plaque",
-   "note": "W1 d'abord, dans la main : le rouge du cordon MPX et le fil du porte-fusible. Puis W1 au milieu, trous vers l'arrière, 1 collier.\nPetit tournevis plat. Vis IN+ : fil de la bascule, le long du bord droit.\nPar la fenêtre avant, le fil rouge du 2808 sur la vis IN−. Vis GND : libre. Branchez le connecteur blanc.\nNoir du cordon MPX : bout isolé, le long du bord gauche, puis en haut par la fenêtre avant gauche. Il attend W4.\nBon : chaque fil résiste quand on tire, aucun brin ne dépasse. La prise verte reste à l'arrière.\nMultimètre, bascule sur marche. Bip : + de la prise verte à W1, puis à la vis IN+ ; − au bout noir, réisolé ensuite. Aucun bip entre + et −. Bascule sur arrêt.",
+   "note": "W1 d'abord, dans la main : le rouge du cordon MPX et le fil du porte-fusible. Puis W1 au milieu, trous vers l'arrière, une paire de colliers, têtes sur les côtés.\nPetit tournevis plat. Vis IN+ : fil de la bascule, le long du bord droit.\nPar la fenêtre avant, le fil rouge du 2808 sur la vis IN−. Vis GND : libre. Branchez le connecteur blanc.\nNoir du cordon MPX : bout isolé, le long du bord gauche, puis en haut par la fenêtre avant gauche. Il attend W4.\nBon : chaque fil résiste quand on tire, aucun brin ne dépasse. La prise verte reste à l'arrière.\nMultimètre, bascule sur marche. Bip : + de la prise verte à W1, puis à la vis IN+ ; − au bout noir, réisolé ensuite. Aucun bip entre + et −. Bascule sur arrêt.",
    "moves": [
     {
      "add": "w1",
@@ -1621,7 +1621,12 @@
       [
        18.9,
        42,
-       5
+       4.5
+      ],
+      [
+       18.9,
+       24,
+       4.6
       ],
       [
        18.9,
@@ -1712,14 +1717,24 @@
        4
       ],
       [
-       -18.7,
-       44,
-       4
-      ],
-      [
        -19,
        30,
        4.5
+      ],
+      [
+       -19.2,
+       8,
+       4
+      ],
+      [
+       -21,
+       1.6,
+       4.2
+      ],
+      [
+       -21,
+       -4,
+       4.2
       ],
       [
        -19,
@@ -1817,23 +1832,28 @@
        -1
       ],
       [
-       20.8,
+       21.3,
        42,
-       8.6
+       8
       ],
       [
-       19.2,
-       34,
+       21.3,
+       20,
        9.2
       ],
       [
-       19,
-       -6,
-       9.3
+       21.3,
+       2,
+       9.6
       ],
       [
-       17.5,
-       -16,
+       20.6,
+       -5,
+       9.6
+      ],
+      [
+       18,
+       -13,
        9.5
       ],
       [
@@ -1871,28 +1891,28 @@
      "via": [
       [
        8,
-       -57,
-       8.5
+       -56.6,
+       8
       ],
       [
-       13.7,
-       -55,
-       9
+       11.7,
+       -54.6,
+       6
       ],
       [
-       13.8,
-       -50,
-       9.4
+       13.4,
+       -51.4,
+       4.7
       ],
       [
-       13.8,
-       -30,
-       9.6
+       13.6,
+       -28,
+       4.7
       ],
       [
-       17,
-       -23.6,
-       10.2
+       16.6,
+       -24,
+       8
       ],
       [
        17.8,
@@ -1910,7 +1930,7 @@
   },
   {
    "title": "Équiper la Plaque basse",
-   "note": "6 Colonnes, 6 vis M3×8 par-dessous : clé hexagonale 2 mm. Les 2 trous du bord arrière restent vides.\n2 écrous frein M3 sous le bord arrière : posez-les devant les 2 creux, nylon vers l'avant, poussez vers l'arrière, une goutte de colle au bord. La Porte s'y visse.\n4 Cales de batterie : languette dans sa mortaise, une goutte de colle.\n2 sangles velcro, chacune par 2 longues fentes, boucle ouverte vers le haut.\nBon : la batterie, posée à plat, entre entre les Cales sans forcer. Retirez-la.",
+   "note": "6 Colonnes, 6 vis M3×8 par-dessous : clé hexagonale 2 mm. Les 2 trous du bord arrière restent vides.\n2 écrous frein M3 sous le bord arrière : posez-les devant les 2 creux, nylon vers l'avant, poussez vers l'arrière, une goutte de colle au bord. La Porte s'y visse.\n4 Cales de batterie : languette dans sa mortaise, une goutte de colle.\n2 attache-câbles velcro, chacun par 2 longues fentes : ils passeront sur la batterie, les deux bouts pendent sous le ventre. Celui de devant, coupé à 7 mm de large, passe derrière les 2 patins ronds.\nBon : la batterie, posée à plat, entre entre les Cales sans forcer. Retirez-la.",
    "moves": [
     {
      "on": "bottom",
@@ -2835,9 +2855,9 @@
      ],
      "from": [
       "capacitor",
-      1.5,
-      5.1,
-      0.8
+      2.5,
+      0.4,
+      1.4
      ],
      "to": [
       "pca",
@@ -2847,9 +2867,14 @@
      ],
      "via": [
       [
-       1.4,
-       24,
-       22.6
+       2.6,
+       29.6,
+       22
+      ],
+      [
+       1.3,
+       24.5,
+       22.7
       ],
       [
        1.2,
@@ -2869,9 +2894,9 @@
      ],
      "from": [
       "capacitor",
-      -1.5,
-      5.1,
-      0.8
+      -2.5,
+      0.4,
+      1.4
      ],
      "to": [
       "pca",
@@ -2881,8 +2906,13 @@
      ],
      "via": [
       [
-       2.4,
-       22,
+       2.8,
+       24.4,
+       21.9
+      ],
+      [
+       2.6,
+       21.6,
        22.4
       ]
      ]
@@ -3364,7 +3394,7 @@
   },
   {
    "title": "Coller, puis tirer sur chaque petite pièce",
-   "note": "Colle cyanoacrylate, une goutte : chaque Antenne, chaque Orbite. Lunettes, pas de colle sur les doigts.\nAprès 10 min, tirez fort à la main sur les 2 Antennes, les 2 Orbites, les 6 Patins et les 12 Capuchons posés.\nUne pièce vient : recollez. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.\nBon : aucune ne bouge. Un enfant ou un animal pourrait les avaler.",
+   "note": "Colle cyanoacrylate, une goutte : chaque Antenne, chaque Orbite. Lunettes, pas de colle sur les doigts.\nAprès 10 min, tirez fort à la main sur les 2 Antennes, les 2 Orbites, les 6 Patins et les 18 Capuchons.\nUne pièce vient : recollez. Un Capuchon bouge : resserrez sa vis, jamais de colle sur un pivot.\nBon : aucune ne bouge. Un enfant ou un animal pourrait les avaler.",
    "show": [
     "antenna_left",
     "antenna_right",
@@ -3447,7 +3477,7 @@
   },
   {
    "title": "Refaire les essais électriques",
-   "note": "Robot sur le Tréteau, servos débranchés, batterie à côté, bascule sur arrêt. Lunettes, visage écarté.\nBatterie seule : +6,4 à +6,8 V à sa prise verte, pointe rouge sur le +. Bascule sur arrêt, branchez-la : W2–W4 sous 0,3 V.\nBascule sur marche, bouton vert. Page : tension juste, capteurs présents.\nPage, « Essais de coupure », les trois : tout s'éteint, lampe comprise, en moins de 6 s. Attendez 30 s entre deux. Puis la bascule.\nUne seule échoue : bascule rouge, ne branchez aucun servo. Notez-le : rallumé, le robot accepterait quand même de marcher.\nBascule sur arrêt, batterie débranchée.",
+   "note": "Robot sur le Tréteau, servos débranchés, batterie à côté, bascule sur arrêt. Lunettes, visage écarté.\nBatterie seule : +6,4 à +6,8 V à sa prise verte, pointe rouge sur le +. Bascule sur arrêt, branchez-la : W2–W4 sous 0,3 V.\nBascule sur marche, bouton vert. Page : tension juste, capteurs présents.\nPage, « Essais de coupure », les trois : tout s'éteint, lampe comprise, en moins de 8 s. Attendez 30 s entre deux. Puis la bascule.\nUne seule échoue : bascule rouge, ne branchez aucun servo. Notez-le : rallumé, le robot accepterait quand même de marcher.\nBascule sur arrêt, batterie débranchée.",
    "show": [
     "stop_switch",
     "start_button",
@@ -3876,9 +3906,19 @@
      ],
      "via": [
       [
-       -25,
-       32,
-       14
+       -26.5,
+       32.5,
+       11
+      ],
+      [
+       -30.3,
+       31.5,
+       17
+      ],
+      [
+       -32,
+       27,
+       25
       ]
      ]
     },
@@ -4316,7 +4356,7 @@
   },
   {
    "title": "Loger la batterie",
-   "note": "Bascule sur arrêt. Les 2 Bouchons sur leurs prises, secouez pour vérifier.\nGlissez la batterie par l'arrière, câbles vers vous, sous les 2 sangles. Serrez-les. Elle bouge : mousse de 2 mm.\nPorte : 2 vis M3×12 dans les écrous frein, clé hexagonale 2 mm, sans forcer. La prise verte reste à portée, débranchée.\nBon : robot incliné, rien ne glisse ; aucun fil pincé par la Porte.",
+   "note": "Bascule sur arrêt. Les 2 Bouchons sur leurs prises, secouez pour vérifier.\nGlissez la batterie par l'arrière, câbles vers vous, sous les 2 sangles laissées lâches.\nPosez le robot sur 2 piles de livres, une sous les patins de devant, une sous ceux de derrière : le ventre reste libre. Tirez les bouts de chaque sangle vers le bas, serrez, collez-les à plat sous la plaque.\nElle bouge : mousse de 2 mm. Rien ne doit descendre plus bas que les patins.\nPorte : 2 vis M3×12 dans les écrous frein, clé hexagonale 2 mm, sans forcer. La prise verte reste à portée, débranchée.\nBon : robot incliné, rien ne glisse ; aucun fil pincé par la Porte.",
    "moves": [
     {
      "add": "battery",
@@ -4339,7 +4379,7 @@
   },
   {
    "title": "Recontrôler les 18 servos, robot monté",
-   "note": "Robot sur le Tréteau, pattes en l'air. Une main sur la bascule rouge, doigts hors des hanches et des genoux.\nPage, Calibration, « Centrer ». Choisissez chaque servo, +5° puis −5°.\nBon : c'est bien lui qui bouge, dans le bon sens. Un autre bouge : bascule sur arrêt, deux fiches sont inversées.\nLes 6 pattes passent encore au gabarit G ou D. Sinon : gabarit retiré, ±1°, « Enregistrer les décalages » avant tout ARRÊT.\n« En mémoire » dit « 18 sens validés : oui ». Photographiez, puis ARRÊT.",
+   "note": "Robot sur le Tréteau, pattes en l'air. Une main sur la bascule rouge, doigts hors des hanches et des genoux.\nBranchez la prise verte, bascule sur marche, bouton vert. Téléphone : écran toujours allumé.\nPage, Calibration, « Centrer ». Choisissez chaque servo, +5° puis −5°.\nBon : c'est bien lui qui bouge, dans le bon sens. Un autre bouge : bascule sur arrêt, deux fiches sont inversées.\nLes 6 pattes passent encore au gabarit G ou D. Sinon : gabarit retiré, ±1°, « Enregistrer les décalages » avant tout ARRÊT.\n« En mémoire » dit « 18 sens validés : oui ». Photographiez, puis ARRÊT.",
    "show": [
     "stop_switch",
     "esp"
@@ -4354,7 +4394,7 @@
   },
   {
    "title": "Mettre les six pieds à niveau",
-   "note": "Sol dur et plat : carrelage ou verre. « Alimenter », « Se lever », attendez que le robot soit immobile.\nGlissez une bande de papier sous chaque pied, tirez doucement. Doigts à plat, loin des pattes.\nElle file sans frotter : page, « Mise à niveau des pieds », « descendre » cette patte. Elle est coincée bien plus fort que les autres : « monter ».\nUn appui = 0,2 mm. Faites deux tours, jusqu'à six frottements semblables, puis « Enregistrer » avant l'ARRÊT. Deux minutes sans appui : il se couche, relevez-le, rien n'est perdu.\nPourquoi : un pied 1 mm trop court ne porte rien, et ses voisins calent. Plus de 10 appuis sur une patte : reprenez ses neutres au gabarit.",
+   "note": "Sol dur et plat : carrelage ou verre. Écran du téléphone toujours allumé. 6 bandes de papier de 3 × 20 cm.\n« Alimenter » : ventre posé, les pieds restent à 2 mm du sol. Glissez une bande sous chacun, dans l'axe de la patte. Retirez les mains, puis « Se lever ».\nRobot immobile : tirez chaque bande de 1 cm, doucement, doigts à plat, loin des pattes.\nElle file sans frotter : page, « Mise à niveau des pieds », « descendre » cette patte. Elle est coincée bien plus fort que les autres : « monter ».\nUn appui = 0,2 mm. Faites deux tours, jusqu'à six frottements semblables, puis « Enregistrer » avant l'ARRÊT. Deux minutes sans appui, ou 10 s d'écran éteint : il se couche, relevez-le, rien n'est perdu.\nUn pied 1 mm trop court ne porte rien, et ses voisins calent. Plus de 10 appuis sur une patte : reprenez ses neutres au gabarit.",
    "show": [
     "g1.foot",
     "g2.foot",
@@ -4431,7 +4471,7 @@
   },
   {
    "title": "Arrêter, ranger, recharger",
-   "note": "Après usage : bascule sur arrêt, batterie sortie, prises coiffées, loin du métal et des enfants. Posez le robot à deux mains, jamais de haut, rien dessus.\nLaissez refroidir, puis chargez : hors du robot, curseur relu sur LiFe, 1 A, sans vous absenter. Lampe verte, avant de débrancher : 7,1 à 7,3 V, comme la première fois.\nAprès une chute : sortez et regardez la batterie. Gonflée, percée ou chaude : ne la chargez plus, point de collecte.\nChaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins, les câbles aux articulations.",
+   "note": "Après usage : bascule sur arrêt, batterie sortie par la Porte, sangles desserrées par-dessous, prises coiffées, loin du métal et des enfants. Posez le robot à deux mains, jamais de haut, rien dessus.\nLaissez refroidir, puis chargez : hors du robot, curseur relu sur LiFe, 1 A, sans vous absenter. Lampe verte, avant de débrancher : 7,1 à 7,3 V, comme la première fois.\nAprès une chute : sortez et regardez la batterie. Gonflée, percée ou chaude : ne la chargez plus, point de collecte.\nChaque mois : les trois « Essais de coupure » de la page et la bascule, les vis de pivot, les petites pièces, les Patins, les câbles aux articulations.",
    "show": [
     "battery",
     "door",

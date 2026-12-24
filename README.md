@@ -26,10 +26,11 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 
 ## L'ordre
 
-1. **Acheter l'étape 1** de `achats/liste-achats.md` (environ 374 €). Vérifier chaque prix, chaque stock et chaque longueur dans le panier avant de payer.
-2. **Imprimer le plateau 0** : `impression/0-a-imprimer-en-premier.3mf`. Contrôler avec lui les pièces reçues.
-3. **Câbler sur la table et essayer un servo de chaque modèle.** Un lot trop faible se renvoie. Attendre ce résultat avant d'imprimer le robot.
-4. **Acheter l'étape 2** (environ 7 €), imprimer la suite et monter, dans l'ordre de la notice.
+1. **Vérifier que vous avez du TPU 95A**, 10 g, en plus du PETG et du PLA. Sans lui, pas de patins, et le robot ne peut pas marcher comme calculé. Voir `achats/liste-achats.md`.
+2. **Acheter l'étape 1** de `achats/liste-achats.md` (environ 374 €). Vérifier chaque prix, chaque stock et chaque longueur dans le panier avant de payer.
+3. **Imprimer le plateau 0** : `impression/0-a-imprimer-en-premier.3mf`. Contrôler avec lui les pièces reçues.
+4. **Câbler sur la table et essayer un servo de chaque modèle.** Un lot trop faible se renvoie. Attendre ce résultat avant d'imprimer le robot.
+5. **Acheter l'étape 2** (environ 7 €), imprimer la suite et monter, dans l'ordre de la notice.
 
 ## Ce qu'il faut savoir
 
@@ -51,4 +52,4 @@ La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la pag
 | `firmware/` | le programme de l'ESP32 et son mode d'emploi pour débutant |
 | `specs/` | le tableau des 25 fils, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
 | `modele-3d/` | les fichiers source du modèle (format 3D Builds) et de ses essais de résistance |
-| `audits/` | les relectures des versions 1, 4 et 5, puis [la réponse à l'audit externe](audits/reponse-audit-externe.md), point par point : ce qui a changé dans la version 6, et ce qui reste |
+| `audits/` | les relectures des versions 1, 4 et 5 ; [la réponse à l'audit externe](audits/reponse-audit-externe.md) (version 6) ; [la relecture de la version 6](audits/relecture-v6.md) et ce qu'elle a changé (version 6.1) |

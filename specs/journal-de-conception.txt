@@ -74,3 +74,6 @@ VERSION 6 : porte-fusible mini 5 A et nouveau Berceau ; patins TPU ajoures et mi
   VISSERIE v6 : M3x8 36, M3x12 14, M2x8 40, M2x5 48, ecrous frein 20, colliers 6. Masse 804 g. 243 corps. 92 etapes. 7 plateaux et 6 fichiers de cales. Achats 380,60 euros.
   Restent ouverts : rien construit ni mesure ; pied qui accroche 0,93 ; fil VIN de l'ESP32 debranche ; MG90S au-dessus de 6,0 V ; raideur du TPU ; seuil OFF du 2808.
   Mouvements v6 : 129 poses du vrai programme et 49 poses aux butees, 0 contact. 576 controles d'etats, 58 de page, cinematique : tout passe.
+RELECTURE V6 (24/12/2026) : 2 bloquants, 5 majeurs, 14 mineurs, tous confirmes. Detail : audits/relecture-v6.md.
+VERSION 6.1 : 330 ohms en travers du 1000 uF ; colliers enchaines par deux (11) ; sangles de batterie serrees par-dessous ; gabarit de bascule a 2 mm (plateau 0 refait) ; horloge avant echelle ; palonniers perces avant l'essai de couple, 172 et 265 g ; firmware v6.1 (motif de veille, alerte gardee, refus dits, GPIO23 relachee pendant l'ecriture).
+  Pieces du robot, visserie et resistance inchangees. 31 soudures. 92 etapes. Achats 380,60 euros, TPU 95A a avoir en plus. 604 controles d'etats.

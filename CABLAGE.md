@@ -9,6 +9,7 @@ Cinq schémas. Les numéros des fils sont ceux du tableau de [`specs/electroniqu
 ![Schéma de l'alimentation : batterie, fusible, bascule rouge, wattmètre, interrupteur, bornes W1 à W4](schemas/1-alimentation.svg)
 
 - **La diode et les condensateurs ont un sens.** La bande de la 1N5819 regarde l'ESP32. La bande des condensateurs est le côté −.
+- **Une 330 Ω est soudée en travers des pattes du 1000 µF** : elle le vide en une seconde après la coupure. Sans elle, les essais au multimètre échoueraient, même avec un câblage juste.
 - **W2, W3 et W4 se câblent dans la main**, avant d'être enclenchées : le couloir entre W2 et W3 ne fait que 15 mm.
 - **Le noir du 2808 va dans W4**, jamais sur le SEN0291 : la vis GND du SEN0291 reste libre.
 - Le fusible est un **mini 5 A** (brun clair). Il protège les fils d'un court-circuit, pas les servos.

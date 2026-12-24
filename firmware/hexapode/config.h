@@ -7,7 +7,7 @@
 // en memoire : decalages, sens, echelle, horloge du PCA9685, seuils de courant. Ici : les valeurs d'usine et leurs bornes.
 #pragma once
 #include <stdint.h>
-#define VERSION_FIRMWARE "v6"
+#define VERSION_FIRMWARE "v6.1"
 
 // ---------- Geometrie (mm). X avant, Y gauche, Z haut, Z = 0 sur l'axe des femurs
 constexpr float COXA = 31.0f, FEMUR = 35.0f, TIBIA = 60.0f;

@@ -1,10 +1,14 @@
 # Liste d'achats du scarabée
 
-24/12/2026. **Total : 380,60 € au plus probable, soit 381 €** (338 € au plus bas, 558 € au plus haut), ports, outils et consommables compris. Filament non compté.
+24/12/2026. **Total : 380,60 € au plus probable, soit 381 €** (338 € au plus bas, 558 € au plus haut), ports, outils et consommables compris. **Filament non compté : voir juste en dessous.**
 
 - **R** : prix relevé dans une recherche, pas sur la page du marchand. **E** : prix estimé. **Vérifier chaque prix et chaque stock dans le panier.**
-- Rien d'autre à acheter : la clé hexagonale de 2,0 mm est livrée avec l'imprimante Bambu Lab. **Mesurer sa grande branche : 45 mm au moins.** Plus courte, le montage se fait quand même dans l'ordre de la notice ; seul le démontage du pygidium devient plus long.
+- Hors filament (ci-dessous), rien d'autre à acheter : la clé hexagonale de 2,0 mm est livrée avec l'imprimante Bambu Lab. **Mesurer sa grande branche : 45 mm au moins.** Plus courte, le montage se fait quand même dans l'ordre de la notice ; seul le démontage du pygidium devient plus long.
 - Le kit fer à souder sans marque est remplacé par une **station Velleman** : des kits comparables ont fait l'objet d'alertes officielles pour choc électrique (audit de sécurité). Les lunettes, écrous et colliers pris chez Gotronic la financent.
+- **Filament à avoir avant de commencer**, non compté dans le total (quantités estimées, supports compris) :
+  - **PETG, environ 450 g** : châssis, pattes, outils ;
+  - **PLA, environ 70 g** : la coque ;
+  - **TPU 95A, 10 g** : les 6 patins et les 2 antennes. **Indispensable** : tous les calculs d'appui reposent sur ces patins souples. Pas de TPU chez vous ? 7 g suffisent : une chute d'un ami, d'un club ou d'un fablab, ou un [échantillon Prusament de 25 g](https://www.prusa3d.com/fr/produit/prusament-tpu-95a-jet-black-25g-sample/), environ 4 € plus le port (prix lu dans une recherche). Une bobine entière coûte environ 18 à 20 €, prix lus aussi dans une recherche. **Ces achats dépasseraient les 382 €** : à décider avant de commander. Le TPU se charge depuis une bobine extérieure, pas dans l'AMS.
 - Budget : 382 €. Il ne reste que 1,40 € de marge : le moindre prix qui a bougé fait dépasser. Voir la règle ci-dessous.
 - **Version 6** : si vous avez commandé avec la liste d'avant, il manque le lot de porte-fusibles « mini », le RUEF090, les résistances de 330 Ω et le foret de 1,5 mm. Les 1N5822, le RXEF050, le porte-fusible ATO et ses fusibles de 7,5 A ne servent plus.
 - **Fer YIHUA, étain Stannol ou multimètre UT33C+ déjà commandés ? Gardez-les**, ils sont meilleurs, et rayez les lignes marquées ◆.
@@ -51,7 +55,7 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] **1 ×** [condensateur 470 µF 16 V](https://www.gotronic.fr/art-condensateur-radial-470uf-16v-3386.htm) (04947), 0,20 € R
 - [ ] **1 ×** [condensateur 1000 µF 16 V](https://www.gotronic.fr/art-condensateur-radial-1000uf-16v-230.htm) (04952), 0,35 € R
 - [ ] **1 ×** [sachet de 10 résistances 22 kΩ](https://www.gotronic.fr/art-10-resistances-1-4w-22k-8486-2585.htm) (04052), 0,20 € R
-- [ ] **1 ×** [sachet de 10 résistances 330 Ω](https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm) (04030), 0,20 € R
+- [ ] **1 ×** [sachet de 10 résistances 330 Ω](https://www.gotronic.fr/art-10-resistances-1-4w-330-8486-2570.htm) (04030), 0,20 € R. Deux servent : la coupure, et la décharge du condensateur de 1000 µF.
 - [ ] **1 ×** [foret HSS de 1,5 mm](https://www.gotronic.fr/art-foret-hss-1-5-mm-7173.htm) (13269 ou 30385), 0,60 € R. Pour agrandir à la main les trous des palonniers.
 - [ ] **4 ×** [borne à leviers Wago 221-415](https://www.gotronic.fr/art-borne-a-leviers-wg415-24510.htm) (48709), 4,80 € R
 - [ ] **1 ×** [40 fils Dupont femelle-femelle 20 cm](https://www.gotronic.fr/cat-cables-de-connexion-rapide-1733.htm) (12322, page de rayon), 3,95 € R
@@ -63,7 +67,7 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] ◆ **1 ×** [station de soudage Velleman VTSS7](https://www.gotronic.fr/art-station-vtss7-26014.htm), 27,90 € R. 48 W, 160 à 480 °C, panne de 1,2 mm. Support de fer et éponge fournis d'après la notice : le vérifier sur la fiche.
 - [ ] **1 ×** [lunettes de protection B302, EN166](https://www.gotronic.fr/art-lunettes-de-securite-48036.htm) (30357), 2,90 € R
 - [ ] **3 ×** [sachet de 10 écrous à blocage M3](https://www.gotronic.fr/art-10-ecrous-a-blocage-m3-6512.htm) (11525), 1,05 € R. Besoin : **20**. 10 de rechange.
-- [ ] **1 ×** [100 colliers nylon 2,5 × 100](https://www.gotronic.fr/art-100-colliers-tf3-100-6656.htm) (11800), 1,20 € R. Besoin : **6** dans le robot, une dizaine sur la planche d'essai.
+- [ ] **1 ×** [100 colliers nylon 2,5 × 100](https://www.gotronic.fr/art-100-colliers-tf3-100-6656.htm) (11800), 1,20 € R. Besoin : **11** dans le robot, une dizaine sur la planche d'essai. Un seul ne fait pas le tour des modules : ils se posent par paires, bout à bout.
 - [ ] Port en point relais, 4,50 € R
 
 ### 4. Amazon.fr, une seule commande (110 €)
@@ -84,21 +88,21 @@ Le numéro entre parenthèses se tape dans la recherche du site.
 - [ ] **1** cutter, 2,50 € E
 - [ ] Colle cyanoacrylate, 3,00 € E
 - [ ] **1** rouleau de ruban isolant d'électricien, 2,50 € E
-- [ ] À récupérer, rien à payer : une planche en bois sèche d'environ 30 × 40 cm, sinon un carton rigide ; 31 pièces de 50 centimes ; une pince à épiler ; une règle graduée ; un stylo et du ruban de papier pour 18 étiquettes (sinon du papier tenu par du ruban isolant) ; un peu de pâte adhésive
+- [ ] À récupérer, rien à payer : une planche en bois sèche d'environ 30 × 40 cm, sinon un carton rigide ; 34 pièces de 50 centimes ; une pince à épiler ; une règle graduée ; un stylo et du ruban de papier pour 18 étiquettes (sinon du papier tenu par du ruban isolant) ; un peu de pâte adhésive
 
 ### Essai de couple, avant l'étape 2
 
 - [ ] Imprimer le plateau 0 (`../impression/LISEZMOI.md`). Le Moyeu tourne dans la Réglette, 2 vis M2×8 entrent jusqu'à la tête dans son bloc M2 sans le fendre, chaque module entre dans le gabarit.
 - [ ] Un MG90S et un MG92B : câble plus bas que la marche « FIL 8 », longueur du câble, trous du palonnier, épaisseur des cales (une valeur par modèle) (`../specs/sans_outils_v4.md`, §6).
 - [ ] Souder et câbler sur la table, faire les mesures du montage.
-- [ ] Un MG90S doit lever **155 g** à 10 cm, un MG92B **240 g** (20 puis 31 pièces de 50 centimes, voir `../specs/sans_outils_v4.md`, §6).
+- [ ] Un MG90S doit lever **172 g** à 10 cm, un MG92B **265 g** (22 puis 34 pièces de 50 centimes, voir `../specs/sans_outils_v4.md`, §6).
 - [ ] **Échec : renvoyer le lot, ne pas passer à l'étape 2.** Un achat en ligne se retourne en principe sous 14 jours : faire l'essai dès réception.
 
 ## Étape 2 : monter le robot (7 €)
 
 ### 6. Magasin : bricolage, mercerie, supermarché
 
-- [ ] Bande velcro de 16 mm au plus, 2 × 20 cm, 3,00 € E.
+- [ ] **2** attache-câbles velcro réutilisables de 20 cm, **16 mm de large au plus**, 3,00 € E. Double face : crochets d'un côté, boucles de l'autre. Pas une bande à coudre en deux parties. L'un des deux sera recoupé à 7 mm de large.
 - [ ] Petit tube de graisse **silicone**, rayon plomberie, 4,00 € E. Pas de graisse au pétrole.
 - [ ] Mousse de 2 mm : à récupérer dans un emballage
 

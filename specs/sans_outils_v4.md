@@ -99,11 +99,11 @@ L'ESP32 doit **tenir la broche OFF à la masse** (GPIO23 bas). S'il ne le fait p
 - **Ce que le montage est censé couper** : fil GPIO23 débranché, ESP32 retiré de ses fiches, bloqué au démarrage ou en redémarrage sans fin.
 - **Panne ajoutée** : un faux contact sur ce fil éteint le robot en marche. Il se pose sur ses pattes sans force.
 - **Non couvert** : ESP32 grillé avec GPIO23 collé à la masse ; résistance de 22 kΩ débranchée ; **ESP32 privé de son fil VIN alors que GPIO23 reste relié** (la puce éteinte peut retenir OFF : `electronique.md`, §5). Reste la **bascule rouge**.
-- **Essais à refaire robot monté, puis une fois par mois** : robot posé, moteurs coupés, page « Essais de coupure ». « Essai carte muette » relâche vraiment la broche OFF ; « Essai programme bloqué » fige vraiment le programme, et seul le chien de garde peut agir. Tout doit s'éteindre en moins de 6 s, lampe comprise. Encore allumé : bascule rouge, ne plus utiliser le robot. Pour rallumer, attendre 30 s. Le bouton EN ne sert qu'à l'essai sur la planche : dans le robot, il est sous la carte.
+- **Essais à refaire robot monté, puis une fois par mois** : robot posé, moteurs coupés, page « Essais de coupure ». « Essai carte muette » relâche vraiment la broche OFF ; « Essai programme bloqué » fige vraiment le programme, et seul le chien de garde peut agir. Tout doit s'éteindre en moins de 8 s, lampe comprise. Encore allumé : bascule rouge, ne plus utiliser le robot. Pour rallumer, attendre 30 s. Le bouton EN ne sert qu'à l'essai sur la planche : dans le robot, il est sous la carte.
 
 Ce que dit Pololu (extraits de recherche, pages bloquées d'ici) : OFF au-dessus de 1 V éteint ; éteint par défaut à la mise sous tension, sauf près de la tension maximale (20 V, loin de nos 6,6 V) ; **3,0 A avec 55 °C d'échauffement, 6,0 A avec 150 °C**. Prévu ici : 2,2 A en moyenne, 5,7 A en pointe. Le schéma n'est pas publié.
 
-## 4. Les 29 soudures
+## 4. Les 31 soudures
 
 Batterie jamais branchée pendant une soudure. Lunettes, fenêtre ouverte, mains lavées ensuite. Surface qui ne brûle pas, enfants et animaux hors de la pièce, fer débranché en partant. Brûlure : eau fraîche pendant au moins 10 minutes.
 **Station VTSS7** : panne fournie de 1,2 mm ; la poser à plat, par le côté, sur les gros fils et les cosses. Molette sur 350 pour commencer. L'étain doit fondre en 1 à 2 s au contact de la panne et rester brillant. Il reste en boule ou la soudure est grumeleuse : +20. La panne noircit aussitôt ou l'étain fume fort : −20. Ne pas laisser le fer chauffer posé plus de 5 min.
@@ -119,6 +119,7 @@ Batterie jamais branchée pendant une soudure. Lunettes, fenêtre ouverte, mains
 | 19 à 25 | Pololu 2808 : VIN, VOUT, GND en AWG20 ; **A et B** vers le bouton vert ; OFF ; et la patte − du 470 µF dans le second trou GND | 7 | fil dans trou | 380, 3 s |
 | 26 et 27 | Épissure OFF. 26 : la 330 Ω au bout du fil Dupont de GPIO23. 27 : fil venu de OFF + patte de la 22 kΩ + patte **+** du 470 µF + autre patte de la 330 Ω. L'autre patte de la 22 kΩ va dans W2 : repliée en deux, gainée jusqu'à 11 mm du bout | 2 | patte sur fil, puis 4 brins torsadés + gaine | 350, 4 s |
 | 28 et 29 | Bout du PCA9685 opposé au bornier : V+ et GND, reliés au bornier par 2 fils | 2 | fil dans trou | 380, 3 s |
+| 30 et 31 | Condensateur 1000 µF : une 330 Ω en travers de ses deux pattes, sous le corps. Gaine 2,4 sur chaque patte jusqu'à 8 mm du bout, un tour de ruban isolant autour de la résistance | 2 | patte sur patte | 350, 3 s |
 | — | *Facultatif, les yeux* : 2 LED, 2 résistances 220 Ω | 6 | patte sur fil + gaine | 350, 2 s |
 
 Du plus facile au plus délicat. **Aucune soudure sur la batterie, sur un câble de servo ni sur l'ESP32.**
@@ -133,12 +134,13 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 | Quand | Mesure | Valeur attendue |
 |---|---|---|
 | Après chaque soudure | continuité d'un bout à l'autre, puis tirer dessus | bip, rien ne bouge |
-| Montage fini, **batterie débranchée**, fusible retiré | SDA–SCL, 3V3–GND, W2–W4 (ou W3–W4) | **pas de bip continu**. W2–W4 peut biper une seconde (condensateur) |
+| Montage fini, **batterie débranchée**, fusible retiré | SDA–SCL, 3V3–GND, W2–W4 (ou W3–W4) | **pas de bip continu** |
+| Idem | W2–W4, en résistance, pointe rouge sur W2 | 250 à 350 Ω : la résistance du 1000 µF. Bien plus : elle est coupée |
 | Idem | W2–W3 ; masse du 2808 – W4 | bip franc |
 | Idem | fiche GPIO23 – broche OFF | environ 330 Ω |
 | Idem | SDA–3V3 et SCL–3V3 | 1 à 10 kΩ |
 | Idem | V+ et VCC du PCA9685 | pas de bip : jamais reliés |
-| Idem | broche OFF – W2 | environ 22 kΩ après quelques secondes. Moins de 1 kΩ : court-circuit |
+| Idem | broche OFF – W2 | la valeur monte lentement, les condensateurs se chargent : environ 22 kΩ après 30 s. Bloquée sous 1 kΩ : court-circuit |
 | Idem | broche OFF – masse, pointe rouge sur OFF | pas de bip continu. **Ne dit rien du sens du condensateur** |
 | Idem, **à l'œil** | bande claire des 2 condensateurs ; bande de la diode | condensateurs : bande vers GND (1000 µF) et vers la masse du 2808 (470 µF) ; 1N5819 : vers l'ESP32. Comparer à une photo, faire relire |
 | Idem | les deux cosses de la bascule | arrêt : ouvert ; marche : bip |
@@ -147,14 +149,14 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 | **Dans le robot, avant la Plaque basse** : batterie loin, fusible posé, bascule sur marche | contact + de la prise verte à W1, puis à la vis IN+ ; contact − au bout noir | bip ; aucun entre + et −. Robot fermé, W1 et le fusible sont hors d'atteinte |
 | **Dans le robot, fermé** : bascule sur arrêt, batterie branchée | W2–W4 | moins de 0,3 V. Avant : batterie seule à sa prise, +6,4 à +6,8 V |
 | Fusible posé, ni ESP32 ni servo, bascule sur marche | W2–W4 avant d'appuyer sur Départ | moins de 0,3 V |
-| Appui sur Départ | W2–W4 | tension de la batterie, puis **retombe seule sous 0,3 V en 1 à 6 s**. Immédiate : rebond ou second appui, attendre 30 s, recommencer |
+| Appui sur Départ | W2–W4 | tension de la batterie pendant 1 à 6 s, puis **chute seule sous 0,3 V en moins de 2 s**. Chute lente : la 330 Ω du 1000 µF. Immédiate : rebond ou second appui, attendre 30 s, recommencer |
 | ESP32 rebranché, **batterie et USB débranchés** | 3V3 à VCC du PCA9685 ; GND à W4 ; VIN–3V3, VIN–GND, 3V3–GND | bip ; bip ; **aucun bip continu** sur les trois derniers |
 | ESP32 programmé, USB retiré, Départ | W2–W4, puis W3–W4 | tension batterie à 0,1 V près, stable ; la même. Jamais plus de 6,8 V |
 | Idem | broches VIN et 3V3 de l'ESP32 | 5,9 à 6,6 V ; 3,2 à 3,4 V |
 | Idem | page du robot | tension à 0,1 V près du multimètre ; courant 0,1 à 0,2 A |
-| Tenir EN/RST de l'ESP32, **sur la planche** | W2–W4 | sous 0,3 V en moins de 6 s |
-| Page, « Couper toute l'alimentation » | W2–W4 | sous 0,3 V en moins de 1 s |
-| Page, « Essai carte muette », puis « Essai programme bloqué » | W2–W4 | sous 0,3 V en moins de 6 s, chaque fois |
+| Tenir EN/RST de l'ESP32, **sur la planche** | W2–W4 | sous 0,3 V en moins de 8 s |
+| Page, « Couper toute l'alimentation » | W2–W4 | sous 0,3 V en moins de 2 s |
+| Page, « Essai carte muette », puis « Essai programme bloqué » | W2–W4 | sous 0,3 V en moins de 8 s, chaque fois |
 | Montage dans le robot : W2 et W3 câblés dans la main, **avant de les enclencher** | tirer sur chaque fil ; continuité de chaque fil à sa borne | rien ne sort ; bip |
 | Ruban ôté bascule sur arrêt, puis robot allumé : **retirer la seule fiche VIN de l'ESP32**, tous modules branchés, servos débranchés | W2–W4 | sous 0,3 V en moins de 10 s. **Sinon : bascule rouge.** Voir ci-dessous |
 | Bascule **sur arrêt**, câble USB branché | W2–W4 | moins de 0,5 V dans la première minute |
@@ -166,14 +168,14 @@ Avant : tout est fixé sur une planche en bois sèche ou un carton rigide. Borne
 
 À faire **sur la table, électronique câblée, avant d'imprimer les pattes en série**. Un servo de chaque type. **Pas d'eau sur cette table.** Il remplace l'achat d'un testeur de servo et évite une commande à part.
 
-1. Imprimer un levier : trou de fixation au palonnier, trou d'accrochage à **100 mm** de l'axe. Servo dans la bride imprimée, au bord de la table, **2 kg de livres posés dessus** ; rien à serrer.
+1. Percer d'abord à la main, au foret de 1,5 mm, les trous à 9 et 14 mm du palonnier simple : sans cela, la vis M2 fend le nylon. Imprimer un levier : trou de fixation au palonnier, trou d'accrochage à **100 mm** de l'axe. Servo dans la bride imprimée, au bord de la table, **2 kg de livres posés dessus** ; rien à serrer.
 2. Peser avec des pièces de 50 centimes (7,80 g l'une), dans un petit sachet accroché au crochet.
-   **MG90S : 20 pièces = 156 g. MG92B : 31 pièces = 242 g.** Le sachet s'ajoute : quelques grammes, du bon côté.
+   **MG90S : 22 pièces = 172 g. MG92B : 34 pièces = 265 g.** Le sachet s'ajoute : quelques grammes, du bon côté. L'essai se fait vers 6,5 V alors que les marges sont calculées à 6,0 V : ces masses comptent les 8 % de différence.
 3. Page du robot, Calibration : **Centrer**, ARRÊT, bascule sur arrêt, poser le levier horizontal, rallumer. Choisir « Avant droite », puis « Hanche » (voie 0) ou « Fémur » (voie 1), **Centrer**, accrocher le sac, puis **+1°** ou **−1°** plusieurs fois, celui qui fait monter.
 4. Bon si le levier monte et tient **1 à 2 s**. Ensuite, soulager : le MG92B dépasse le seuil de courant du centrage et le robot est censé couper après 2 s.
    Servo retenu à la main : **lâcher après 5 s**. Avec un seul servo branché, le courant peut rester sous le seuil : si rien ne coupe, n'en rien conclure sur la protection.
 5. Mauvais : ne pas monter ce lot, le renvoyer.
-6. Sac ôté, tant que le levier est là : régler l'**échelle** de chaque modèle et l'**horloge** de la carte (`../firmware/README.md`, §4).
+6. Sac ôté, tant que le levier est là : régler l'**horloge** de la carte, **puis** l'**échelle** de chaque modèle (`../firmware/README.md`, §4).
 
 Compter ensuite la masse du robot : grammages du logiciel de tranche + masses des fiches. Prévue : 804 g. Au-dessus de 830 g, le dire avant la première marche.
 

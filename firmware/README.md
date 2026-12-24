@@ -40,7 +40,7 @@ Il faut un ordinateur (Windows, Mac ou Linux) et un **câble USB de données**. 
 8. À « Hard resetting… », c'est fini. Appuyer une fois sur **EN** (ou RST) : le moniteur doit afficher
 
    ```
-   Scarabee, firmware v6
+   Scarabee, firmware v6.1
    Wi-Fi : Scarabee   mot de passe : ............   page : http://192.168.4.1
    MPU6050 ABSENT, capteur de courant ABSENT
    ```
@@ -70,14 +70,14 @@ Faire d'abord toutes les mesures de `../specs/sans_outils_v4.md`, §5. Puis :
 1. **USB retiré.** Montage fixé sur sa planche, lunettes, visage écarté, main sur la bascule. Bascule rouge sur marche, puis **bouton vert**. La lampe de l'ESP32 reste allumée.
 2. La page affiche la tension de la batterie. Écart de plus de 0,1 V avec le multimètre : vérifier la vis IN− et le faisceau du SEN0291.
 3. Courant affiché, servos coupés : 0,1 à 0,2 A. S'il est 10 fois faux : lire la grosse résistance du SEN0291. R010 = 0,010 dans `SHUNT_OHM` (`config.h`).
-4. **Tenir EN** : tout doit s'éteindre en 1 à 6 s. Attendre 30 s, bouton vert. Cet essai ne se fait que sur la planche : dans le robot, EN est sous la carte.
-5. Page, **Essais de coupure**, les trois, l'un après l'autre. Attendre 30 s et rappuyer sur le bouton vert entre deux. **USB débranché** : sans batterie, ou capteur de courant absent, la page refuse ces essais.
+4. **Tenir EN** : tout doit s'éteindre en 1 à 8 s. Attendre 30 s, bouton vert. Cet essai ne se fait que sur la planche : dans le robot, EN est sous la carte.
+5. Page, **Essais de coupure**, les trois, l'un après l'autre. Attendre 30 s et rappuyer sur le bouton vert entre deux. **USB débranché.** Bascule sur arrêt et USB branché, la page les refuse. Capteur de courant absent, elle les lance quand même, sans pouvoir dire si la coupure a agi.
 
    | Bouton | Ce qu'il fait vraiment | Résultat attendu |
    |---|---|---|
-   | **Couper toute l'alimentation** | GPIO23 passe à l'état haut | tout s'éteint en moins de 1 s |
-   | **Essai carte muette** | GPIO23 est relâchée : plus rien ne retient la coupure, comme avec EN | tout s'éteint en moins de 6 s |
-   | **Essai programme bloqué** | la tâche de commande entre dans une vraie boucle sans fin, GPIO23 encore tenue ; seul le chien de garde peut agir, au bout de 3 s | tout s'éteint en moins de 6 s (3,6 s simulé). Au rallumage, la page affiche en principe « Dernière extinction : redémarrage anormal : programme bloqué » |
+   | **Couper toute l'alimentation** | GPIO23 passe à l'état haut | tout s'éteint en moins de 2 s |
+   | **Essai carte muette** | GPIO23 est relâchée : plus rien ne retient la coupure, comme avec EN | tout s'éteint en moins de 8 s |
+   | **Essai programme bloqué** | la tâche de commande entre dans une vraie boucle sans fin, GPIO23 encore tenue ; seul le chien de garde peut agir, au bout de 3 s | tout s'éteint en moins de 8 s (3,6 s simulé). Au rallumage, la page affiche en principe « Dernière extinction : redémarrage anormal : programme bloqué » |
 
    La lampe de l'ESP32 doit s'éteindre aussi, et la page perdre la liaison.
 6. Servos débranchés, tous les modules branchés, bascule sur arrêt, ôter le ruban de la fiche VIN de l'ESP32, rallumer, puis **retirer cette seule fiche** : W2–W4 doit passer sous 0,3 V en moins de 10 s. Bascule sur arrêt avant de la remettre.
@@ -100,14 +100,18 @@ La page affiche l'échec une seule fois : rallumé, le robot accepterait de marc
 | courant lu trop bas pour un robot debout | sur un support : « Essai pattes en l'air » oublié. Au sol : vis IN+ et IN− du SEN0291, fils inversés ou qui se touchent. Ne pas marcher avant d'avoir trouvé |
 | LA COUPURE N'A PAS AGI | **bascule rouge tout de suite**, puis vérifier le fil GPIO23 et la broche OFF |
 | LA COUPURE AUTOMATIQUE N'A PAS AGI | **bascule rouge tout de suite**, puis vérifier la résistance de 22 kΩ dans W2 et l'épissure OFF |
+| liaison perdue 10 s | l'écran du téléphone s'est mis en veille, ou il est trop loin. Régler sa mise en veille sur 10 min ou « jamais » |
+| refus : ARRÊT d'abord. Panne : … | un bouton a été pressé pendant une panne. Lire la panne, ARRÊT, corriger, recommencer. L'ARRÊT efface les décalages non enregistrés |
 | vérifiez d'abord les 18 sens de rotation | essai des sens jamais validé, ou un sens, une échelle ou l'horloge changés depuis : §5 |
 | décalages non enregistrés : effacés par l'ARRÊT | normal pendant les essais. Un décalage à garder s'enregistre avant l'ARRÊT |
 
 ## 4. Essai de couple
 
-Un servo de chaque type, avant d'imprimer les pattes en série. Le brancher sur la voie **0** (page : Avant droite, Hanche) pour un MG90S, sur la voie **1** (Avant droite, Fémur) pour un MG92B. **Bascule sur arrêt à chaque changement de servo, et pour visser le levier.** Pour le MG92B, visser dans le levier un palonnier de son propre sachet : ceux du MG90S n'ont pas les mêmes cannelures. Suivre `../specs/sans_outils_v4.md`, §6 : pièces de 50 centimes, pas d'eau près du montage. La page s'ouvre sur un autre servo : choisir d'abord la patte et l'articulation. Employer celui de **+1°** ou **−1°** qui fait monter le levier. **Ne pas enregistrer** ces décalages : l'ARRÊT les efface.
+Un servo de chaque type, avant d'imprimer les pattes en série. Le brancher sur la voie **0** (page : Avant droite, Hanche) pour un MG90S, sur la voie **1** (Avant droite, Fémur) pour un MG92B. **Bascule sur arrêt à chaque changement de servo, et pour visser le levier.** Pour le MG92B, visser dans le levier un palonnier de son propre sachet : ceux du MG90S n'ont pas les mêmes cannelures. **Percer d'abord les trous des deux palonniers au foret de 1,5 mm**, sinon la vis les fend. Suivre `../specs/sans_outils_v4.md`, §6 : pièces de 50 centimes, pas d'eau près du montage. La page s'ouvre sur un autre servo : choisir d'abord la patte et l'articulation. Employer celui de **+1°** ou **−1°** qui fait monter le levier. **Ne pas enregistrer** ces décalages : l'ARRÊT les efface.
 
-**Échelle, au même moment.** Sac ôté, règle debout près du crochet, levier de 100 mm :
+**Horloge de la carte servos, d'abord.** Sac ôté, règle debout près du crochet, MG90S, levier en place. Réglée après l'échelle, son erreur compterait deux fois. Bascule sur arrêt, le brancher sur la rallonge du genou avant droit (GPIO25), **Centrer**, repérer la hauteur du crochet. Bascule sur arrêt, voie 0, **Centrer**. Écart de plus de 2 mm : ARRÊT, **Horloge +** ou **−** d'un cran (la page demande confirmation), recommencer.
+
+**Échelle, ensuite.** Même installation, levier de 100 mm :
 
 1. **Centrer**, **0**, puis **−5°** trois fois. Noter la hauteur du crochet.
 2. **+5°** six fois. Noter la nouvelle hauteur.
@@ -115,9 +119,7 @@ Un servo de chaque type, avant d'imprimer les pattes en série. Le brancher sur 
 
 Une fois pour un MG90S (voie 0), une fois pour un MG92B (voie 1). Moins de 43 ou plus de 64 mm : le programme refuse. Refaire la mesure ; si elle se confirme, ce n'est pas un servo de 180° : renvoyer le lot.
 
-**Horloge de la carte servos.** Même MG90S, levier en place. Bascule sur arrêt, le brancher sur la rallonge du genou avant droit (GPIO25), **Centrer**, repérer la hauteur du crochet. Bascule sur arrêt, voie 0, **Centrer**. Écart de plus de 2 mm : ARRÊT, **Horloge +** ou **−** d'un cran (la page demande confirmation), recommencer.
-
-**Échelle et horloge se règlent avant le calage des pattes.** Changées après, elles déplacent les neutres : le programme annule « Les 18 sens sont bons » et refuse d'armer. Refaire alors les neutres au gabarit (§5.1, points 5 à 7), puis valider de nouveau. Une échelle déjà juste à 1 % près n'est pas modifiée.
+**Horloge et échelle se règlent avant le calage des pattes.** Changées après, elles déplacent les neutres : le programme annule « Les 18 sens sont bons » et refuse d'armer. Refaire alors les neutres au gabarit (§5.1, points 5 à 7), puis valider de nouveau. Une échelle déjà juste à 1 % près n'est pas modifiée.
 
 ## 5. Calage et calibration
 
@@ -168,8 +170,9 @@ En bas de la page, « En mémoire » liste les sens inversés, l'échelle, l'hor
 
 Un pied imprimé, un palonnier et un jeu de pivot font facilement 1 mm d'écart. Un pied 1 mm trop court ne porte rien, et ses voisins calent.
 
-1. Sol dur et plat : carrelage ou verre. Robot debout et immobile.
-2. Glisser une bande de papier sous chaque pied et la tirer doucement. Doigts à plat, loin des pattes.
+1. Sol dur et plat : carrelage ou verre. Écran du téléphone toujours allumé : éteint, le robot se couche après 10 s.
+2. « Alimenter » : ventre posé, les pieds restent à 2 mm du sol. Glisser alors une bande de papier de 3 × 20 cm sous chacun, dans l'axe de la patte. Retirer les mains, **puis** « Se lever ». Sous un pied qui porte déjà, le papier n'entre pas.
+   Robot debout et immobile, tirer chaque bande de 1 cm, doucement. Doigts à plat, loin des pattes.
 3. Page, **« Mise à niveau des pieds »**. Le papier file sans frotter : **descendre** cette patte. Il est coincé bien plus fort que sous les autres : **monter**. Un appui = 0,5° au fémur, environ 0,2 mm au pied.
 4. Deux tours, jusqu'à six frottements semblables. **« Enregistrer la mise à niveau » avant l'ARRÊT**, qui efface le reste. Deux minutes sans appui : il se couche. Le relever, rien n'est perdu.
 5. Plus de 10 appuis sur une même patte : c'est son neutre qui est faux. Reprendre §5.1 au gabarit.
@@ -202,9 +205,10 @@ Il s'arrête 3 à 4 s toutes les 20 s (contrôle du courant), plus tôt si le co
 
 - **Compilé et lié pour ESP32**, cœur 2.0.17, sans avertissement ni bibliothèque externe : 825 ko, 63 % de la place. Fait avec un script reprenant les options du cœur, **pas avec l'IDE Arduino**.
 - **Cinématique et allures** sur PC : 43 056 poses, 254 466 essais de la butée du genou, stabilité, lever et coucher.
-- **Vrai programme avec un matériel simulé** : 576 contrôles. Sur la version 5, 42 erreurs introduites exprès : 41 détectées, la dernière sans effet. Cette épreuve n'a pas été refaite pour la version 6.
+- **Vrai programme avec un matériel simulé** : 604 contrôles. Sur la version 5, 42 erreurs introduites exprès : 41 détectées, la dernière sans effet. Pour la version 6.1, épreuve refaite seulement sur les 6 lignes corrigées : 6 détectées sur 6.
 - **Page web dans un navigateur** : 58 contrôles.
 - **Nouveautés de la version 6** : chien de garde à 3 s qui ne surveille plus que la tâche de commande ; départs des impulsions étalés ; motif d'extinction écrit avant la coupure ; pose de contrôle toutes les 20 s ; mise à niveau des pieds.
+- **Nouveautés de la version 6.1** : une mémoire bloquée n'empêche plus la coupure (GPIO23 est relâchée pendant l'écriture) ; motif affiché quand le téléphone se met en veille ; l'ARRÊT n'efface plus l'alerte « la coupure n'a pas agi » ; en panne, un bouton refusé le dit.
 - **Jamais exécuté sur une vraie carte ni avec de vrais servos.** Wi-Fi, mémoire, chien de garde, capteur et coupure réels restent à essayer. Les délais de coupure viennent d'un modèle du circuit. Les étapes de l'IDE ci-dessus viennent de sa documentation et n'ont pas été rejouées.
 
 Relancer les tests (facultatif), depuis `tests/` :

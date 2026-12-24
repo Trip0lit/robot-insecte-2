@@ -88,10 +88,7 @@ Marge minimale selon la masse (cas le plus severe) :
     900 g    1.69       1.54           1.35         1.18
     920 g    1.66       1.51           1.32         1.15
 
-Lever du corps depuis le ventre au sol (Z femur = 26) :
-  rayon 63.0 femur  64.4 deg 6 pattes                 couple  0.43 marge  5.55
-  rayon 63.0 femur  64.4 deg 3 pattes, avant/arriere  couple  0.77 marge  3.09
-  rayon 63.0 femur  64.4 deg 3 pattes, milieu         couple  1.41 marge  1.68
+Lever du corps depuis le ventre au sol, pieds inegaux et facteur dynamique compris : appuis.py.
 
 Angles articulaires :
   debout         femur   33.8  tibia absolu   -97.8  genou relatif  -131.5  genou a r=60 z=19
@@ -140,6 +137,11 @@ Coupure commandee par GPIO23 (3,3 V, 330 ohms en serie, 470 uF) :
   si la broche passe a la masse condensateur charge a 3,3 V : 10 mA au lieu de plus de 100 mA sans la resistance
 Rallumage : le condensateur se vide par 22 k, tau = 10 s ; sous 0,3 V en 25 s -> attendre 30 s
   L'ESP32 doit mettre GPIO23 a la masse avant ce delai : setup() le fait en premier, vers 0,3 a 0,7 s (estime).
+Tension sur W2 et W3 apres la coupure (1000 uF, seules charges : la 22 k et la resistance soudee sur ses pattes) :
+  sans resistance                  6.36 V apres 1 s, 5.57 V apres 6 s ; sous 0,3 V jamais en 60 s
+  avec 330 ohms, 1000 uF           0.32 V apres 1 s, 0.01 V apres 6 s ; sous 0,3 V en 1.0 s
+  avec 330 ohms, 1200 uF (+20 %)   0.52 V apres 1 s, 0.01 V apres 6 s ; sous 0,3 V en 1.2 s
+  330 ohms : 20 mA en permanence, 0.13 W a 6,6 V, 0.16 W a 7,3 V, pour 0,25 W admis
 
 Colonnes, flexion entre plaques, 26 N lateraux partages par 8 :
   D6 : 2.7 MPa entre couches (PETG debout : 20 a 30 MPa, ordre de grandeur) ; paroi autour de la vis 1.75 mm

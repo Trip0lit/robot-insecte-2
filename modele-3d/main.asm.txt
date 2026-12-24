@@ -28,7 +28,7 @@ assembly "Robot scarabée" {
   use current = part("wattmetre.part")
   use current_ties = part("collier.part", w: 22, h: 12, copies: 2)
   use fuse_ties = part("collier.part", w: 28.8, h: 14.2, copies: 2)
-  use w1_tie = part("collier.part", w: 30, h: 8.4)
+  use w1_tie = part("collier.part", w: 30, h: 8.4, head: 6.2)
   use esp = part("esp32.part")
   use pca = part("pca9685.part")
   use capacitor = part("condensateur.part")

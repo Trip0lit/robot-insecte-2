@@ -9,7 +9,7 @@ part "Gabarit de contrôle des modules" {
   sketch plan on xy {
     // Passages : ESP32 retourné, borne, porte-fusible, batterie, bascule, bouton, servo
     esp = rect(52.1, 28.9, center: [-46, 36]) + rect(56.6, 10, center: [-46, 36]) - rect(8, 7, center: [-69.5, 24.3]) - rect(8, 7, center: [-22.5, 24.3]) - rect(8, 7, center: [-69.5, 47.7]) - rect(8, 7, center: [-22.5, 47.7])
-    thru = rect(30.4, 8.8, center: [22, 14]) + rect(26.5, 13.5, center: [17, -1]) + rect(35, 16.5, center: [-18, 7]) + rect(19.5, 13, center: [43, -2]) + circle(d: 7.4, center: [66, -1]) + rect(23.2, 12.5, center: [-55, -23])
+    thru = rect(30.4, 8.8, center: [22, 14]) + rect(26.5, 13.5, center: [17, -1]) + rect(35, 16.5, center: [-18, 7]) + rect(19.6, 13.1, center: [43, -2]) + circle(d: 7.4, center: [66, -1]) + rect(23.2, 12.5, center: [-55, -23])
     outline = rect(160, 110, corner: 4) - esp - thru - polygon([[-80, 35.8], [-78, 37], [-80, 38.2]])
   }
   body = extrude(plan, t)
@@ -20,9 +20,9 @@ part "Gabarit de contrôle des modules" {
   seats_cut = cut(seats, depth: 1.5)
   sketch servo_seat on xy(t) { outline = rect(33, 12.9, center: [-55, -23]) }
   servo_pocket = cut(servo_seat, depth: 1.2)
-  // Bascule : paroi de 1,2 comme sur le robot
+  // Bascule : même trou et même paroi de 2 mm que le Pygidium
   sketch rocker_seat on xy(t) { outline = rect(22, 15.6, center: [43, -2]) }
-  rocker_pocket = cut(rocker_seat, depth: t - 1.2)
+  rocker_pocket = cut(rocker_seat, depth: t - 2)
   // Bouton : même épaisseur que la façade et la visière réunies
   sketch button_seat on xy(t - 0.4) { outline = circle(d: 14, center: [66, -1]) - circle(d: 7.4, center: [66, -1]) }
   button_ring = extrude(button_seat, 0.6)

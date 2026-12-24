@@ -1,6 +1,8 @@
-# Plateaux d'impression, version 6
+# Plateaux d'impression, version 6.1
 
 Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm du bord. Rien n'a encore été imprimé.
+
+**Ouvrir chaque fichier comme un projet** : Bambu Studio, Fichier > Ouvrir un projet, un plateau à la fois. S'il propose d'importer « la géométrie seulement », refuser : les supports, les bordures et les réglages par pièce seraient perdus. Un message disant que le fichier ne vient pas de Bambu Lab est normal. Avant de lancer, vérifier que les supports sont cochés pour les pièces du tableau. (Lu dans le code de Bambu Studio, pas essayé.)
 
 | Ordre | Fichier | Matière | Contenu | Supports |
 |---|---|---|---|---|
@@ -13,6 +15,8 @@ Lit 256 × 256 (Bambu A1, P1 ou X1). Toutes les pièces restent à plus de 10 mm
 | 5 | `5-robot-pla-coque.3mf` | PLA, 48 g | pronotum, élytres, pygidium, tête, 2 mandibules, porte | pronotum, pygidium |
 | 6 | `6-robot-tpu.3mf` | TPU 95A, 7 g | 6 patins, 2 antennes | non |
 
+**Filament à avoir**, supports et outils compris (estimé) : PETG 450 g, PLA 70 g, TPU 95A 10 g. Le TPU se charge depuis une bobine posée à l'extérieur : trop souple pour l'AMS.
+
 Les plateaux 2, 3 et 4 font 216 g de PETG à eux trois, cales comprises, hors supports. Durées : à lire dans le logiciel de tranche.
 
 **Pourquoi un plateau 4 ?** Les petites pièces hautes (moyeux, capuchons, colonnes) étaient mêlées aux pattes : une seule qui se décolle gâchait tout le plateau. Elles sont maintenant à part, avec une bordure de 4 mm autour des colonnes et des pièces qui tiennent sur peu de surface. **Une pièce ratée ne coûte plus que ce petit plateau.** Il y a des moyeux, des capuchons et une colonne d'avance.
@@ -23,7 +27,7 @@ Les coxas, tibias et flasques sont gravés **G** (gauche du robot) ou **D** (dro
 
 1. **Moyeu dans la réglette.** L'enfiler dans les trois trous. Il doit tourner sans forcer et sans ballotter dans celui à **2 points** (Ø 9,70, la cote du robot). Sinon, voir « Compensation des trous ».
 2. **Vis M2 dans la réglette.** Le bloc marqué **M2** a deux trous de Ø 1,65, profonds de 8,5, comme ceux du robot : un debout (dessus, comme les plots des cartes) et un couché (sur le côté, comme les coxas et les tibias). Y visser une M2×8. Elle doit mordre et **entrer jusqu'à la tête**, à la main, sans fendre le bloc. S'arrêter dès que la tête touche. Si elle tourne dans le vide ou si le bloc se fend : ne pas imprimer les plateaux 2 à 4, le diamètre est à corriger dans le modèle.
-3. **Gabarit des modules.** Chaque pièce reçue doit entrer dans son logement, porte-fusible compris (fusible posé, capot refermé). Les 4 trous de l'ESP32 tombent sur les picots, à 47 × 23,4 mm : d'autres cartes à 30 broches ont d'autres cotes. Sinon, ne pas imprimer la pièce concernée.
+3. **Gabarit des modules.** Chaque pièce reçue doit entrer dans son logement, porte-fusible compris (fusible posé, capot refermé). La bascule doit s'y enclencher et tenir : le logement a la paroi de 2 mm et le trou du pygidium. Les 4 trous de l'ESP32 tombent sur les picots, à 47 × 23,4 mm : d'autres cartes à 30 broches ont d'autres cotes. Sinon, ne pas imprimer la pièce concernée.
 4. **Câble du servo.** Poser un servo de chaque modèle debout sur le gabarit, contre la marche **FIL 8**. Son câble doit sortir plus bas que le dessus de la marche. Sinon, il ne passera pas dans la coxa ni dans le tibia.
 5. **Épaisseur de cale.** Le même servo contre l'escalier, son oreille au-dessus des marches. La plus haute marche qui passe donne l'épaisseur gravée devant. **Mesurer un MG90S, puis un MG92B : leurs valeurs peuvent différer.** Imprimer ensuite `cales/cales-<valeur>.3mf` pour chacun : il en faut 24 pour les MG90S, 12 pour les MG92B, le fichier en contient 38. **0** : pas de cale. **2,4 ou 2,9** : vis M2×10 aux servos à la place des M2×8.
 
