@@ -6,6 +6,8 @@ Soudures, réglages du fer et mesures attendues : `sans_outils_v4.md`, §4 et §
 
 ## 1. Alimentation
 
+Les mêmes liaisons, dessinées : [`CABLAGE.md`](../CABLAGE.md).
+
 ```
 Batterie LiFe 2S ─ prise MPX ─[W1]─ fusible 7,5 A ─ bascule rouge ─ IN+ [SEN0291] IN− ─ VIN [Pololu 2808] VOUT ─[W2]
 [W2] ─ 2 diodes 1N5822 en parallèle (bande vers W3) ─[W3] ─ PCA9685 V+  (et + des 2 genoux droits)

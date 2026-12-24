@@ -6,7 +6,19 @@ Robot à six pattes en forme de scarabée : 18 servos, un ESP32, une batterie Li
 
 **Prototype.** Tout vient de calculs et de simulations. Rien n'a encore été imprimé, monté ni essayé en vrai.
 
-La notice pas à pas (89 étapes) est dans [`NOTICE.md`](NOTICE.md). La version avec les vues 3D et le câblage est l'onglet **Build it** de [la page du robot](https://claude.ai/artifact/ESCb4xPUMpykbgqaDFt3jS), que seul son propriétaire peut ouvrir.
+- [**Notice pas à pas**](NOTICE.md), 89 étapes
+- [**Schémas de câblage**](CABLAGE.md)
+- [**Vue 3D**](#voir-le-robot-en-3d)
+
+La notice animée, étape par étape en 3D, est l'onglet **Build it** de [la page du robot](https://claude.ai/artifact/ESCb4xPUMpykbgqaDFt3jS), que seul son propriétaire peut ouvrir.
+
+## Voir le robot en 3D
+
+- **Tout de suite, sur GitHub** : ouvrir [`vue-3d/robot.stl`](vue-3d/robot.stl) et tourner avec la souris. Une seule couleur, sans les fils. Fichier d'aperçu, à ne pas imprimer.
+- **En couleur, avec les fils** : télécharger [`docs/index.html`](docs/index.html) (bouton « Download raw file ») et l'ouvrir dans un navigateur. Il marche sans internet. On peut masquer la coque, écarter les pièces, et toucher un fil pour savoir où il va.
+- **En ligne, sans rien télécharger** : le propriétaire du dépôt active la page une seule fois. *Settings*, *Pages*, *Deploy from a branch*, branche `main`, dossier `/docs`, *Save*. Elle s'ouvre ensuite à l'adresse <https://trip0lit.github.io/robot-insecte-2/>.
+
+![Le robot, pièces écartées](images/eclate-3d.png)
 
 ## Avant toute mise sous tension
 
@@ -33,7 +45,9 @@ La notice pas à pas (89 étapes) est dans [`NOTICE.md`](NOTICE.md). La version 
 |---|---|
 | `achats/` | la liste, avec les liens et les prix relevés |
 | `impression/` | 6 plateaux pour Bambu A1, P1 ou X1, les cales, et leur mode d'emploi |
+| `schemas/` | les 5 schémas de câblage, réunis et expliqués dans [`CABLAGE.md`](CABLAGE.md) |
+| `docs/`, `vue-3d/` | la vue 3D interactive et le fichier d'aperçu |
 | `firmware/` | le programme de l'ESP32 et son mode d'emploi pour débutant |
-| `specs/` | le schéma électrique, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
+| `specs/` | le tableau des 25 fils, les contrôles au multimètre, les calculs et le journal de conception. `spec.md` est en partie périmé, c'est écrit dedans |
 | `modele-3d/` | les fichiers source du modèle (format 3D Builds) et de ses essais de résistance |
 | `audits/` | les relectures des versions 1, 4 et 5. Les défauts que cite la dernière ont été corrigés ou atténués ensuite, sauf mention contraire dans la notice |

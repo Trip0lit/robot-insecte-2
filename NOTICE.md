@@ -1,6 +1,6 @@
 # Notice de montage
 
-Copie lisible de l'onglet Build it, sans les vues 3D ni les schémas de câblage. **Suivre les étapes dans l'ordre.**
+Copie lisible de l'onglet Build it. **Suivre les étapes dans l'ordre.** À garder ouverts à côté : les [schémas de câblage](CABLAGE.md) et la [vue 3D](README.md#voir-le-robot-en-3d).
 
 > Prototype : rien n'a encore été construit ni essayé en vrai. Faire vérifier la conception, le câblage et la batterie par une personne qualifiée avant la première mise sous tension.
 
@@ -234,6 +234,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - 2808 : VIN sur la vis IN−, GND sur la vis GND, VOUT dans W2.
 - De W2 à W3 : les 2 diodes 1N5822, bande côté W3.
 - Dans W2 aussi : la patte de la 22 kΩ et celle de la 1N5819.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
 ### 29. Câbler les masses et les signaux
 
@@ -242,6 +243,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - ESP32 : 3V3, GND, 21 vers SDA, 22 vers SCL, 23 vers l'épissure OFF, 27 vers OE, 25 genou avant droit, 26 genou arrière droit, VIN, GND.
 - PCA9685 : 3V3 sur VCC, jamais sur V+.
 - SEN0291 : interrupteurs A0 sur 1, A1 sur 0. Ruban isolant sur les fiches VIN et GND de l'ESP32.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes), [schéma 4, ESP32 à enficher](CABLAGE.md#4-broches-de-lesp32-pour-enficher-les-fils).
 
 ### 30. Contrôler sans batterie
 
@@ -251,12 +253,14 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Résistance : 1 à 10 kΩ de SDA à 3V3 et de SCL à 3V3. Environ 22 kΩ de OFF à W2.
 - À l'œil, car aucune mesure ne le dit : bande des 2 condensateurs vers GND, bande des 1N5822 vers W3.
 - Une valeur anormale : arrêtez-vous et cherchez.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes).
 
 ### 31. Faire relire le câblage
 
 - Obligatoire avant la première mise sous tension.
 - Montrez à une personne qualifiée le schéma et le tableau de specs/electronique.md, §1 et §3.
 - À regarder ensemble : polarités, fusible 7,5 A marron, 3 diodes, bandes des condensateurs, brins qui dépassent, fils fins repliés.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes).
 
 ### 32. Mesurer la polarité côté robot
 
@@ -517,6 +521,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Noir du cordon MPX : bout isolé, le long du bord gauche, puis en haut par la fenêtre avant gauche. Il attend W4.
 - Bon : chaque fil résiste quand on tire, aucun brin ne dépasse. La prise verte reste à l'arrière.
 - Multimètre, bascule sur marche. Bip : + de la prise verte à W1, puis à la vis IN+ ; − au bout noir, réisolé ensuite. Aucun bip entre + et −. Bascule sur arrêt.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
 ### 65. Équiper la Plaque basse
 
@@ -562,6 +567,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Dans W2 : VOUT, 22 kΩ, 1N5819. Dans W3 : rouge du PCA9685 et les rouges des 2 genoux droits, repliés en deux.
 - Leviers baissés. Tirez sur chacun des 10 fils et pattes.
 - Bon : rien ne sort, et chaque fil bipe avec sa borne, pointe dans la petite fente d'essai.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
 ### 71. Poser l'Étage, W4 et le 2808
 
@@ -570,6 +576,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Condensateur 470 µF couché dans son creux, à l'arrière droit : 1 collier, sans l'écraser.
 - Dans W4 : le noir du cordon MPX, celui du PCA9685, celui de l'ESP32, les marrons des 2 genoux droits. Tirez sur chaque fil.
 - Rien de plastique posé sur le 2808 : il chauffe.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
 ### 72. Visser le PCA9685 et son condensateur
 
@@ -577,6 +584,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Les 18 fiches restent dehors, étiquettes visibles. Bornier, petit tournevis plat. V+ : fil de W3, pont rouge, + du 1000 µF. GND : fil de W4, pont noir, bande du 1000 µF.
 - À l'envers, ce condensateur peut éclater : comparez à votre photo de la planche.
 - Bon : aucun câble écrasé dessous, les deux pattes ne se touchent pas.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure).
 
 ### 73. Brancher, puis retourner l'ESP32
 
@@ -584,6 +592,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Relisez deux fois : 3V3 et VIN sont voisins des GND. Ruban isolant sur les fiches VIN et GND.
 - Retournez la carte, broches en haut, prise USB vers l'arrière. 4 vis M2×5 : tournevis PH0 ou PH1.
 - Bon : aucune fiche ne s'est soulevée.
+- Dessin : [schéma 1, alimentation](CABLAGE.md#1-alimentation-et-coupure), [schéma 4, ESP32 à enficher](CABLAGE.md#4-broches-de-lesp32-pour-enficher-les-fils) composants vers vous, puis [schéma 5, ESP32 retourné](CABLAGE.md#5-broches-de-lesp32-une-fois-la-carte-retournée) pour contrôler.
 
 ### 74. Relier le faisceau et OE
 
@@ -591,6 +600,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - GPIO27 de l'ESP32 vers OE : un fil Dupont entier.
 - Rangez les 4 torsades entre les cartes, sans les coincer sous une vis.
 - Bon : bip de VCC à 3V3, aucun bip de VCC à V+.
+- Dessin : [schéma 2, signaux](CABLAGE.md#2-signaux-et-cartes).
 
 ### 75. Équiper la Tête
 
@@ -635,6 +645,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Milieu : hanche 8, fémur 9, genou 10.
 - Arrière : hanche 11, fémur 12, genou 13.
 - Bon : une boucle à chaque articulation, aucun câble tendu d'une butée à l'autre.
+- Dessin : [schéma 3, servos](CABLAGE.md#3-où-brancher-les-18-servos).
 
 ### 81. Ranger les jonctions des rallonges
 
@@ -650,6 +661,7 @@ Achats : [`achats/liste-achats.md`](achats/liste-achats.md)
 - Rallonges coupées, signal du genou avant : GPIO25. Genou arrière : GPIO26.
 - Fil marron côté GND.
 - Bon : aucun câble tendu, rien ne dépasse du bord de la plaque.
+- Dessin : [schéma 3, servos](CABLAGE.md#3-où-brancher-les-18-servos), [schéma 5, ESP32 retourné](CABLAGE.md#5-broches-de-lesp32-une-fois-la-carte-retournée).
 
 ### 83. Loger la batterie
 
